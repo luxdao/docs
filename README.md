@@ -1,5 +1,7 @@
 # Lux Network Documentation
 
+[![Open in Hanzo](https://hanzo.app/badges/open-in-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/docs&ref=main&action=open) [![Edit with Hanzo](https://hanzo.app/badges/edit-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/docs&ref=main&action=edit) [![Deploy with Hanzo](https://hanzo.app/badges/deploy-with-hanzo.svg)](https://hanzo.app/dev/open?repo=github.com/luxfi/docs&ref=main&action=deploy)
+
 Official documentation for Lux Network - Post-quantum secure blockchain infrastructure.
 
 Built with [@hanzo/docs](https://hanzo.ai/docs) - the documentation framework by Hanzo AI.
