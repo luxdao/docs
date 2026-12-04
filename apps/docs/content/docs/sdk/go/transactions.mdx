@@ -7,7 +7,7 @@ The Go SDK provides transaction builders for all Lux chain types. Transactions f
 
 ## C-Chain (EVM) Transactions
 
-For EVM transactions, use the standard `github.com/luxfi/geth` packages:
+For EVM transactions, use the standard `lux.network/geth` packages:
 
 ```go
 package main
@@ -16,8 +16,8 @@ import (
     "context"
     "math/big"
 
-    "github.com/luxfi/geth/core/types"
-    "github.com/luxfi/geth/ethclient"
+    "lux.network/geth/core/types"
+    "lux.network/geth/ethclient"
 )
 
 func sendEVM() error {
@@ -52,8 +52,8 @@ UTXO transfers on the X-Chain use the wallet's `CreateTransferTx`:
 
 ```go
 import (
-    "github.com/luxfi/ids"
-    "github.com/luxfi/sdk/wallet"
+    "lux.network/ids"
+    "lux.network/sdk/wallet"
 )
 
 w := wallet.New(1, xChainID)

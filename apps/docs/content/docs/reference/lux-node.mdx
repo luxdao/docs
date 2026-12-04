@@ -5,16 +5,16 @@ description: "Documentation for Lux Node - Core Validator Implementation"
 
 ## Overview
 
-Lux Node (`luxd`) is the core validator node for the Lux Network -- a multi-chain, multi-consensus blockchain with post-quantum dual finality (Quasar), 14 chain types, custom VM support, and W3C DID-based validator identity. Written in Go. The binary name is `luxd`, the module path is `github.com/luxfi/node`.
+Lux Node (`luxd`) is the core validator node for the Lux Network -- a multi-chain, multi-consensus blockchain with post-quantum dual finality (Quasar), 14 chain types, custom VM support, and W3C DID-based validator identity. Written in Go. The binary name is `luxd`, the module path is `lux.network/node`.
 
 ### Tech Stack
 
 - **Language**: Go 1.26.1 (CGO enabled by default)
 - **Consensus**: Quasar dual finality (BLS + Pulsar post-quantum threshold)
 - **Crypto**: BLS aggregate signatures, ML-DSA-65 (post-quantum), ML-KEM, Pulsar threshold, Falcon, secp256k1
-- **Database**: LevelDB/PebbleDB (via `github.com/luxfi/database`)
+- **Database**: LevelDB/PebbleDB (via `lux.network/database`)
 - **Networking**: Custom TCP P2P with TLS mutual auth, PROXY protocol support, Zstd compression
-- **Serialization**: ZAP zero-copy wire (`github.com/luxfi/zap`) — every transaction, block, and VM↔node message is the buffer itself (struct = wire, no reflection codec, no protobuf). The `.proto` codegen path is fully retired — hand-written ZAP schemas replace it.
+- **Serialization**: ZAP zero-copy wire (`lux.network/zap`) — every transaction, block, and VM↔node message is the buffer itself (struct = wire, no reflection codec, no protobuf). The `.proto` codegen path is fully retired — hand-written ZAP schemas replace it.
 - **Build**: Make, shell scripts (`scripts/build.sh`), Docker multi-stage
 - **Observability**: OpenTelemetry (OTLP traces), Prometheus metrics, structured logging (zap)
 - **FIPS**: FIPS 140-3 always enabled (`GOFIPS140=latest`)
@@ -23,34 +23,34 @@ Lux Node (`luxd`) is the core validator node for the Lux Network -- a multi-chai
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/consensus` | v1.22.69 | Quasar consensus engine, DAG/linear engines |
-| `github.com/luxfi/crypto` | v1.17.42 | BLS, secp256k1, ML-DSA, ML-KEM, certificates |
-| `github.com/luxfi/database` | v1.17.43 | Storage layer (LevelDB, PebbleDB, VersionDB) |
-| `github.com/luxfi/geth` | v1.16.76 | Go Ethereum fork (C-Chain EVM plugin base) |
-| `github.com/luxfi/sdk` | v1.16.45 | Go SDK for node interaction |
-| `github.com/luxfi/warp` | v1.18.5 | Cross-chain messaging (LP-118 Warp protocol) |
-| `github.com/luxfi/lattice/v7` | v7.0.0 | Post-quantum lattice cryptography |
-| `github.com/luxfi/genesis` | v1.6.2 | Genesis configuration and bootstrapping |
-| `github.com/luxfi/vm` | v1.0.39 | VM interface (ChainVM, DAG VM) |
-| `github.com/luxfi/ai` | v0.0.0-20251225 | AI integration for AIVM |
-| `github.com/luxfi/threshold` | v1.5.5 | MPC threshold signing (CMP, LSS protocols) |
-| `github.com/luxfi/p2p` | v1.19.2-zap | ZAP (Zero-copy Agent Protocol) P2P transport |
-| `github.com/luxfi/constants` | v1.4.4 | Network IDs, VM IDs, chain IDs, port constants |
-| `github.com/luxfi/ids` | v1.2.9 | ID types (NodeID, BlockID, TxID, ChainID) |
-| `github.com/luxfi/accel` | v1.0.6 | GPU-accelerated crypto (NTT, TFHE, BLS batch) |
-| `github.com/luxfi/compress` | v0.0.5 | Compression utilities |
-| `github.com/luxfi/validators` | v1.0.0 | Validator management and uptime tracking |
-| `github.com/luxfi/staking` | v1.1.0 | Staking certificate management |
-| `github.com/luxfi/version` | v1.0.1 | Version utilities |
-| `github.com/luxfi/concurrent` | v0.0.3 | Concurrency primitives |
-| `github.com/luxfi/codec` | v1.1.5 | Byte-packer primitives (`codec/wrappers`) for peer-handshake framing + Warp message codec — NOT the tx/block wire, which is native ZAP |
-| `github.com/luxfi/address` | v1.0.1 | Address formatting (bech32) |
-| `github.com/luxfi/formatting` | v1.0.1 | Display formatting utilities |
-| `github.com/luxfi/utxo` | v0.2.4 | UTXO model types |
-| `github.com/luxfi/units` | v1.0.0 | Unit conversions (LUX, nLUX) |
-| `github.com/luxfi/corona` | v0.2.0 | Post-quantum Pulsar threshold signatures |
-| `github.com/luxfi/sampler` | v1.0.0 | Weighted random sampling for validator selection |
-| `github.com/luxfi/zapdb/v4` | v4.9.3 | ZAP database integration |
+| `lux.network/consensus` | v1.22.69 | Quasar consensus engine, DAG/linear engines |
+| `lux.network/crypto` | v1.17.42 | BLS, secp256k1, ML-DSA, ML-KEM, certificates |
+| `lux.network/database` | v1.17.43 | Storage layer (LevelDB, PebbleDB, VersionDB) |
+| `lux.network/geth` | v1.16.76 | Go Ethereum fork (C-Chain EVM plugin base) |
+| `lux.network/sdk` | v1.16.45 | Go SDK for node interaction |
+| `lux.network/warp` | v1.18.5 | Cross-chain messaging (LP-118 Warp protocol) |
+| `lux.network/lattice/v7` | v7.0.0 | Post-quantum lattice cryptography |
+| `lux.network/genesis` | v1.6.2 | Genesis configuration and bootstrapping |
+| `lux.network/vm` | v1.0.39 | VM interface (ChainVM, DAG VM) |
+| `lux.network/ai` | v0.0.0-20251225 | AI integration for AIVM |
+| `lux.network/threshold` | v1.5.5 | MPC threshold signing (CMP, LSS protocols) |
+| `lux.network/p2p` | v1.19.2-zap | ZAP (Zero-copy Agent Protocol) P2P transport |
+| `lux.network/constants` | v1.4.4 | Network IDs, VM IDs, chain IDs, port constants |
+| `lux.network/ids` | v1.2.9 | ID types (NodeID, BlockID, TxID, ChainID) |
+| `lux.network/accel` | v1.0.6 | GPU-accelerated crypto (NTT, TFHE, BLS batch) |
+| `lux.network/compress` | v0.0.5 | Compression utilities |
+| `lux.network/validators` | v1.0.0 | Validator management and uptime tracking |
+| `lux.network/staking` | v1.1.0 | Staking certificate management |
+| `lux.network/version` | v1.0.1 | Version utilities |
+| `lux.network/concurrent` | v0.0.3 | Concurrency primitives |
+| `lux.network/codec` | v1.1.5 | Byte-packer primitives (`codec/wrappers`) for peer-handshake framing + Warp message codec — NOT the tx/block wire, which is native ZAP |
+| `lux.network/address` | v1.0.1 | Address formatting (bech32) |
+| `lux.network/formatting` | v1.0.1 | Display formatting utilities |
+| `lux.network/utxo` | v0.2.4 | UTXO model types |
+| `lux.network/units` | v1.0.0 | Unit conversions (LUX, nLUX) |
+| `lux.network/corona` | v0.2.0 | Post-quantum Pulsar threshold signatures |
+| `lux.network/sampler` | v1.0.0 | Weighted random sampling for validator selection |
+| `lux.network/zapdb/v4` | v4.9.3 | ZAP database integration |
 | `github.com/ProjectZKM/Ziren` | v0.0.0-20260215 | ZK runtime for zkVM |
 | `github.com/cloudflare/circl` | v1.6.3 | Cloudflare crypto (post-quantum, curves) |
 | `github.com/consensys/gnark-crypto` | v0.19.2 | ZK-SNARK crypto primitives |
@@ -73,10 +73,10 @@ Lux Node (`luxd`) is the core validator node for the Lux Network -- a multi-chai
 
 ## Hard requirements
 
-1. **ALWAYS** use `github.com/luxfi/*` packages -- **NEVER** `go-ethereum` or `luxfi`
+1. **ALWAYS** use `lux.network/*` packages -- **NEVER** `go-ethereum` or `luxfi`
 2. **NEVER** use well-known test keys -- generate fresh keys for every deployment
 3. **NEVER** `pkill luxd` -- use `lux cli` or send SIGINT/SIGTERM for graceful shutdown
-4. **NEVER** bump Go packages above v1.x.x (except `luxfi/lattice/v7` and `luxfi/zapdb/v4` which are already >v1)
+4. **NEVER** bump Go packages above v1.x.x (except `lux.network/lattice/v7` and `lux.network/zapdb/v4` which are already >v1)
 5. Go version must be **1.26.1** or higher
 6. CGO must be enabled for production builds (BLS, GPU crypto acceleration)
 7. FIPS 140-3 is always enabled -- do not disable it
@@ -85,7 +85,7 @@ Lux Node (`luxd`) is the core validator node for the Lux Network -- a multi-chai
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/node` |
+| Module | `lux.network/node` |
 | Go version | 1.26.1 |
 | Node version | 1.23.25 (default), from version.txt: 1.22.78 |
 | Binary | `luxd` |
@@ -94,7 +94,7 @@ Lux Node (`luxd`) is the core validator node for the Lux Network -- a multi-chai
 | RPC VM protocol | 42 |
 | Min compatible version | luxd/1.13.0 |
 | Database version | 1.4.5 |
-| Docker image | `ghcr.io/luxfi/node:<tag>` |
+| Docker image | `oci.hanzo.ai/luxdao/node:<tag>` |
 | Hardware minimum | 8 vCPU, 16 GiB RAM, 1 TiB storage |
 | OS | Ubuntu 22.04/24.04, macOS  &gt;= 12 |
 | Tier 1 platform | linux/amd64 |
@@ -110,7 +110,7 @@ Lux Node (`luxd`) is the core validator node for the Lux Network -- a multi-chai
 ### Build from source
 
 ```bash
-git clone https://github.com/luxfi/node.git
+git clone https://github.com/luxdao/node.git
 cd node
 
 # Minimal build (default: ZAP transport, all VMs, stripped ~30MB)
@@ -195,7 +195,7 @@ fmt.Printf("Node: %s, Peers: %d\n", nodeID, len(peers))
 # Run
 docker run -ti -p 9630:9630 -p 9631:9631 \
   -v luxd-data:/data \
-  ghcr.io/luxfi/node:latest \
+  oci.hanzo.ai/luxdao/node:latest \
   --network-id=mainnet --db-dir=/data
 ```
 
@@ -356,7 +356,7 @@ Staking port is always API port + 1 (e.g., 9631 for mainnet).
 
 - **TLS Certificates**: Self-signed ECDSA certs for P2P mutual auth (`staking/tls.go`)
 - **BLS Keys**: For aggregate signature consensus
-- **ML-DSA Keys**: Post-quantum key pairs for dual staking (`staking/pq.go`, uses `github.com/luxfi/crypto/mldsa`)
+- **ML-DSA Keys**: Post-quantum key pairs for dual staking (`staking/pq.go`, uses `lux.network/crypto/mldsa`)
 - **Pulsar Keys**: Post-quantum threshold signature shares
 - **W3C DIDs**: Validator identity via did:lux method (ZAP bridge)
 
@@ -366,7 +366,7 @@ The Warp protocol enables cross-chain communication via IPC sockets. ChainIPCs m
 
 ### Plugin Architecture
 
-The C-Chain EVM runs as an **external plugin** via gRPC (RPC Chain VM protocol v42). The plugin binary is downloaded separately from `github.com/luxfi/evm` releases and placed in `build/plugins/<vmID>`. The default EVM plugin VM ID is `mgj786NP7uDwBCcq6YwThhaN8FLyybkCa4zBWTQbNgmK6k9A6`.
+The C-Chain EVM runs as an **external plugin** via gRPC (RPC Chain VM protocol v42). The plugin binary is downloaded separately from `lux.network/evm` releases and placed in `build/plugins/<vmID>`. The default EVM plugin VM ID is `mgj786NP7uDwBCcq6YwThhaN8FLyybkCa4zBWTQbNgmK6k9A6`.
 
 Custom VMs can also run as plugins via the same gRPC interface. The Lux Plugin Manager (`lpm`) handles plugin discovery and installation.
 
@@ -439,7 +439,7 @@ make dev-setup          # Download dependencies
 | Slow sync | Insufficient hardware | Meet minimum 8 vCPU / 16 GiB / 1 TiB requirements; increase DB IOPS |
 | Peer connection fails | Firewall blocking staking port | Open staking port (API port + 1) for inbound TCP |
 | Bootstrap timeout | Bad bootstrap nodes | Use official bootstrap endpoints; check `info.isBootstrapped` |
-| Import errors | Using go-ethereum | Switch ALL imports to `github.com/luxfi/*` packages |
+| Import errors | Using go-ethereum | Switch ALL imports to `lux.network/*` packages |
 | Build fails CGO | Missing C compiler | Install gcc and g++ (or set `CGO_ENABLED=0` for non-production) |
 | FIPS errors | Go version too old | Upgrade to Go 1.26.1+ which supports `GOFIPS140=latest` |
 | Plugin VM crash | RPC protocol mismatch | Ensure EVM plugin matches node's RPC VM protocol version (42) |
@@ -450,7 +450,7 @@ make dev-setup          # Download dependencies
 
 ## Related Skills
 
-- `lux/lux-consensus.md` -- Quasar consensus engine (separate repo: `github.com/luxfi/consensus`)
-- `lux/lux-evm.md` -- C-Chain EVM execution (separate repo: `github.com/luxfi/evm`)
-- `lux/lux-sdk.md` -- Go SDK for node interaction (`github.com/luxfi/sdk`)
-- `lux/lux-cli.md` -- CLI for node management (`github.com/luxfi/lux-cli`)
+- `lux/lux-consensus.md` -- Quasar consensus engine (separate repo: `lux.network/consensus`)
+- `lux/lux-evm.md` -- C-Chain EVM execution (separate repo: `lux.network/evm`)
+- `lux/lux-sdk.md` -- Go SDK for node interaction (`lux.network/sdk`)
+- `lux/lux-cli.md` -- CLI for node management (`lux.network/lux-cli`)

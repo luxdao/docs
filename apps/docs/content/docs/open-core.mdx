@@ -5,7 +5,7 @@ icon: Layers
 ---
 
 > This page mirrors the canonical Open-Core EE strategy at
-> [github.com/luxfi/.github/profile/OPEN-CORE-EE.md](https://github.com/luxfi/.github/blob/main/profile/OPEN-CORE-EE.md).
+> [lux.network/.github/profile/OPEN-CORE-EE.md](https://github.com/luxdao/.github/blob/main/profile/OPEN-CORE-EE.md).
 > The [IP and Licensing Strategy](/licensing) page states the contract; this
 > page explains the mechanism. Where this page and any repo `LICENSE`
 > disagree, the `LICENSE` wins.
@@ -75,7 +75,7 @@ they are the rows tagged "BSD-3-Clause".
 Pattern: **contract-only**. The source is on GitHub. The license file in
 each repo (`Lux Ecosystem License v1.2` or `Lux Research with Patent
 Reservation`) makes commercial use outside Authorized Networks legally
-require a paid license. There is no runtime check today. A `luxfi/license`
+require a paid license. There is no runtime check today. A `lux.network/license`
 gate could be added later if required by a specific commercial deal; the
 default posture is trust + legal enforcement.
 
@@ -106,7 +106,7 @@ The commercial binary calls `lux::license::require_feature_or_die("gpu")`
 at startup or first feature use. The token is verified against the embedded
 Lux Industries public key. No phone-home. Air-gapped deployments work
 unchanged. The token is signed JWT with expiry + JWKS-style key rotation —
-see the `luxfi/license` library for the binding API.
+see the `lux.network/license` library for the binding API.
 
 ---
 
@@ -117,9 +117,9 @@ with the build/runtime mechanics for each tier.
 
 | Tier | Source | Build behavior | Runtime gate |
 |------|--------|----------------|--------------|
-| 1: BSD-3 commodity | Public (`github.com/luxfi/*`) | Always builds. No optional dependencies. | None. |
-| 2: Eco / Research+Patent | Public (`github.com/luxfi/*`) | Always builds. | Contract enforcement. A `luxfi/license` gate could be added later if a specific deal requires it. |
-| 3: Closed private moat | Private (`github.com/lux-private/*`, not on public GitHub) | Optional. CMake uses `find_package(lux-gpu-kernels CONFIG QUIET)` style probes. Public build proceeds CPU-only when private code is absent. | `luxfi/license` token check at startup or first feature use. Commercial features hard-fail without a valid token. |
+| 1: BSD-3 commodity | Public (`lux.network/*`) | Always builds. No optional dependencies. | None. |
+| 2: Eco / Research+Patent | Public (`lux.network/*`) | Always builds. | Contract enforcement. A `lux.network/license` gate could be added later if a specific deal requires it. |
+| 3: Closed private moat | Private (`github.com/lux-private/*`, not on public GitHub) | Optional. CMake uses `find_package(lux-gpu-kernels CONFIG QUIET)` style probes. Public build proceeds CPU-only when private code is absent. | `lux.network/license` token check at startup or first feature use. Commercial features hard-fail without a valid token. |
 
 ---
 
@@ -149,7 +149,7 @@ with the build/runtime mechanics for each tier.
   to a shared `ghcr.io/lux-private/*` namespace gated by GHCR pull
   permissions.
 - The resulting binary embeds the Lux Industries public key for
-  `luxfi/license` token verification.
+  `lux.network/license` token verification.
 
 ### What about reproducible public builds?
 
@@ -164,9 +164,9 @@ build — the public build is a real production node, just slower.
 
 | Tier | Channel | Auth |
 |------|---------|------|
-| Public CPU binary | `github.com/luxfi/<repo>/releases` and `ghcr.io/luxfi/*` | None — anonymous pull |
+| Public CPU binary | `lux.network/<repo>/releases` and `oci.hanzo.ai/luxdao/*` | None — anonymous pull |
 | Commercial GPU/FPGA binary | `ghcr.io/lux-private/*` (private images), or per-licensee GHCR namespace | License key plus GHCR pull token issued at sale |
-| Source-only Eco commercial use | `github.com/luxfi/<eco-repo>` public source plus signed commercial license | Anonymous source clone; signed commercial agreement to use commercially outside an Authorized Network |
+| Source-only Eco commercial use | `lux.network/<eco-repo>` public source plus signed commercial license | Anonymous source clone; signed commercial agreement to use commercially outside an Authorized Network |
 
 The [IP and Licensing Strategy](/licensing#commercial-licensing) contacts
 apply: `licensing@lux.network` for Ecosystem v1.2 and the private moat;
@@ -178,7 +178,7 @@ apply: `licensing@lux.network` for Ecosystem v1.2 and the private moat;
 
 ### Scenario A: Researcher or academic
 
-- Clones any `luxfi/*` repo, builds locally, runs a node.
+- Clones any `lux.network/*` repo, builds locally, runs a node.
 - Falls under the Eco license's "Research Use" clause for any
   patent-protected code touched.
 - No license key. No contract. No payment.
@@ -188,7 +188,7 @@ apply: `licensing@lux.network` for Ecosystem v1.2 and the private moat;
 
 - Authorized Network status is automatic (the Descending Chain inherits
   it).
-- Free use of every `luxfi/*` repo, including Eco-tier patent-protected
+- Free use of every `lux.network/*` repo, including Eco-tier patent-protected
   code, while operating as part of that Authorized Network.
 - May optionally contract with Lux Industries for `lux-private/*` GPU,
   DEX, or FPGA acceleration. The base Authorized-Network use stays free;
@@ -211,7 +211,7 @@ apply: `licensing@lux.network` for Ecosystem v1.2 and the private moat;
 
 ## 7. License API Reference
 
-The `luxfi/license` library (BSD-3-Clause; offline-verifiable signed tokens
+The `lux.network/license` library (BSD-3-Clause; offline-verifiable signed tokens
 with key rotation, scoped feature lists, and optional expiry) is the one
 and only runtime gate for the closed moat. C++ integration:
 
@@ -229,7 +229,7 @@ Same surface in Go (`license.RequireFeatureOrDie("gpu")`) and Rust
 against an embedded vendor public key.
 
 The library's source, full API, and token format live in
-[`luxfi/license`](https://github.com/luxfi/license). This page documents
+[`lux.network/license`](https://github.com/luxdao/license). This page documents
 only the integration story — the binding contract is the library's README
 and the customer's executed commercial license.
 
@@ -262,7 +262,7 @@ Third, Authorized Network ergonomics: ecosystem participants get the
 fast-path source for free without a contract.
 
 **Can I run Lux GPU code without a license for development?**
-Not from the closed binary — `luxfi/license` will refuse the feature.
+Not from the closed binary — `lux.network/license` will refuse the feature.
 But the public CPU build runs the full functional surface; you can
 develop, test, and benchmark against it. When you ship to production with
 the GPU acceleration, you contract for a license.
@@ -275,10 +275,10 @@ no restart contract — drop the new `license.jwt` in place and signal the
 process.
 
 **How do I rotate keys or revoke licenses?**
-The `luxfi/license` token format supports a key ID (`kid`) field and a
+The `lux.network/license` token format supports a key ID (`kid`) field and a
 JWKS-style verification key set embedded in the binary. Lux Industries
 rotates the signing key on the standard schedule documented in
-`luxfi/license`; revocation is enforced via short-lived tokens plus a
+`lux.network/license`; revocation is enforced via short-lived tokens plus a
 signed revocation list checked at token-load time.
 
 **Can a contracted customer extract the GPU code from the
@@ -309,7 +309,7 @@ calls it.
 
 - [IP and Licensing Strategy](/licensing) — parent document, with the
   binding tier classification and contact addresses
-- [`luxfi/license`](https://github.com/luxfi/license) — runtime license
+- [`lux.network/license`](https://github.com/luxdao/license) — runtime license
   library, token format, key rotation, and binding API
-- The `LICENSE` file in any individual `luxfi/*` repository — the binding
+- The `LICENSE` file in any individual `lux.network/*` repository — the binding
   legal text for that repository

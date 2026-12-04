@@ -43,9 +43,9 @@ kubectl kustomize infra/k8s/cloud/ | kubectl apply -f -
 
 | Service | Image |
 |---------|-------|
-| API Gateway | `ghcr.io/luxfi/cloud-gateway:latest` |
-| RPC Proxy | `ghcr.io/luxfi/cloud-rpc:latest` |
-| Indexer | `ghcr.io/luxfi/cloud-indexer:latest` |
+| API Gateway | `oci.hanzo.ai/luxdao/cloud-gateway:latest` |
+| RPC Proxy | `oci.hanzo.ai/luxdao/cloud-rpc:latest` |
+| Indexer | `oci.hanzo.ai/luxdao/cloud-indexer:latest` |
 
 All images are built for `linux/amd64` via CI/CD.
 

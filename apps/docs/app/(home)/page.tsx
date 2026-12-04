@@ -424,7 +424,7 @@ export default function HomePage() {
           </Paragraph>
           <XStack flexWrap="wrap" gap="$3" justify="center">
             <Action href="/architecture">Browse Documentation</Action>
-            <Action tone="outline" href="https://github.com/luxfi">
+            <Action tone="outline" href="https://github.com/luxdao">
               View on GitHub
             </Action>
           </XStack>

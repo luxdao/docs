@@ -7,7 +7,7 @@ icon: Zap
 ## Install
 
 ```bash
-go get github.com/luxfi/sdk@latest
+go get lux.network/sdk@latest
 ```
 
 ## Create a Wallet
@@ -19,9 +19,9 @@ import (
     "context"
     "fmt"
 
-    "github.com/luxfi/ids"
-    "github.com/luxfi/sdk/wallet"
-    "github.com/luxfi/sdk/crypto"
+    "lux.network/ids"
+    "lux.network/sdk/wallet"
+    "lux.network/sdk/crypto"
 )
 
 func main() {
@@ -44,7 +44,7 @@ func main() {
 ## Import an Existing Key
 
 ```go
-import "github.com/luxfi/sdk/key"
+import "lux.network/sdk/key"
 
 // From mnemonic
 mnemonic := []string{"word1", "word2", "..."}

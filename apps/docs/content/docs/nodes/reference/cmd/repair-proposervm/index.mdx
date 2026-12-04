@@ -6,7 +6,7 @@ description: "Command repair-proposervm is a fail-closed surgical tool to reconc
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/node/cmd/repair-proposervm"
+import "lux.network/node/cmd/repair-proposervm"
 ```
 
 Command repair-proposervm is a fail-closed surgical tool to reconcile a
@@ -22,7 +22,7 @@ swaps the persisted record of `height` from A to the canonical B, leaving the
 inner EVM completely untouched (no EVM rollback).
 
 It is NOT a blind hex edit: it opens the exact same typed proposervm state
-(luxfi/node/vms/proposervm/state) over the exact same nested keyspace luxd uses
+(lux.network/node/vms/proposervm/state) over the exact same nested keyspace luxd uses
 (chainID -> "vm" -> "proposervm" -> versiondb -> chain/block/height), and writes
 via the state's own PutBlock / SetBlockIDAtHeight / SetLastAccepted so the on-disk
 bytes are identical to what luxd itself wrote for B on the canonical node.

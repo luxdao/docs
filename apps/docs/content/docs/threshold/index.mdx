@@ -4,7 +4,7 @@ description: Unified interfaces and registry for threshold signature schemes
 icon: Users
 ---
 
-Lux Threshold (`github.com/luxfi/crypto/threshold`) defines the canonical interface layer for threshold cryptography across the Lux ecosystem. It provides a unified API for key generation, signing, aggregation, and verification that works with multiple underlying schemes.
+Lux Threshold (`lux.network/crypto/threshold`) defines the canonical interface layer for threshold cryptography across the Lux ecosystem. It provides a unified API for key generation, signing, aggregation, and verification that works with multiple underlying schemes.
 
 ## Core Interfaces
 
@@ -24,9 +24,9 @@ Schemes register themselves via `init()` functions. Consumers look up schemes at
 
 ```go
 import (
-    "github.com/luxfi/crypto/threshold"
-    _ "github.com/luxfi/crypto/threshold/bls"  // Register BLS
-    _ "github.com/luxfi/corona/threshold"    // Register Pulsar
+    "lux.network/crypto/threshold"
+    _ "lux.network/crypto/threshold/bls"  // Register BLS
+    _ "lux.network/corona/threshold"    // Register Pulsar
 )
 
 scheme, err := threshold.GetScheme(threshold.SchemeBLS)

@@ -5,12 +5,12 @@ description: Complete reference for the Lux Network Go SDK
 
 # Go SDK Reference
 
-The Go SDK (`github.com/luxfi/sdk`) provides a typed Go client for interacting with Lux Network. It is well-suited for backend services, CLI tools, validators, and infrastructure software.
+The Go SDK (`lux.network/sdk`) provides a typed Go client for interacting with Lux Network. It is well-suited for backend services, CLI tools, validators, and infrastructure software.
 
 ## Installation
 
 ```bash
-go get github.com/luxfi/sdk@latest
+go get lux.network/sdk@latest
 ```
 
 Minimum Go version: 1.22
@@ -18,7 +18,7 @@ Minimum Go version: 1.22
 ## Package Structure
 
 ```
-github.com/luxfi/sdk/
+lux.network/sdk/
   client/          # High-level API client
     info/          # Info API client
     platform/      # Platform (P-Chain) API client
@@ -42,7 +42,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/luxfi/sdk/client"
+    "lux.network/sdk/client"
 )
 
 func main() {
@@ -73,7 +73,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/luxfi/sdk/client"
+    "lux.network/sdk/client"
 )
 
 func main() {
@@ -123,7 +123,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/luxfi/sdk/client"
+    "lux.network/sdk/client"
 )
 
 func main() {
@@ -189,7 +189,7 @@ import (
     "log"
     "math/big"
 
-    "github.com/luxfi/sdk/ethclient"
+    "lux.network/sdk/ethclient"
 )
 
 func main() {
@@ -239,10 +239,10 @@ import (
     "log"
     "math/big"
 
-    "github.com/luxfi/sdk/ethclient"
-    "github.com/luxfi/geth/common"
-    "github.com/luxfi/geth/core/types"
-    "github.com/luxfi/geth/crypto"
+    "lux.network/sdk/ethclient"
+    "lux.network/geth/common"
+    "lux.network/geth/core/types"
+    "lux.network/geth/crypto"
 )
 
 func main() {
@@ -301,10 +301,10 @@ import (
     "math/big"
     "strings"
 
-    "github.com/luxfi/sdk/ethclient"
-    "github.com/luxfi/geth"
-    "github.com/luxfi/geth/accounts/abi"
-    "github.com/luxfi/geth/common"
+    "lux.network/sdk/ethclient"
+    "lux.network/geth"
+    "lux.network/geth/accounts/abi"
+    "lux.network/geth/common"
 )
 
 func main() {
@@ -370,7 +370,7 @@ import (
     "context"
     "log"
 
-    "github.com/luxfi/sdk/wallet"
+    "lux.network/sdk/wallet"
 )
 
 func main() {
@@ -397,7 +397,7 @@ func main() {
 ## Denomination Helpers
 
 ```go
-import "github.com/luxfi/sdk/utils"
+import "lux.network/sdk/utils"
 
 // Convert between denominations
 microLux := uint64(2000000000)  // 2000 LUX in microLUX

@@ -11,7 +11,7 @@ The Identity module (`contracts/identity/`) implements W3C-compliant Decentraliz
 The `DIDRegistry` stores DID documents on-chain following the W3C DID Core specification. Each DID is identified by its Ethereum address and can have multiple delegates, attributes, and service endpoints.
 
 ```solidity
-import "@luxfi/contracts/identity/DIDRegistry.sol";
+import "@luxdao/contracts/identity/DIDRegistry.sol";
 
 DIDRegistry registry = DIDRegistry(REGISTRY_ADDRESS);
 
@@ -50,7 +50,7 @@ The DID document is constructed from on-chain events (attribute changes, delegat
 Resolves a DID to its full DID document by reading the event log from the registry.
 
 ```solidity
-import "@luxfi/contracts/identity/DIDResolver.sol";
+import "@luxdao/contracts/identity/DIDResolver.sol";
 
 DIDResolver resolver = DIDResolver(RESOLVER_ADDRESS);
 
@@ -68,7 +68,7 @@ bool isDelegate = registry.validDelegate(
 Extended DID features including human-readable names, verified status, and Karma integration.
 
 ```solidity
-import "@luxfi/contracts/identity/PremiumDIDRegistry.sol";
+import "@luxdao/contracts/identity/PremiumDIDRegistry.sol";
 
 PremiumDIDRegistry premium = PremiumDIDRegistry(PREMIUM_ADDRESS);
 

@@ -4,7 +4,7 @@ description: Go package API reference for Lux cryptographic primitives
 icon: FileCode
 ---
 
-All packages live under `github.com/luxfi/crypto`.
+All packages live under `lux.network/crypto`.
 
 ## Package Index
 
@@ -38,7 +38,7 @@ ok := mldsa.Verify(pubKey, message, sig)
 ## Threshold Signing
 
 ```go
-import "github.com/luxfi/crypto/threshold"
+import "lux.network/crypto/threshold"
 
 scheme, _ := threshold.GetScheme(threshold.SchemeBLS)
 dealer, _ := scheme.NewTrustedDealer(threshold.DealerConfig{

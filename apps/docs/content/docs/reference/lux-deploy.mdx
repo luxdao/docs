@@ -5,16 +5,16 @@ description: "Blockchain Network Deployment System"
 
 ## Overview
 
-Lux Deploy (`github.com/luxfi/deploy`) is the production deployment system for Lux blockchain networks. It provides two layers: (1) a comprehensive Makefile-based orchestration system for local and dev network lifecycle management (5-node validator bootstrap, multi-chain deployment, RLP block import, snapshots), and (2) a Go tool (`deploy-chains`) that programmatically creates chains and blockchains on remote Lux nodes via P-chain wallet transactions. Supports mainnet and testnet configurations for five chains: C-Chain, Zoo, Hanzo, SPC, and Pars.
+Lux Deploy (`lux.network/deploy`) is the production deployment system for Lux blockchain networks. It provides two layers: (1) a comprehensive Makefile-based orchestration system for local and dev network lifecycle management (5-node validator bootstrap, multi-chain deployment, RLP block import, snapshots), and (2) a Go tool (`deploy-chains`) that programmatically creates chains and blockchains on remote Lux nodes via P-chain wallet transactions. Supports mainnet and testnet configurations for five chains: C-Chain, Zoo, Hanzo, SPC, and Pars.
 
 ## Repository
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/deploy` |
+| Repo | `lux.network/deploy` |
 | Local | `~/work/lux/deploy/` |
-| Go Module | `github.com/luxfi/deploy-chains` (Go 1.26.1) |
-| Dependencies | `github.com/luxfi/sdk`, `github.com/luxfi/crypto`, `github.com/luxfi/ids` |
+| Go Module | `lux.network/deploy-chains` (Go 1.26.1) |
+| Dependencies | `lux.network/sdk`, `lux.network/crypto`, `lux.network/ids` |
 | License | See LICENSE |
 
 ## Project Structure
@@ -28,7 +28,7 @@ Lux Deploy (`github.com/luxfi/deploy`) is the production deployment system for L
   cmd/
     deploy-chains/
       main.go            # Go tool for P-Chain chain/blockchain creation
-      go.mod             # Module: github.com/luxfi/deploy-chains
+      go.mod             # Module: lux.network/deploy-chains
       go.sum
       deploy-chains     # Compiled binary
 
@@ -204,7 +204,7 @@ LUX_MNEMONIC="word1 word2 ..." ./deploy-chains \
 
 1. Derives secp256k1 keys from BIP39 mnemonic (indices 1-4, skip 0 which is staked)
 2. Key derivation path: `m/44'/60'/0'/0/\{index\}`
-3. Creates P-chain wallet via `github.com/luxfi/sdk/wallet/primary`
+3. Creates P-chain wallet via `lux.network/sdk/wallet/primary`
 4. For each chain:
    - Reads genesis JSON from state directory
    - Issues `CreateNetworkTx` (creates chain with owner key)
@@ -215,15 +215,15 @@ LUX_MNEMONIC="word1 word2 ..." ./deploy-chains \
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/sdk` | v1.16.46 | P-chain wallet and transaction building |
-| `github.com/luxfi/crypto` | v1.17.40 | secp256k1 key operations |
-| `github.com/luxfi/ids` | v1.2.9 | ID types (NetID, BlockchainID, VMID) |
-| `github.com/luxfi/go-bip32` | v1.0.2 | HD key derivation |
-| `github.com/luxfi/go-bip39` | v1.1.2 | Mnemonic validation and seed generation |
-| `github.com/luxfi/utxo` | v0.2.4 | UTXO management (secp256k1fx keychain) |
-| `github.com/luxfi/node` | v1.22.81 | Node types (indirect) |
-| `github.com/luxfi/consensus` | v1.22.62 | Consensus types (indirect) |
-| `github.com/luxfi/geth` | v1.16.73 | Ethereum types (indirect) |
+| `lux.network/sdk` | v1.16.46 | P-chain wallet and transaction building |
+| `lux.network/crypto` | v1.17.40 | secp256k1 key operations |
+| `lux.network/ids` | v1.2.9 | ID types (NetID, BlockchainID, VMID) |
+| `lux.network/go-bip32` | v1.0.2 | HD key derivation |
+| `lux.network/go-bip39` | v1.1.2 | Mnemonic validation and seed generation |
+| `lux.network/utxo` | v0.2.4 | UTXO management (secp256k1fx keychain) |
+| `lux.network/node` | v1.22.81 | Node types (indirect) |
+| `lux.network/consensus` | v1.22.62 | Consensus types (indirect) |
+| `lux.network/geth` | v1.16.73 | Ethereum types (indirect) |
 
 ### Sovereign L1 EVM VMID
 
@@ -253,8 +253,8 @@ LUX_MNEMONIC="word1 word2 ..." ./deploy-chains \
 
 | Repo | Purpose |
 |------|---------|
-| `github.com/luxfi/node` | Node software being deployed |
-| `github.com/luxfi/evm` | EVM plugin built and installed |
-| `github.com/luxfi/cli` | CLI tool for network management |
-| `github.com/luxfi/genesis` | Genesis configuration files |
-| `github.com/luxfi/sdk` | SDK for P-chain wallet transactions |
+| `lux.network/node` | Node software being deployed |
+| `lux.network/evm` | EVM plugin built and installed |
+| `lux.network/cli` | CLI tool for network management |
+| `lux.network/genesis` | Genesis configuration files |
+| `lux.network/sdk` | SDK for P-chain wallet transactions |

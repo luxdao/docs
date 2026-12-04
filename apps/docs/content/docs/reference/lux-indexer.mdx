@@ -7,21 +7,21 @@ description: "Multi-Chain Blockchain Data Indexing"
 
 Lux Indexer is a **Go-based blockchain data indexing system** that covers all Lux native chains (DAG and linear), EVM chains across the Lux chain ecosystem, and a universal multi-chain indexer supporting 100+ blockchains across EVM, Solana, Bitcoin, Cosmos, Move, and other runtimes. It provides complete data access for the Lux multi-chain architecture via the `/v1/explorer/*` API.
 
-**Repository**: `github.com/luxfi/indexer`
+**Repository**: `lux.network/indexer`
 **License**: MIT
 
 ## Technology Stack
 
 | Component | Version | Notes |
 |-----------|---------|-------|
-| Go | 1.26.1 | Module: `github.com/luxfi/indexer` |
+| Go | 1.26.1 | Module: `lux.network/indexer` |
 | PostgreSQL | 14+ | Partitioned tables by chain_id |
 | SQLite | v2.0.3 | Via `mattn/go-sqlite3` (embedded/local mode) |
 | Ginkgo | v2.28.1 | BDD test framework |
 | Gomega | v1.39.1 | Test matchers |
-| `github.com/luxfi/database` | v1.17.43 | Lux database abstraction |
-| `github.com/luxfi/crypto` | v1.17.39 | Lux cryptographic primitives |
-| `github.com/luxfi/ids` | v1.2.9 | Lux ID types |
+| `lux.network/database` | v1.17.43 | Lux database abstraction |
+| `lux.network/crypto` | v1.17.39 | Lux cryptographic primitives |
+| `lux.network/ids` | v1.2.9 | Lux ID types |
 | `gorilla/mux` | v1.8.1 | HTTP routing |
 | `gorilla/websocket` | v1.5.4 | WebSocket for live DAG streaming |
 | Docker | Alpine 3.19 | Runtime image (`golang:1.26-alpine` builder) |
@@ -41,7 +41,7 @@ The indexer ships three CLI binaries:
 ### Chain Types
 
 #### DAG-based Chains (Vertex/Parent model)
-Uses `github.com/luxfi/indexer/dag` -- multiple parents per vertex for fast consensus convergence.
+Uses `lux.network/indexer/dag` -- multiple parents per vertex for fast consensus convergence.
 
 | Chain | Port | Database | RPC Method | Description |
 |-------|------|----------|-----------|-------------|
@@ -54,14 +54,14 @@ Uses `github.com/luxfi/indexer/dag` -- multiple parents per vertex for fast cons
 | K-Chain | 4900 | explorer_kchain | `kvm` | Post-quantum key management |
 
 #### Linear Chains (Block/Parent model)
-Uses `github.com/luxfi/indexer/chain` -- single parent per block for strict ordering.
+Uses `lux.network/indexer/chain` -- single parent per block for strict ordering.
 
 | Chain | Port | Database | RPC Method | Description |
 |-------|------|----------|-----------|-------------|
 | P-Chain | 4100 | explorer_pchain | `pvm` | Platform, validators, staking |
 
 #### EVM Chains
-Uses `github.com/luxfi/indexer/evm` -- full EVM block/transaction indexing with `/v1/explorer/*` API.
+Uses `lux.network/indexer/evm` -- full EVM block/transaction indexing with `/v1/explorer/*` API.
 
 | Chain | Port | Database | Description |
 |-------|------|----------|-------------|
@@ -218,9 +218,9 @@ Three subgraph repos for DEX data on Lux C-Chain, deployed to The Graph:
 
 | Repo | Package | Graph CLI | Graph TS | Network |
 |------|---------|-----------|----------|---------|
-| `github.com/luxfi/uni-v2-subgraph` | `@luxfi/uniswap-v2-subgraph` v1.0.0 | ^0.64.1 | ^0.32.0 | `lux` |
-| `github.com/luxfi/uni-v3-subgraph` | `@luxfi/uniswap-v3-subgraph` v1.0.0 | ^0.64.1 | ^0.32.0 | `lux` |
-| `github.com/luxfi/uni-v4-subgraph` | `lux-v4-subgraph` v1.0.0 | ^0.64.1 | ^0.32.0 | `lux` |
+| `lux.network/uni-v2-subgraph` | `@luxdao/uniswap-v2-subgraph` v1.0.0 | ^0.64.1 | ^0.32.0 | `lux` |
+| `lux.network/uni-v3-subgraph` | `@luxdao/uniswap-v3-subgraph` v1.0.0 | ^0.64.1 | ^0.32.0 | `lux` |
+| `lux.network/uni-v4-subgraph` | `lux-v4-subgraph` v1.0.0 | ^0.64.1 | ^0.32.0 | `lux` |
 
 **V2 contracts**: Factory at `0xeac0a50112b5ee20cc18e42ba4d37777012afd0d` (startBlock 0)
 **V3 contracts**: Factory at `0x80bBc7C4C7a59C899D1B37BC14539A22D5830a84` (startBlock 1)
@@ -234,7 +234,7 @@ Subgraph infrastructure:
 
 V3 `networks.json` includes Lux alongside Ethereum, Arbitrum, Base, BSC, Polygon, and 10+ other networks.
 
-### Blockchain Data Exports (`github.com/luxfi/exports`)
+### Blockchain Data Exports (`lux.network/exports`)
 
 Pre-exported JSONL blockchain data for bootstrapping:
 
@@ -258,7 +258,7 @@ Alternative import: direct BadgerDB copy from `~/.luxd-mainnet/chainData/` (34M 
 make build              # -> bin/indexer
 
 # Build Docker image
-make docker             # -> luxfi/indexer:latest
+make docker             # -> lux.network/indexer:latest
 
 # Run locally
 make dev-xchain         # X-Chain DAG indexer on port 4200
@@ -286,7 +286,7 @@ make dev-zchain         # Z-Chain DAG indexer on port 4400
 
 ```bash
 # Dockerfile builds both binaries (cross-compile, CGO_ENABLED=0)
-docker build --build-arg VERSION=$(git describe --tags) -t luxfi/indexer .
+docker build --build-arg VERSION=$(git describe --tags) -t lux.network/indexer .
 
 # Ports exposed: 4000-4900, 5000-5300, 9000
 # Entrypoint: indexer
@@ -334,5 +334,5 @@ indexer/
   migrations/            # PostgreSQL schema (4 files)
   e2e/                   # End-to-end tests (cchain, xchain, pchain, node, client)
   Makefile               # Build, test, dev, Docker targets
-  go.mod                 # github.com/luxfi/indexer, Go 1.26.1
+  go.mod                 # lux.network/indexer, Go 1.26.1
 ```

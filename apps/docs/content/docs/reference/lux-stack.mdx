@@ -11,7 +11,7 @@ Lux Stack is a **Docker Compose-based white-label L1 blockchain ecosystem**. Dep
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/stack` |
+| Repo | `lux.network/stack` |
 | Orchestration | Docker Compose (`compose.yml`) |
 | Start | `docker compose up -d` |
 | Dev mode | `docker compose --profile dev up` |
@@ -24,7 +24,7 @@ Lux Stack is a **Docker Compose-based white-label L1 blockchain ecosystem**. Dep
 
 | Service | Image | Port | Purpose |
 |---------|-------|------|---------|
-| `node` | `ghcr.io/luxfi/node:latest` | 9650 (HTTP), 9651 (staking) | Lux consensus blockchain node |
+| `node` | `oci.hanzo.ai/luxdao/node:latest` | 9650 (HTTP), 9651 (staking) | Lux consensus blockchain node |
 | `redis` | `ghcr.io/hanzoai/kv:latest` | 6380 | Cache (2GB max, allkeys-lru) |
 | `ipfs` | `ipfs/kubo:latest` | 5001 (API), 8081 (gateway), 4002 (swarm) | Decentralized storage |
 
@@ -40,13 +40,13 @@ Lux Stack is a **Docker Compose-based white-label L1 blockchain ecosystem**. Dep
 
 | Service | Image | Port | Purpose |
 |---------|-------|------|---------|
-| `explorer` | `ghcr.io/luxfi/explorer:latest` | 4000 | Block explorer |
-| `exchange` | `ghcr.io/luxfi/exchange:latest` | 3000 | DEX / Token exchange |
-| `exchange-api` | `ghcr.io/luxfi/exchange-api:latest` | 3010 | Exchange backend API |
-| `marketplace` | `ghcr.io/luxfi/marketplace:latest` | 3001 | NFT marketplace |
-| `bridge` | `ghcr.io/luxfi/bridge:latest` | 3002 | Cross-chain bridge (to Lux mainnet) |
-| `finance` | `ghcr.io/luxfi/finance:latest` | 3003 | DeFi platform |
-| `wallet` | `ghcr.io/luxfi/wallet:latest` | 3004 | Web wallet |
+| `explorer` | `oci.hanzo.ai/luxdao/explorer:latest` | 4000 | Block explorer |
+| `exchange` | `oci.hanzo.ai/luxdao/exchange:latest` | 3000 | DEX / Token exchange |
+| `exchange-api` | `oci.hanzo.ai/luxdao/exchange-api:latest` | 3010 | Exchange backend API |
+| `marketplace` | `oci.hanzo.ai/luxdao/marketplace:latest` | 3001 | NFT marketplace |
+| `bridge` | `oci.hanzo.ai/luxdao/bridge:latest` | 3002 | Cross-chain bridge (to Lux mainnet) |
+| `finance` | `oci.hanzo.ai/luxdao/finance:latest` | 3003 | DeFi platform |
+| `wallet` | `oci.hanzo.ai/luxdao/wallet:latest` | 3004 | Web wallet |
 | `graph-node` | `graphprotocol/graph-node:latest` | 8000 (HTTP), 8001 (WS), 8020 (admin) | Subgraph indexing |
 
 ### Optional: Chain Indexers (`--profile indexers`)

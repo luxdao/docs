@@ -34,8 +34,8 @@ to ~/.lux/plugins/packages/&lt;org>/&lt;name>/&lt;version>/.
 Package format: &lt;org>/&lt;name> or &lt;org>/&lt;name>@&lt;version>
 
 Examples:
-  lux vm install luxfi/evm           # Install latest
-  lux vm install luxfi/evm@v1.0.0    # Install specific version
+  lux vm install lux.network/evm           # Install latest
+  lux vm install lux.network/evm@v1.0.0    # Install specific version
   lux vm install myuser/myvm         # Install from any org
 
 **Usage:**
@@ -57,13 +57,13 @@ Link a local VM binary to the plugins directory for development.
 Creates a proper package entry and VMID symlink for a locally built VM binary.
 Use this during development to test local builds with the node.
 
-Package format: &lt;org>/&lt;name> (e.g., luxfi/evm, myuser/myvm)
+Package format: &lt;org>/&lt;name> (e.g., lux.network/evm, myuser/myvm)
 
 The binary must exist and be executable.
 
 Examples:
-  lux vm link luxfi/evm ~/work/lux/evm/build/evm
-  lux vm link luxfi/evm ~/work/lux/evm/build/evm --version v1.2.3-dev
+  lux vm link lux.network/evm ~/work/lux/evm/build/evm
+  lux vm link lux.network/evm ~/work/lux/evm/build/evm --version v1.2.3-dev
   lux vm link myuser/myvm /path/to/myvm/build/myvm
 
 **Usage:**

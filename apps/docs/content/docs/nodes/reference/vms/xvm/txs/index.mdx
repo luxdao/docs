@@ -1,22 +1,22 @@
 ---
 title: "txs"
-description: "Package txs is the X-chain (xvm) transaction package for the luxfi/node binary."
+description: "Package txs is the X-chain (xvm) transaction package for the lux.network/node binary."
 ---
 
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/node/vms/xvm/txs"
+import "lux.network/node/vms/xvm/txs"
 ```
 
-Package txs is the X-chain (xvm) transaction package for the luxfi/node
+Package txs is the X-chain (xvm) transaction package for the lux.network/node
 binary. It owns the native-ZAP struct-is-wire tx codec: the signed-tx
 envelope (wire.SignedTx), the per-type unsigned bodies keyed by a 1-byte
 xkind discriminator, and the per-fx Initial-State / Operation accessors the
 X-VM uses to build, sign, and parse on-chain transactions.
 
 There is no pcodecs.Manager, no linearcodec, and no reflection-driven slot
-map. Each tx type serializes itself directly onto a github.com/luxfi/zap
+map. Each tx type serializes itself directly onto a lux.network/zap
 buffer; polymorphic fx primitives (outputs, inputs, operations, credentials)
 name themselves on the wire via their (TypeKind, ShapeKind) envelope and are
 reconstructed by envelope dispatch (fxwire.go).

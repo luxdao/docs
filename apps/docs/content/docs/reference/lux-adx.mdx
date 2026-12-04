@@ -11,8 +11,8 @@ ADX is a **high-performance Connected TV (CTV) ad exchange** designed for 100M+ 
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/adx` |
-| Module | `github.com/luxfi/adx` |
+| Repo | `lux.network/adx` |
+| Module | `lux.network/adx` |
 | Go | 1.26.1 |
 | Branch | `main` |
 | Exchange Port | 8080 |
@@ -21,18 +21,18 @@ ADX is a **high-performance Connected TV (CTV) ad exchange** designed for 100M+ 
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` packages -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` packages -- NEVER `go-ethereum` or `luxfi`
 2. NEVER use well-known test keys -- generate fresh keys via `LUX_MNEMONIC`
 3. FoundationDB 7.3.27+ required for storage backend
 
 ## Key Dependencies
 
 ```
-github.com/luxfi/crypto@v1.17.38     — Cryptographic primitives
-github.com/luxfi/database@v1.2.17    — Storage layer
-github.com/luxfi/metric@v1.4.9       — Prometheus metrics
-github.com/luxfi/cache@v1.1.0        — Caching layer
-github.com/luxfi/geth@v1.16.69       — EVM integration (indirect)
+lux.network/crypto@v1.17.38     — Cryptographic primitives
+lux.network/database@v1.2.17    — Storage layer
+lux.network/metric@v1.4.9       — Prometheus metrics
+lux.network/cache@v1.1.0        — Caching layer
+lux.network/geth@v1.16.69       — EVM integration (indirect)
 github.com/prebid/openrtb/v20        — OpenRTB 2.5/3.0 types
 github.com/gin-gonic/gin@v1.10.1     — HTTP framework
 go.uber.org/zap@v1.27.1              — Structured logging
@@ -42,7 +42,7 @@ github.com/prometheus/client_golang   — Metrics
 ## Architecture
 
 ```
-luxfi/adx
+lux.network/adx
 ├── cmd/
 │   ├── adx-exchange/    — CTV ad exchange server
 │   ├── adx-miner/       — Home miner node
@@ -89,7 +89,7 @@ luxfi/adx
 ### Build and run
 
 ```bash
-git clone https://github.com/luxfi/adx.git
+git clone https://github.com/luxdao/adx.git
 cd adx
 
 # Build all binaries
@@ -112,7 +112,7 @@ docker-compose up -d
 ### Run a home miner
 
 ```bash
-go install github.com/luxfi/adx/cmd/adx-miner@latest
+go install lux.network/adx/cmd/adx-miner@latest
 
 adx-miner start \
   --wallet YOUR_WALLET_ADDRESS \
@@ -220,8 +220,8 @@ encrypted, _ := hpke.Seal(bidData, pub, aad)
 ## Docker
 
 ```bash
-docker build -t luxfi/adx-exchange:latest .
-docker run -p 8080:8080 -p 8081:8081 luxfi/adx-exchange:latest
+docker build -t lux.network/adx-exchange:latest .
+docker run -p 8080:8080 -p 8081:8081 lux.network/adx-exchange:latest
 ```
 
 Health check at `http://localhost:8080/health`. Requires FoundationDB client library.

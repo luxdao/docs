@@ -5,15 +5,15 @@ description: "Multi-Framework Component Library"
 
 ## Overview
 
-Lux UI (`@luxfi/ui`) is a comprehensive design system and component library for the Lux ecosystem. It is a pnpm monorepo built on top of shadcn/ui, extended with domain-specific packages for commerce, web3, finance, 3D, animation, and agent UI. Supports React, Vue, Svelte, and React Native via multi-framework registry system. Published to npm as `@luxfi/ui` at version 5.3.37.
+Lux UI (`@luxdao/ui`) is a comprehensive design system and component library for the Lux ecosystem. It is a pnpm monorepo built on top of shadcn/ui, extended with domain-specific packages for commerce, web3, finance, 3D, animation, and agent UI. Supports React, Vue, Svelte, and React Native via multi-framework registry system. Published to npm as `@luxdao/ui` at version 5.3.37.
 
 ## Repository
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/ui` |
+| Repo | `lux.network/ui` |
 | Local | `~/work/lux/ui/` |
-| Package | `@luxfi/ui` v5.3.37 |
+| Package | `@luxdao/ui` v5.3.37 |
 | License | MIT |
 | Homepage | `https://ui.lux.finance` |
 | Package Manager | pnpm 9.0.6 |
@@ -42,13 +42,13 @@ Lux UI (`@luxfi/ui`) is a comprehensive design system and component library for 
 
 ```
 ~/work/lux/ui/
-  package.json          # Root workspace (@luxfi/ui v0.1.0)
+  package.json          # Root workspace (@luxdao/ui v0.1.0)
   pnpm-workspace.yaml   # app, apps/*, packages/*, pkg/*
   brand.config.ts       # Theme: pure black/white monochrome
   components.json       # shadcn/ui component registry config
   playwright.config.ts  # E2E test configuration
 
-  app/                  # Main docs/registry app (@luxfi/ui-web)
+  app/                  # Main docs/registry app (@luxdao/ui-web)
     components/         # 60+ component implementations
     registry/           # Component registry system
     hooks/              # 13 React hooks
@@ -67,7 +67,7 @@ Lux UI (`@luxfi/ui`) is a comprehensive design system and component library for 
     tests/              # Shared test utilities
 
   pkg/                  # Domain-specific packages
-    ui/                 # Core component library (@luxfi/ui v5.3.37)
+    ui/                 # Core component library (@luxdao/ui v5.3.37)
     brand/              # Brand assets and tokens
     commerce/           # E-commerce components
     checkout/           # Checkout flow components
@@ -82,7 +82,7 @@ Lux UI (`@luxfi/ui`) is a comprehensive design system and component library for 
 
 ## Core Component Library (pkg/ui/)
 
-Published as `@luxfi/ui` v5.3.37 to npm. Source in `pkg/ui/src/`:
+Published as `@luxdao/ui` v5.3.37 to npm. Source in `pkg/ui/src/`:
 
 ### Component Categories
 
@@ -116,7 +116,7 @@ Published as `@luxfi/ui` v5.3.37 to npm. Source in `pkg/ui/src/`:
 
 | Package | Path | Purpose |
 |---------|------|---------|
-| `@luxfi/ui` | `pkg/ui/` | Core library (5.3.37) |
+| `@luxdao/ui` | `pkg/ui/` | Core library (5.3.37) |
 | Brand | `pkg/brand/` | Brand tokens, logos, colors |
 | Commerce | `pkg/commerce/` | Product cards, cart, pricing |
 | Checkout | `pkg/checkout/` | Payment flow, address, summary |
@@ -223,7 +223,7 @@ Forked shadcn CLI (v3.8.4) for component installation:
 
 | Repo | Purpose |
 |------|---------|
-| `github.com/luxfi/market` | NFT marketplace using these components |
-| `github.com/luxfi/docs` | Documentation site using these components |
-| `github.com/luxfi/explorer` | Block explorer using these components |
-| `github.com/luxfi/bridge` | Bridge UI using these components |
+| `lux.network/market` | NFT marketplace using these components |
+| `lux.network/docs` | Documentation site using these components |
+| `lux.network/explorer` | Block explorer using these components |
+| `lux.network/bridge` | Bridge UI using these components |

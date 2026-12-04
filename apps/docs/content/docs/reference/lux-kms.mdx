@@ -5,7 +5,7 @@ description: "Documentation for Lux KMS"
 
 ## Overview
 
-`github.com/luxfi/kms` is an open-source, enterprise-grade Key Management Service providing centralized secret management, cryptographic key operations, PKI (Private Certificate Authority), SSH certificate signing, and HSM integration. The platform consists of a Node.js/Fastify backend, a React/TypeScript frontend, a Go-based Kubernetes operator, and Helm charts for deployment. It is the secret management backbone for the Lux ecosystem, deployed at `kms.hanzo.ai` (Hanzo's hosted instance) and self-hostable via Docker or Kubernetes.
+`lux.network/kms` is an open-source, enterprise-grade Key Management Service providing centralized secret management, cryptographic key operations, PKI (Private Certificate Authority), SSH certificate signing, and HSM integration. The platform consists of a Node.js/Fastify backend, a React/TypeScript frontend, a Go-based Kubernetes operator, and Helm charts for deployment. It is the secret management backbone for the Lux ecosystem, deployed at `kms.hanzo.ai` (Hanzo's hosted instance) and self-hostable via Docker or Kubernetes.
 
 ## When to use
 
@@ -160,7 +160,7 @@ kms/
         ...                   # 70+ service directories
   frontend/                   # React 18 / Vite / Tailwind / Radix UI / i18next (12 languages)
   k8-operator/                # Go-based Kubernetes operator
-    go.mod                    # github.com/luxfi/kms/k8-operator (Go 1.26)
+    go.mod                    # lux.network/kms/k8-operator (Go 1.26)
     main.go                   # Operator entrypoint
     controllers/              # Reconciliation controllers
     api/                      # CRD API types
@@ -181,7 +181,7 @@ The K8s operator (`k8-operator/`) is a Go application using controller-runtime. 
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/kms-go` | v0.5.98 | KMS Go SDK |
+| `lux.network/kms-go` | v0.5.98 | KMS Go SDK |
 | `sigs.k8s.io/controller-runtime` | v0.14.4 | K8s controller framework |
 | `k8s.io/api` | v0.26.1 | K8s API types |
 | `k8s.io/client-go` | v0.26.1 | K8s client |

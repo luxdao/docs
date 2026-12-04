@@ -4,7 +4,7 @@ description: Using HSM with the Lux MPC threshold signing network
 icon: Lock
 ---
 
-The Lux MPC daemon (`github.com/luxfi/mpc`) uses HSM for three purposes:
+The Lux MPC daemon (`lux.network/mpc`) uses HSM for three purposes:
 
 1. **Intent co-signing** — server-side HSM signature on every approved transaction
 2. **ZapDB password decryption** — unlocking the encrypted key share database
@@ -104,7 +104,7 @@ When `--hsm-attest` is enabled, every threshold signature share produced by the 
 The `KeyShareVault` provides AES-256-GCM encrypted storage for threshold key shares. The encryption key is derived from the HSM password provider:
 
 ```go
-import "github.com/luxfi/hsm"
+import "lux.network/hsm"
 
 // Create vault backed by cloud KMS password
 vault := hsm.NewKeyShareVault(passwordProvider, "kms-key-id")
@@ -133,8 +133,8 @@ The `HSMAttestingSigner` wraps any `threshold.Signer` with HSM attestation:
 
 ```go
 import (
-    "github.com/luxfi/hsm"
-    "github.com/luxfi/crypto/threshold"
+    "lux.network/hsm"
+    "lux.network/crypto/threshold"
 )
 
 // Create inner threshold signer (BLS, FROST, CGGMP21, or Pulsar)

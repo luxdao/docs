@@ -9,7 +9,7 @@ Lux Cloud can be deployed via Docker Compose for development or Kubernetes for p
 ## Docker Compose (Development)
 
 ```bash
-git clone https://github.com/luxfi/cloud
+git clone https://github.com/luxdao/cloud
 cd cloud
 
 # Configure
@@ -25,7 +25,7 @@ This starts the API gateway, RPC proxy, indexer, PostgreSQL, and Redis.
 ## Docker (Standalone)
 
 ```bash
-docker pull ghcr.io/luxfi/cloud:latest
+docker pull oci.hanzo.ai/luxdao/cloud:latest
 
 docker run -d \
   -p 3000:3000 \
@@ -33,14 +33,14 @@ docker run -d \
   -e REDIS_URL=redis://... \
   -e RPC_ENDPOINTS=http://luxd:9630 \
   -e API_KEY_SALT=your-secret-salt \
-  ghcr.io/luxfi/cloud:latest
+  oci.hanzo.ai/luxdao/cloud:latest
 ```
 
 ## Kubernetes (Production)
 
 ```bash
 # Using Helm
-helm install cloud luxfi/cloud \
+helm install cloud lux.network/cloud \
   --namespace cloud \
   --create-namespace \
   --set database.url=postgres://... \

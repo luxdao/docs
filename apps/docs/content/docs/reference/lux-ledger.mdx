@@ -5,7 +5,7 @@ description: "Documentation for Lux Ledger - Hardware Wallet Integration"
 
 ## Overview
 
-Lux Ledger (`github.com/luxfi/ledger`) is a **Go client library** for interacting with the Lux app on Ledger hardware wallets (Nano S, Nano X, Nano S Plus, Stax, Flex). It implements the APDU protocol over USB HID for key derivation (BIP32/BIP44), address generation, transaction signing, hash signing, and multi-signature support. The repository also contains the **Rust source for the Ledger app itself** in `/rust/`.
+Lux Ledger (`lux.network/ledger`) is a **Go client library** for interacting with the Lux app on Ledger hardware wallets (Nano S, Nano X, Nano S Plus, Stax, Flex). It implements the APDU protocol over USB HID for key derivation (BIP32/BIP44), address generation, transaction signing, hash signing, and multi-signature support. The repository also contains the **Rust source for the Ledger app itself** in `/rust/`.
 
 ## When to use
 
@@ -17,7 +17,7 @@ Lux Ledger (`github.com/luxfi/ledger`) is a **Go client library** for interactin
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` packages -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` packages -- NEVER `go-ethereum` or `luxfi`
 2. NEVER bump Go package versions above v1.x.x
 3. Tests require a **physical Ledger device** with the Lux app installed and unlocked
 4. HRP (human-readable part) must be  &lt;= 83 characters
@@ -27,7 +27,7 @@ Lux Ledger (`github.com/luxfi/ledger`) is a **Go client library** for interactin
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/ledger` |
+| Module | `lux.network/ledger` |
 | Go | 1.26.1 |
 | License | Apache 2.0 |
 | Package Type | Library (no binary) |
@@ -109,9 +109,9 @@ ok := ledger.VerifySignature(pubkey, hash, signature)
 ### Key Dependencies
 
 ```
-github.com/luxfi/hid@v0.9.3       -- USB HID device access
-github.com/luxfi/ids@v1.2.9       -- Lux ID types (ShortID)
-github.com/luxfi/crypto@v1.17.38  -- Cryptographic primitives
+lux.network/hid@v0.9.3       -- USB HID device access
+lux.network/ids@v1.2.9       -- Lux ID types (ShortID)
+lux.network/crypto@v1.17.38  -- Cryptographic primitives
 github.com/btcsuite/btcd/btcec/v2 -- secp256k1 ECDSA
 github.com/mr-tron/base58         -- Base58 encoding (chain IDs)
 go.uber.org/zap                    -- Structured logging

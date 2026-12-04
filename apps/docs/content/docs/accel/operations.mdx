@@ -7,7 +7,7 @@ icon: Settings
 ## Crypto Operations
 
 ```go
-import "github.com/luxfi/accel/ops/crypto"
+import "lux.network/accel/ops/crypto"
 
 // Batch verify 10000 signatures
 results := crypto.BatchVerify(signatures, messages, pubkeys)
@@ -19,7 +19,7 @@ root := crypto.MerkleRoot(leaves)
 ## ZK Operations
 
 ```go
-import "github.com/luxfi/accel/ops/zk"
+import "lux.network/accel/ops/zk"
 
 // Number Theoretic Transform
 result := zk.NTT(coefficients)
@@ -31,7 +31,7 @@ point := zk.MSM(scalars, points)
 ## DEX Operations
 
 ```go
-import "github.com/luxfi/accel/ops/dex"
+import "lux.network/accel/ops/dex"
 
 // Batch AMM price computation
 prices := dex.BatchAMMPrices(pools, amounts)

@@ -12,13 +12,13 @@ This page names them apart. Everywhere else in these docs, the unqualified word
 
 | Layer | Module | Header | What it does |
 |---|---|---|---|
-| 1 · **arena codec** | `luxfi/zap` | 16 bytes, little-endian, magic `ZAP\0` | Turns a struct into bytes you can read fields out of without parsing |
-| 2 · **frame RPC** | `luxfi/api/zap` · `luxcpp/zap-cpp-core` | 5 bytes, big-endian, + a 4-byte request id | Multiplexes request/response over one connection |
+| 1 · **arena codec** | `lux.network/zap` | 16 bytes, little-endian, magic `ZAP\0` | Turns a struct into bytes you can read fields out of without parsing |
+| 2 · **frame RPC** | `lux.network/api/zap` · `luxcpp/zap-cpp-core` | 5 bytes, big-endian, + a 4-byte request id | Multiplexes request/response over one connection |
 | 3 · **HTTP over ZAP** | `zap-proto/http` | layer 2 | `net/http` semantics on the ZAP transport |
 | 4 · **zip** | `zap-proto/zip` | layer 3 | Declares an operation once and projects it onto every interface |
 
 A fifth framing, unrelated to all of these, carries the post-quantum peer
-handshake: a bare 4-byte big-endian length prefix in `luxfi/node`'s
+handshake: a bare 4-byte big-endian length prefix in `lux.network/node`'s
 `network/peer`, capped at 16 KiB. It has no type byte, no magic and no request
 id. It is not part of this family and only looks like layer 2 from a distance.
 
@@ -29,7 +29,7 @@ integer is little-endian and offsets are relative to the offset field itself.
 Full detail, including the header rules a decoder must enforce, is on the
 [ZAP page](/zap).
 
-Implementations: Go (`luxfi/zap`), Rust (`hanzo-zap`), Python, TypeScript.
+Implementations: Go (`lux.network/zap`), Rust (`hanzo-zap`), Python, TypeScript.
 **There is no C++ arena codec.** A C++ service speaks layer 2.
 
 ## Layer 2 — the frame RPC
@@ -59,7 +59,7 @@ Payload scalars here are **big-endian** — the opposite of layer 1 — and byte
 and strings carry a `u32` length prefix. This is the clearest reason the two
 layers cannot be treated as one protocol with a version field.
 
-Implementations: Go (`luxfi/api/zap`), C++ (`luxcpp/zap-cpp-core`). The C++
+Implementations: Go (`lux.network/api/zap`), C++ (`luxcpp/zap-cpp-core`). The C++
 constants — header size, request-id size, message cap, both flags, the mask —
 match Go's exactly. **There is no Rust frame RPC.**
 

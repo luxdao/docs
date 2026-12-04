@@ -11,10 +11,10 @@ Lux Exchange is the full-stack decentralized exchange infrastructure for the Lux
 
 | Repo | Path | Module | Language | Purpose |
 |------|------|--------|----------|---------|
-| **exchange** | `~/work/lux/exchange/` | `github.com/luxfi/exchange` | TypeScript | Nx monorepo: web/mobile/extension frontend + all SDK packages |
-| **exchange-api** | `~/work/lux/exchange-api/` | `@luxfi/exchange-api` v0.1.0 | TypeScript | GraphQL proxy: routes Lux/Zoo queries to subgraphs, proxies rest to Uniswap |
+| **exchange** | `~/work/lux/exchange/` | `lux.network/exchange` | TypeScript | Nx monorepo: web/mobile/extension frontend + all SDK packages |
+| **exchange-api** | `~/work/lux/exchange-api/` | `@luxdao/exchange-api` v0.1.0 | TypeScript | GraphQL proxy: routes Lux/Zoo queries to subgraphs, proxies rest to Uniswap |
 | **exchange-sdk** | `~/work/lux/exchange-sdk/` | `@hanzo/matching-engine` v1.0.1 | TypeScript | CLOB order book engine with Fibonacci heap matching |
-| **exchange-proxy** | `~/work/lux/exchange-proxy/` | `github.com/luxfi/exchange-proxy` | Go 1.23 | CORS reverse proxy to Uniswap API endpoints with in-memory TTL cache |
+| **exchange-proxy** | `~/work/lux/exchange-proxy/` | `lux.network/exchange-proxy` | Go 1.23 | CORS reverse proxy to Uniswap API endpoints with in-memory TTL cache |
 
 ## Quick Reference
 
@@ -120,13 +120,13 @@ Cache strategy: tokens/chains 5min, pools/positions 30s, quotes/prices 5s, Graph
 ### Package Dependency Graph
 
 ```
-@luxfi/web (apps/web)
-  +-- @luxfi/exchange (packages/exchange)
-  |     +-- @luxfi/config
+@luxdao/web (apps/web)
+  +-- @luxdao/exchange (packages/exchange)
+  |     +-- @luxdao/config
   |     +-- viem, wagmi
-  +-- @luxfi/ui (packages/ui)
-  |     +-- @luxfi/config
-  +-- @luxfi/api (packages/api)
+  +-- @luxdao/ui (packages/ui)
+  |     +-- @luxdao/config
+  +-- @luxdao/api (packages/api)
   +-- lx (packages/lx)
         +-- @apollo/client
         +-- @luxamm/sdk-core, v2-sdk, v3-sdk, v4-sdk
@@ -344,7 +344,7 @@ Positions are NFTs managed by the NonfungiblePositionManager:
 - `tokenOfOwnerByIndex(owner, i)` returns NFT token ID
 - `positions(tokenId)` returns full position state (token0, token1, fee, tickLower, tickUpper, liquidity, tokensOwed0, tokensOwed1)
 
-### 8. SDK Usage (@luxfi/exchange)
+### 8. SDK Usage (@luxdao/exchange)
 
 ```typescript
 
@@ -488,8 +488,8 @@ candles.get                 -- Request historical candles
 
 | Source | URL | Data |
 |--------|-----|------|
-| V2 Subgraph | `subgraph.lux.network/subgraphs/name/luxfi/uniswap-v2` | Pairs, reserves, swaps, token prices |
-| V3 Subgraph | `subgraph.lux.network/subgraphs/name/luxfi/uniswap-v3` | Pools, ticks, positions, concentrated liquidity |
+| V2 Subgraph | `subgraph.lux.network/subgraphs/name/luxdao/uniswap-v2` | Pairs, reserves, swaps, token prices |
+| V3 Subgraph | `subgraph.lux.network/subgraphs/name/luxdao/uniswap-v3` | Pools, ticks, positions, concentrated liquidity |
 | Blockscout | `api-explore.lux.network/api/v2/tokens` | ERC-20 token metadata, holder counts |
 | G-Chain GraphQL | `localhost:9630/v1/chain/g/graphql` | Native blockchain data (blocks, accounts, balances) |
 | DEX Gateway | `dex.lux.network` | Unified quote/swap API |
@@ -541,8 +541,8 @@ npm run build && npm start  # Production
 
 # Environment
 BLOCKSCOUT_API=https://api-explore.lux.network
-SUBGRAPH_URL=https://subgraph.lux.network/subgraphs/name/luxfi/uniswap-v2
-SUBGRAPH_V3_URL=https://subgraph.lux.network/subgraphs/name/luxfi/uniswap-v3
+SUBGRAPH_URL=https://subgraph.lux.network/subgraphs/name/luxdao/uniswap-v2
+SUBGRAPH_V3_URL=https://subgraph.lux.network/subgraphs/name/luxdao/uniswap-v3
 UNISWAP_API=https://interface.gateway.uniswap.org/v1/graphql
 PORT=4000
 ```
@@ -676,12 +676,12 @@ api-exchange.lux.network -> exchange-api (:4000)
 
 | Component | Repo | Description |
 |-----------|------|-------------|
-| Standard Contracts | `github.com/luxfi/standard` | V2/V3 AMM deployment scripts |
-| Markets (Morpho Blue) | `github.com/luxfi/markets` | Lending/borrowing protocol |
-| V2 Subgraph | `github.com/luxfi/uni-v2-subgraph` | V2 pair indexer |
-| V3 Subgraph | `github.com/luxfi/uni-v3-subgraph` | V3 pool indexer |
-| V4 Subgraph | `github.com/luxfi/uni-v4-subgraph` | V4 hooks indexer |
-| DEX Gateway | `github.com/luxfi/dex` | Go gateway service |
+| Standard Contracts | `lux.network/standard` | V2/V3 AMM deployment scripts |
+| Markets (Morpho Blue) | `lux.network/markets` | Lending/borrowing protocol |
+| V2 Subgraph | `lux.network/uni-v2-subgraph` | V2 pair indexer |
+| V3 Subgraph | `lux.network/uni-v3-subgraph` | V3 pool indexer |
+| V4 Subgraph | `lux.network/uni-v4-subgraph` | V4 hooks indexer |
+| DEX Gateway | `lux.network/dex` | Go gateway service |
 
 ## Known Issues
 

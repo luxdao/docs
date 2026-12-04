@@ -11,12 +11,12 @@ Lux Operator is a **Kubernetes operator** written in Rust that manages Lux Netwo
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/operator` |
+| Repo | `lux.network/operator` |
 | Branch | `main` |
 | Crate | `lux-operator` v0.3.12 |
 | Language | Rust (edition 2021) |
 | Binary | `lux-operator` |
-| Image | `ghcr.io/luxfi/operator:v0.3.12` |
+| Image | `oci.hanzo.ai/luxdao/operator:v0.3.12` |
 | Namespace | `lux-system` |
 | Health port | 8081 (`/healthz`, `/readyz`) |
 | Metrics port | 8080 (`/metrics`) |
@@ -71,7 +71,7 @@ spec:
   networkId: 1        # 1=mainnet, 2=testnet, 3=devnet
   validators: 15      # Number of validator nodes
   image:
-    repository: ghcr.io/luxfi/node
+    repository: oci.hanzo.ai/luxdao/node
     tag: latest
   resources:
     requests:
@@ -146,7 +146,7 @@ K8s deployment spec: 1 replica, 100m-1 CPU, 128Mi-512Mi memory, liveness/readine
 cargo build --release
 
 # Docker
-docker build --platform linux/amd64 -t ghcr.io/luxfi/operator:v0.3.12 .
+docker build --platform linux/amd64 -t oci.hanzo.ai/luxdao/operator:v0.3.12 .
 ```
 
 ## Environment Manifests

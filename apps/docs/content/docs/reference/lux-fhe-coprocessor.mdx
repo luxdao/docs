@@ -5,11 +5,11 @@ description: "The coprocessor is a Go service with three binaries: gateway block
 
 ## Overview
 
-The FHE Coprocessor (`github.com/luxfi/fhe-coprocessor`) is a distributed computation engine that processes Fully Homomorphic Encryption operations off-chain on behalf of the Lux blockchain. It listens for FHE events emitted by on-chain smart contracts (via the FHEVM precompiles), executes TFHE operations on encrypted ciphertexts using worker pools, and submits results back to the chain.
+The FHE Coprocessor (`lux.network/fhe-coprocessor`) is a distributed computation engine that processes Fully Homomorphic Encryption operations off-chain on behalf of the Lux blockchain. It listens for FHE events emitted by on-chain smart contracts (via the FHEVM precompiles), executes TFHE operations on encrypted ciphertexts using worker pools, and submits results back to the chain.
 
-The coprocessor is a Go service with three binaries: **gateway** (blockchain event listener), **scheduler** (worker coordination), and **tfhe-worker** (FHE compute). Jobs flow through a Redis queue. Ciphertext blobs are stored on disk (content-addressed by SHA-256 hash) with optional Redis or in-memory caching. The actual FHE computation is performed via `github.com/luxfi/fhe`, which provides TFHE operations (add, sub, mul, comparison, bitwise, shifts, rotations, min/max, negation) on serialized ciphertexts.
+The coprocessor is a Go service with three binaries: **gateway** (blockchain event listener), **scheduler** (worker coordination), and **tfhe-worker** (FHE compute). Jobs flow through a Redis queue. Ciphertext blobs are stored on disk (content-addressed by SHA-256 hash) with optional Redis or in-memory caching. The actual FHE computation is performed via `lux.network/fhe`, which provides TFHE operations (add, sub, mul, comparison, bitwise, shifts, rotations, min/max, negation) on serialized ciphertexts.
 
-This is the Go-native coprocessor. The Rust-based coprocessor lives in `github.com/luxfi/fhevm/coprocessor/` (see `lux/lux-fhevm.md`). Both serve the same architectural role -- offloading FHE computation from the EVM -- but target different deployment contexts.
+This is the Go-native coprocessor. The Rust-based coprocessor lives in `lux.network/fhevm/coprocessor/` (see `lux/lux-fhevm.md`). Both serve the same architectural role -- offloading FHE computation from the EVM -- but target different deployment contexts.
 
 ## When to use
 
@@ -23,8 +23,8 @@ This is the Go-native coprocessor. The Rust-based coprocessor lives in `github.c
 ## Hard requirements
 
 1. Go 1.26.1
-2. `github.com/luxfi/fhe` v1.7.5 -- the TFHE library. Lux-native FHE; the coprocessor uses it directly with no external library wrapping.
-3. `github.com/luxfi/lattice/v7` v7.0.0 (indirect, via luxfi/fhe) -- NEVER use raw Lattigo.
+2. `lux.network/fhe` v1.7.5 -- the TFHE library. Lux-native FHE; the coprocessor uses it directly with no external library wrapping.
+3. `lux.network/lattice/v7` v7.0.0 (indirect, via lux.network/fhe) -- NEVER use raw Lattigo.
 4. Redis 7+ for the job queue and optional ciphertext storage.
 5. NATS (optional) -- the queue package implements both Redis and NATS JetStream backends.
 6. A TFHE server key file for real computation. Without `-server-key`, the worker starts with a mock key (development only).
@@ -33,7 +33,7 @@ This is the Go-native coprocessor. The Rust-based coprocessor lives in `github.c
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/fhe-coprocessor` |
+| Module | `lux.network/fhe-coprocessor` |
 | Go version | 1.26.1 |
 | Binaries | `tfhe-worker`, `gateway`, `scheduler` |
 | Gateway port | 8080 |
@@ -41,7 +41,7 @@ This is the Go-native coprocessor. The Rust-based coprocessor lives in `github.c
 | Worker metrics port | 9090 |
 | Queue backends | Redis (primary), NATS JetStream |
 | Storage backends | File (default), Redis, Memory, Cached (memory + any backend) |
-| Key dependency | `github.com/luxfi/fhe` v1.7.5 |
+| Key dependency | `lux.network/fhe` v1.7.5 |
 
 ## Core Concepts
 
@@ -66,7 +66,7 @@ Blockchain Events
   +---------+  ciphertexts | per process     |
                            +-----------------+
                                  |
-                           github.com/luxfi/fhe
+                           lux.network/fhe
                            (TFHE operations)
 ```
 
@@ -109,7 +109,7 @@ Blockchain Events
 2. For compute events: creates a `Job` with operation code and ciphertext handles, pushes to Redis list `fhe:queue:<name>`
 3. Worker pops job via `BRPOP`, updates status to `StatusProcessing`
 4. Worker loads LHS (and optionally RHS) ciphertext from file storage
-5. Worker calls `fhe.Adapter.Execute()` which deserializes ciphertexts, runs the TFHE operation via `github.com/luxfi/fhe`, and serializes the result
+5. Worker calls `fhe.Adapter.Execute()` which deserializes ciphertexts, runs the TFHE operation via `lux.network/fhe`, and serializes the result
 6. Worker stores result ciphertext, updates job to `StatusCompleted` with result handle
 7. On failure: job status becomes `StatusFailed` with error message
 
@@ -161,7 +161,7 @@ make stop               # Kill all local services
 
 ## Troubleshooting
 
-**"no server key provided, using mock key"** -- The worker starts without real FHE computation capability. Pass `-server-key /path/to/server.key` with a valid TFHE server key generated by `github.com/luxfi/fhe`.
+**"no server key provided, using mock key"** -- The worker starts without real FHE computation capability. Pass `-server-key /path/to/server.key` with a valid TFHE server key generated by `lux.network/fhe`.
 
 **Redis connection refused** -- Ensure Redis is running on the configured address. Default is `localhost:6379`. Use `-redis` flag or start via `docker run -d -p 6379:6379 redis:alpine`.
 
@@ -175,7 +175,7 @@ make stop               # Kill all local services
 
 ## Related Skills
 
-- `lux/lux-fhe.md` -- Core Go FHE library (`github.com/luxfi/fhe`) that powers the worker's TFHE operations
+- `lux/lux-fhe.md` -- Core Go FHE library (`lux.network/fhe`) that powers the worker's TFHE operations
 - `lux/lux-fhevm.md` -- FHEVM specification (Go primary, with C++ / GPU (Metal+CUDA) / FPGA accel paths)
 - `lux/lux-evm.md` -- EVM with FHE precompiles that emit the events this coprocessor consumes
 - `lux/lux-lattice.md` -- Underlying lattice cryptography primitives

@@ -28,7 +28,7 @@ signatures, produced by classical MPC:
 | **CGGMP21** | secp256k1 ECDSA | Ethereum-compatible + Bitcoin bridge custody |
 | **FROST** | Schnorr / EdDSA (ed25519) | Schnorr-curve custody |
 
-These come from [`luxfi/mpc`](https://github.com/luxfi/mpc) (v1.16.0). They are
+These come from [`lux.network/mpc`](https://github.com/luxdao/mpc) (v1.16.0). They are
 **not** post-quantum — they exist to sign for chains whose validators expect
 classical signatures.
 
@@ -38,8 +38,8 @@ group signature:
 
 | Kernel | Library | Lattice family | Dealerless | FIPS posture |
 |--------|---------|----------------|------------|--------------|
-| **Pulsar (TALUS)** | [`luxfi/pulsar`](https://github.com/luxfi/pulsar) v1.2.0 | Module-LWE (ML-DSA-65) | keygen via committee/ceremony (Pulsar-MPC / Pulsar-TEE) | byte-equal to stock FIPS-204 |
-| **Corona (Ringtail)** | [`luxfi/corona`](https://github.com/luxfi/corona) v0.8.0 | Ring-LWE | natively dealerless (Pedersen DKG) | not FIPS |
+| **Pulsar (TALUS)** | [`lux.network/pulsar`](https://github.com/luxdao/pulsar) v1.2.0 | Module-LWE (ML-DSA-65) | keygen via committee/ceremony (Pulsar-MPC / Pulsar-TEE) | byte-equal to stock FIPS-204 |
+| **Corona (Ringtail)** | [`lux.network/corona`](https://github.com/luxdao/corona) v0.8.0 | Ring-LWE | natively dealerless (Pedersen DKG) | not FIPS |
 
 Corona's dealerless Pedersen DKG carries the permissionless-public guarantee; see
 [Post-Quantum Security](/post-quantum) for the full TALUS / Ringtail treatment.
@@ -150,7 +150,7 @@ The T-Chain also provides FHE (Fully Homomorphic Encryption) precompiles for con
 | InputVerifier | `0x0200000000000000000000000000000000000082` |
 | Gateway | `0x0200000000000000000000000000000000000083` |
 
-FHE operations use `github.com/luxfi/lattice` for lattice-based cryptography. GPU acceleration is available via CGO; CPU fallbacks are used when CGO is disabled.
+FHE operations use `lux.network/lattice` for lattice-based cryptography. GPU acceleration is available via CGO; CPU fallbacks are used when CGO is disabled.
 
 ## Related LPs
 

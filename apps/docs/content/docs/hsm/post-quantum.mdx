@@ -17,7 +17,7 @@ sig, _ := signer.Sign(ctx, "pq-key", message)
 
 ## Lux Crypto Library
 
-The implementation uses `github.com/luxfi/crypto/mldsa`, which provides:
+The implementation uses `lux.network/crypto/mldsa`, which provides:
 
 - ML-DSA-44, ML-DSA-65, ML-DSA-87 (all three NIST levels)
 - Clean Go API: `GenerateKey`, `PrivateKey.Sign`, `PublicKey.Verify`
@@ -35,15 +35,15 @@ This protects MPC key share fragments in transit against quantum-capable attacke
 
 ## Pulsar: PQ Threshold Signing
 
-`github.com/luxfi/corona` implements lattice-based threshold signing:
+`lux.network/corona` implements lattice-based threshold signing:
 
 - Post-quantum threshold signatures (not just individual PQ signatures)
 - Designed for MPC key generation and signing ceremonies
-- Integrates with the `github.com/luxfi/crypto/threshold` unified scheme interface
+- Integrates with the `lux.network/crypto/threshold` unified scheme interface
 
 ## Threshold Interface
 
-The unified threshold scheme at `github.com/luxfi/crypto/threshold` supports:
+The unified threshold scheme at `lux.network/crypto/threshold` supports:
 
 | Scheme | Type | PQ |
 |--------|------|-----|

@@ -32,7 +32,7 @@ Lux EVM includes 39 custom precompiles accessible as native Solidity calls. Inte
 ### Usage: Post-Quantum Signatures
 
 ```solidity
-import "@luxfi/contracts/precompile/interfaces/IMLDSA.sol";
+import "@luxdao/contracts/precompile/interfaces/IMLDSA.sol";
 
 // Verify a post-quantum ML-DSA signature
 bool valid = IMLDSA.verify(publicKey, message, signature);
@@ -41,7 +41,7 @@ bool valid = IMLDSA.verify(publicKey, message, signature);
 ### Usage: Threshold Signatures
 
 ```solidity
-import "@luxfi/contracts/precompile/interfaces/IFROST.sol";
+import "@luxdao/contracts/precompile/interfaces/IFROST.sol";
 
 // Verify 2-of-3 FROST threshold signature
 FROSTLib.verifyOrRevert(2, 3, aggregatedPubKey, messageHash, signature);
@@ -74,7 +74,7 @@ FROSTLib.verifyOrRevert(2, 3, aggregatedPubKey, messageHash, signature);
 | `0x0504` | Blake3 | `IHash.sol` | ~5K | High-performance hash |
 
 ```solidity
-import "@luxfi/contracts/precompile/interfaces/IHash.sol";
+import "@luxdao/contracts/precompile/interfaces/IHash.sol";
 
 // Poseidon2 hash (ZK-friendly, post-quantum safe)
 bytes32 hash = IHash(0x0501).hash(abi.encode(left, right));

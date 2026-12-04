@@ -5,12 +5,12 @@ index: true
 icon: FileCode
 ---
 
-The Go SDK (`github.com/luxfi/sdk`) provides native Go types and functions for interacting with all Lux chain types. It wraps the Lux node RPC APIs and provides wallet, key management, and transaction building utilities.
+The Go SDK (`lux.network/sdk`) provides native Go types and functions for interacting with all Lux chain types. It wraps the Lux node RPC APIs and provides wallet, key management, and transaction building utilities.
 
 ## Installation
 
 ```bash
-go get github.com/luxfi/sdk@latest
+go get lux.network/sdk@latest
 ```
 
 ## Quick Start
@@ -22,8 +22,8 @@ import (
     "context"
     "fmt"
 
-    "github.com/luxfi/sdk"
-    "github.com/luxfi/sdk/config"
+    "lux.network/sdk"
+    "lux.network/sdk/config"
 )
 
 func main() {
@@ -48,21 +48,21 @@ func main() {
 
 | Package | Import | Purpose |
 |---------|--------|---------|
-| `sdk` | `github.com/luxfi/sdk` | Top-level client, network and blockchain operations |
-| `wallet` | `github.com/luxfi/sdk/wallet` | UTXO and EVM wallet with multi-chain signing |
-| `key` | `github.com/luxfi/sdk/key` | Ed25519, BLS, and secp256k1 key management |
-| `network` | `github.com/luxfi/sdk/network` | Network lifecycle (create, start, stop, delete) |
-| `blockchain` | `github.com/luxfi/sdk/blockchain` | Blockchain creation and deployment |
-| `config` | `github.com/luxfi/sdk/config` | SDK and network configuration |
+| `sdk` | `lux.network/sdk` | Top-level client, network and blockchain operations |
+| `wallet` | `lux.network/sdk/wallet` | UTXO and EVM wallet with multi-chain signing |
+| `key` | `lux.network/sdk/key` | Ed25519, BLS, and secp256k1 key management |
+| `network` | `lux.network/sdk/network` | Network lifecycle (create, start, stop, delete) |
+| `blockchain` | `lux.network/sdk/blockchain` | Blockchain creation and deployment |
+| `config` | `lux.network/sdk/config` | SDK and network configuration |
 
 ## Dependencies
 
-The SDK uses only `luxfi/*` packages for all blockchain operations:
+The SDK uses only `lux.network/*` packages for all blockchain operations:
 
-- `github.com/luxfi/crypto` -- Cryptographic primitives
-- `github.com/luxfi/ids` -- ID types (NodeID, BlockchainID, etc.)
-- `github.com/luxfi/geth` -- EVM interaction
-- `github.com/luxfi/warp` -- Cross-chain messaging
+- `lux.network/crypto` -- Cryptographic primitives
+- `lux.network/ids` -- ID types (NodeID, BlockchainID, etc.)
+- `lux.network/geth` -- EVM interaction
+- `lux.network/warp` -- Cross-chain messaging
 
 ## Related Pages
 

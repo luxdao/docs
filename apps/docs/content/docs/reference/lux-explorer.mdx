@@ -7,9 +7,9 @@ description: "Single-Binary Omni-Chain Block Explorer"
 
 Lux Explorer is a **single-binary Go block explorer** for browsing transactions, contracts, tokens, and network activity across the Lux ecosystem. It indexes an arbitrary number of heterogeneous blockchains concurrently (EVM, DAG, linear, DEX, FHE/threshold, post-quantum, zero-knowledge) with per-chain SQLite storage isolation and end-to-end post-quantum encrypted streaming backups to S3.
 
-The legacy Blockscout-based Elixir explorer is archived at `github.com/luxfi/explorer-v1`.
+The legacy Blockscout-based Elixir explorer is archived at `lux.network/explorer-v1`.
 
-**Repository**: `github.com/luxfi/explorer`
+**Repository**: `lux.network/explorer`
 **License**: MIT
 
 ## Technology Stack
@@ -19,7 +19,7 @@ The legacy Blockscout-based Elixir explorer is archived at `github.com/luxfi/exp
 | Go | 1.26.1 | Single statically-linked binary |
 | SQLite | WAL mode | Per-chain isolation, embedded |
 | BadgerDB | v4 | KV layer for hash/height lookups |
-| Next.js | 15 | Frontend (separate `github.com/luxfi/explore`) |
+| Next.js | 15 | Frontend (separate `lux.network/explore`) |
 | Docker | Alpine 3.19 | Runtime image |
 
 ## Architecture
@@ -93,7 +93,7 @@ go build -o explorer ./cmd/explorer
 ### Docker
 
 ```bash
-docker build -t ghcr.io/luxfi/explorer:latest .
+docker build -t oci.hanzo.ai/luxdao/explorer:latest .
 ```
 
 ### Tests
@@ -129,5 +129,5 @@ explorer/
   multichain/        # 100+ external chain indexer
   {x,a,b,q,t,z,k}chain/  # Per-chain adapters
   config/chains.yaml # Chain configuration
-  go.mod             # github.com/luxfi/explorer
+  go.mod             # lux.network/explorer
 ```

@@ -72,20 +72,20 @@ ALPACA_API_KEY=pk_... ALPACA_API_SECRET=sk_... ./brokerd
 ## Docker
 
 ```bash
-docker build --platform linux/amd64 -t ghcr.io/luxfi/broker:latest .
+docker build --platform linux/amd64 -t oci.hanzo.ai/luxdao/broker:latest .
 docker run -p 8090:8090 \
   -e ALPACA_API_KEY=pk_... \
   -e ALPACA_API_SECRET=sk_... \
-  ghcr.io/luxfi/broker:latest
+  oci.hanzo.ai/luxdao/broker:latest
 ```
 
-Image: `ghcr.io/luxfi/broker` -- 7.5 MB, alpine-based, healthcheck on `/healthz`.
+Image: `oci.hanzo.ai/luxdao/broker` -- 7.5 MB, alpine-based, healthcheck on `/healthz`.
 
 ## Related Projects
 
 | Module | Purpose |
 |--------|---------|
-| [luxfi/compliance](https://github.com/luxfi/compliance) | KYC/AML, identity verification, regulatory frameworks |
-| [luxfi/bank](https://github.com/luxfi/bank) | Customer apps, payments, admin dashboard |
+| [lux.network/compliance](https://github.com/luxdao/compliance) | KYC/AML, identity verification, regulatory frameworks |
+| [lux.network/bank](https://github.com/luxdao/bank) | Customer apps, payments, admin dashboard |
 | [hanzoai/commerce](https://github.com/hanzoai/commerce) | Payment processors (Plaid, Braintree, Stripe) |
 | [hanzoai/iam](https://github.com/hanzoai/iam) | Identity and access management (OAuth2/OIDC) |

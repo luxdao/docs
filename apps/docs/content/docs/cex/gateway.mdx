@@ -147,4 +147,4 @@ Zero-copy binary protocol for ultra-low-latency trading. Cache-line aligned wire
 | GetBestAsk (0x05) | variable | symbol (null-padded) |
 | GetBook (0x06) | 12+ bytes | symbol(8) + levels(4) |
 
-All numeric values use big-endian encoding. Float64 fields use IEEE 754 binary representation. The ZAP protocol shares the same wire format as `luxfi/dex` for cross-compatibility.
+All numeric values use big-endian encoding. Float64 fields use IEEE 754 binary representation. The ZAP protocol shares the same wire format as `lux.network/dex` for cross-compatibility.

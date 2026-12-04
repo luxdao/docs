@@ -5,13 +5,13 @@ description: "Blockchain Storage Abstraction Layer"
 
 ## Overview
 
-Lux Database (`github.com/luxfi/database`) is the Go storage abstraction layer for the Lux blockchain. It defines a unified key-value `Database` interface modeled after Ethereum's database API (enabling direct use of Geth/EVM code) and provides multiple pluggable backends: ZapDB (BadgerDB-based, default), PebbleDB (CockroachDB), LevelDB (Google), and in-memory. Also includes database wrappers for encryption, corruption detection, hooking, prefixing, versioning, metering, and linked-list storage. Used by `github.com/luxfi/node` for all persistent state.
+Lux Database (`lux.network/database`) is the Go storage abstraction layer for the Lux blockchain. It defines a unified key-value `Database` interface modeled after Ethereum's database API (enabling direct use of Geth/EVM code) and provides multiple pluggable backends: ZapDB (BadgerDB-based, default), PebbleDB (CockroachDB), LevelDB (Google), and in-memory. Also includes database wrappers for encryption, corruption detection, hooking, prefixing, versioning, metering, and linked-list storage. Used by `lux.network/node` for all persistent state.
 
 ## Repository
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/database` |
+| Module | `lux.network/database` |
 | Local | `~/work/lux/database/` |
 | Go | 1.26.1 |
 | License | See LICENSE |
@@ -22,18 +22,18 @@ Lux Database (`github.com/luxfi/database`) is the Go storage abstraction layer f
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/zapdb/v4` | v4.9.2 | Default KV backend (BadgerDB-based) |
+| `lux.network/zapdb/v4` | v4.9.2 | Default KV backend (BadgerDB-based) |
 | `github.com/cockroachdb/pebble` | v1.1.5 | PebbleDB backend (build tag) |
 | `github.com/syndtr/goleveldb` | v1.0.1 | LevelDB backend (build tag) |
-| `github.com/luxfi/codec` | v1.1.3 | Binary serialization |
-| `github.com/luxfi/crypto` | v1.17.39 | Encryption for encdb |
-| `github.com/luxfi/ids` | v1.2.9 | ID types |
-| `github.com/luxfi/log` | v1.4.1 | Structured logging |
-| `github.com/luxfi/metric` | v1.5.0 | Prometheus metrics |
-| `github.com/luxfi/cache` | v1.2.1 | Caching layer |
-| `github.com/luxfi/compress` | v0.0.5 | Data compression |
-| `github.com/luxfi/concurrent` | v0.0.3 | Concurrency utilities |
-| `github.com/luxfi/math` | v1.2.3 | Math utilities |
+| `lux.network/codec` | v1.1.3 | Binary serialization |
+| `lux.network/crypto` | v1.17.39 | Encryption for encdb |
+| `lux.network/ids` | v1.2.9 | ID types |
+| `lux.network/log` | v1.4.1 | Structured logging |
+| `lux.network/metric` | v1.5.0 | Prometheus metrics |
+| `lux.network/cache` | v1.2.1 | Caching layer |
+| `lux.network/compress` | v0.0.5 | Data compression |
+| `lux.network/concurrent` | v0.0.3 | Concurrency utilities |
+| `lux.network/math` | v1.2.3 | Math utilities |
 | `github.com/stretchr/testify` | v1.11.1 | Testing assertions |
 | `go.uber.org/mock` | v0.6.0 | Mock generation |
 | `golang.org/x/crypto` | v0.48.0 | Cryptographic primitives |
@@ -104,7 +104,7 @@ CapacityReductionFactor = 2  // Reduction factor for excess capacity
 
 | Item | Value |
 |------|-------|
-| Package | `github.com/luxfi/zapdb/v4` |
+| Package | `lux.network/zapdb/v4` |
 | Wrapper | `database/badgerdb/` (compatibility) |
 | Based on | BadgerDB |
 | Build tag | None (always available) |
@@ -189,7 +189,7 @@ Generated mock implementations:
 
 ```
 ~/work/lux/database/
-  go.mod                 # github.com/luxfi/database, Go 1.26.1
+  go.mod                 # lux.network/database, Go 1.26.1
   database.go            # Core Database/HeightIndex interfaces
   batch.go               # Batch/Batcher interfaces and BatchOps
   iterator.go            # Iterator/Iteratee interfaces
@@ -259,8 +259,8 @@ go test ./memdb/ -v
 
 | Package | Module | Purpose |
 |---------|--------|---------|
-| `github.com/luxfi/zapdb` | v4.9.2 | Default storage engine |
-| `github.com/luxfi/cache` | v1.2.1 | In-memory caching layer |
-| `github.com/luxfi/compress` | v0.0.5 | Data compression |
-| `github.com/luxfi/codec` | v1.1.3 | Binary serialization |
-| `github.com/luxfi/node` | Latest | Primary consumer of this package |
+| `lux.network/zapdb` | v4.9.2 | Default storage engine |
+| `lux.network/cache` | v1.2.1 | In-memory caching layer |
+| `lux.network/compress` | v0.0.5 | Data compression |
+| `lux.network/codec` | v1.1.3 | Binary serialization |
+| `lux.network/node` | Latest | Primary consumer of this package |

@@ -4,12 +4,12 @@ description: System architecture, package structure, and data flow
 icon: GitBranch
 ---
 
-The Lux CEX is a single Go binary (`cexd`) that runs multiple protocol servers, a matching engine, compliance pipeline, surveillance engine, and reporting service. It integrates with `luxfi/broker` for external venue execution and `luxfi/dex` for on-chain order book compatibility.
+The Lux CEX is a single Go binary (`cexd`) that runs multiple protocol servers, a matching engine, compliance pipeline, surveillance engine, and reporting service. It integrates with `lux.network/broker` for external venue execution and `lux.network/dex` for on-chain order book compatibility.
 
 ## Package Structure
 
 ```
-github.com/luxfi/cex/
+lux.network/cex/
   cmd/cexd/          # Main binary — wires everything together
   pkg/
     types/           # Canonical types: Order, Trade, Market, OrderBookSnapshot
@@ -23,7 +23,7 @@ github.com/luxfi/cex/
     compliance/      # Pre-trade compliance: sanctions, KYC, offering-type gating
     surveillance/    # Post-trade: wash trading, structuring, velocity, price spikes
     reporting/       # FINRA OATS, ATS-N, MiFID II, MAS, SFC reporting
-    execution/       # Broker SOR integration (luxfi/broker)
+    execution/       # Broker SOR integration (lux.network/broker)
     custody/         # Custody integration
     store/           # Persistence layer
   proto/
@@ -58,7 +58,7 @@ Every order follows this exact path:
        |
 6. Matching engine (CLOB with price-time priority)
    - Internal book match first
-   - Unfilled orders fall back to broker SOR (luxfi/broker)
+   - Unfilled orders fall back to broker SOR (lux.network/broker)
        |
 7. Post-trade hooks (parallel):
    a. Reporting.PostTradeHook() — FINRA trade report
@@ -70,7 +70,7 @@ Every order follows this exact path:
 
 ## Broker Integration
 
-The `execution` package wraps `luxfi/broker`'s Smart Order Router. When the internal CLOB cannot fill an order, it routes to external venues:
+The `execution` package wraps `lux.network/broker`'s Smart Order Router. When the internal CLOB cannot fill an order, it routes to external venues:
 
 | Provider | Asset Classes |
 |----------|--------------|

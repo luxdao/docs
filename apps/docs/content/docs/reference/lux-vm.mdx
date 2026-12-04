@@ -5,13 +5,13 @@ description: "Documentation for Lux VM - Virtual Machine Types and Interfaces"
 
 ## Overview
 
-Lux VM (`github.com/luxfi/vm`) defines the **core interfaces and RPC infrastructure** for Lux blockchain virtual machines. Any chain VM must satisfy the interfaces in this package. It provides dual-transport RPC (ZAP zero-copy and gRPC), VM lifecycle management, capability extensions, and the plugin system for running VMs as subprocesses.
+Lux VM (`lux.network/vm`) defines the **core interfaces and RPC infrastructure** for Lux blockchain virtual machines. Any chain VM must satisfy the interfaces in this package. It provides dual-transport RPC (ZAP zero-copy and gRPC), VM lifecycle management, capability extensions, and the plugin system for running VMs as subprocesses.
 
 ## Quick reference
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/vm` |
+| Module | `lux.network/vm` |
 | Go | 1.26.1 |
 | Default Transport | ZAP (zero-copy binary protocol) |
 | Alt Transport | gRPC (via `-tags=grpc` build tag) |
@@ -96,7 +96,7 @@ type FxLifecycle interface {
 ## Architecture
 
 ```
-github.com/luxfi/vm
+lux.network/vm
 ├── vm.go               # VM, Block, Init, Message interfaces
 ├── factory.go          # Factory interface
 ├── capabilities.go     # BlockBuilder, HandlerProvider, EventSource, etc.
@@ -191,14 +191,14 @@ s := sender.GRPC(senderpb.NewSenderClient(grpcConn))
 ## Key Dependencies
 
 ```
-github.com/luxfi/consensus@v1.22.67  — Quasar consensus engine
-github.com/luxfi/crypto@v1.17.40     — BLS, secp256k1
-github.com/luxfi/database@v1.17.40   — Storage layer
-github.com/luxfi/node@v1.22.87       — Node integration
-github.com/luxfi/warp@v1.18.5        — Cross-chain messaging
-github.com/luxfi/p2p@v1.18.9         — P2P networking
-github.com/luxfi/lattice/v7@v7.0.0   — Post-quantum lattice crypto
-github.com/luxfi/geth@v1.16.73       — EVM types (luxfi fork)
+lux.network/consensus@v1.22.67  — Quasar consensus engine
+lux.network/crypto@v1.17.40     — BLS, secp256k1
+lux.network/database@v1.17.40   — Storage layer
+lux.network/node@v1.22.87       — Node integration
+lux.network/warp@v1.18.5        — Cross-chain messaging
+lux.network/p2p@v1.18.9         — P2P networking
+lux.network/lattice/v7@v7.0.0   — Post-quantum lattice crypto
+lux.network/geth@v1.16.73       — EVM types (luxfi fork)
 connectrpc.com/connect@v1.19.1       — Connect RPC
 google.golang.org/grpc@v1.78.0       — gRPC (optional transport)
 ```

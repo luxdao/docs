@@ -4,7 +4,7 @@ description: Real-time AML/CFT transaction monitoring — configurable rules DSL
 icon: Radar
 ---
 
-The **Lux AML engine** (`github.com/luxfi/aml`, the `amld` service) is a real-time
+The **Lux AML engine** (`lux.network/aml`, the `amld` service) is a real-time
 AML/CFT transaction-monitoring engine. It evaluates every transaction synchronously
 against a configurable rules DSL and a weight-of-evidence scoring model, screens
 parties against sanctions and PEP lists, opens cases for human review, and emits
@@ -190,11 +190,11 @@ no server rewrites are needed.
 amld serve --http=0.0.0.0:8090        # single binary
 ```
 
-- Image: `ghcr.io/luxfi/aml:{env}`
+- Image: `oci.hanzo.ai/luxdao/aml:{env}`
 - K8s: `Deployment`, `replicas=1` (SQLite single-writer), PVC for `/data`
 - Replication: [`hanzoai/replicate`](https://github.com/hanzoai/replicate) sidecar
   streams the age-encrypted WAL to S3
 
-The engine is consumed in-process by [`luxfi/compliance`](/compliance) and over HTTP
+The engine is consumed in-process by [`lux.network/compliance`](/compliance) and over HTTP
 by regulated products such as an [ATS](/regulated/ats) — set `AML_ENGINE_URL` to the
 `amld` address and treat an unreachable engine as fail-closed for regulated flows.

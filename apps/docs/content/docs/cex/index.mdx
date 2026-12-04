@@ -4,9 +4,9 @@ description: Institutional Alternative Trading System with full regulatory compl
 icon: Building
 ---
 
-The Lux CEX (`github.com/luxfi/cex`) is an institutional-grade Alternative Trading System (ATS) built in Go. It provides a CLOB matching engine, multi-protocol gateway, pre- and post-trade compliance, and automated regulatory reporting across 30+ jurisdictions.
+The Lux CEX (`lux.network/cex`) is an institutional-grade Alternative Trading System (ATS) built in Go. It provides a CLOB matching engine, multi-protocol gateway, pre- and post-trade compliance, and automated regulatory reporting across 30+ jurisdictions.
 
-The CEX integrates with `luxfi/broker` for smart order routing to external venues (Alpaca, IBKR, BitGo, Coinbase, Binance, Kraken, Gemini, FalconX, SFOX, Finix) and with `luxfi/dex` for on-chain order book compatibility.
+The CEX integrates with `lux.network/broker` for smart order routing to external venues (Alpaca, IBKR, BitGo, Coinbase, Binance, Kraken, Gemini, FalconX, SFOX, Finix) and with `lux.network/dex` for on-chain order book compatibility.
 
 ## Regulatory Coverage
 
@@ -92,7 +92,7 @@ CEX_JWT_SECRET=your-secret CEX_JWT_ISSUER=https://hanzo.id ./cexd
 
 ```bash
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-w -s" -o cexd ./cmd/cexd/
-docker build --platform linux/amd64 -t ghcr.io/luxfi/cex:latest .
+docker build --platform linux/amd64 -t oci.hanzo.ai/luxdao/cex:latest .
 ```
 
 ## Configuration

@@ -5,14 +5,14 @@ description: "Web3 Identity Frontend"
 
 ## Overview
 
-Lux ID (`lux.id`) is the **Web3 identity portal** for the Lux ecosystem. It is a statically exported Next.js 15 site built on the `@luxfi/ui` design system and `@hanzo/auth` authentication components. The site is currently a minimal landing page ("LUX id -- Coming soon") with the shared Lux ecosystem chrome (navigation, footer, theming) ready for identity and account management features to be built out.
+Lux ID (`lux.id`) is the **Web3 identity portal** for the Lux ecosystem. It is a statically exported Next.js 15 site built on the `@luxdao/ui` design system and `@hanzo/auth` authentication components. The site is currently a minimal landing page ("LUX id -- Coming soon") with the shared Lux ecosystem chrome (navigation, footer, theming) ready for identity and account management features to be built out.
 
 ## Quick Reference
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/id` |
-| Package | `@luxfi/id` v0.0.6 |
+| Repo | `lux.network/id` |
+| Package | `@luxdao/id` v0.0.6 |
 | License | BSD-3-Clause |
 | Author | Lux Partners Limited (`dev@lux.partners`) |
 | Framework | Next.js 15.1.6 (App Router) |
@@ -29,11 +29,11 @@ Lux ID (`lux.id`) is the **Web3 identity portal** for the Lux ecosystem. It is a
 | Layer | Technology | Version |
 |-------|------------|---------|
 | Framework | Next.js (App Router) | 15.1.6 |
-| UI Components | `@luxfi/ui` | 5.5.2 |
+| UI Components | `@luxdao/ui` | 5.5.2 |
 | UI Primitives | `@hanzo/ui` | 5.3.22 |
 | Auth | `@hanzo/auth` | 2.5.5 |
 | Commerce | `@hanzo/commerce` | 7.3.8 |
-| Data Models | `@luxfi/data` | (transitive via @luxfi/ui) |
+| Data Models | `@luxdao/data` | (transitive via @luxdao/ui) |
 | 3D Rendering | `@splinetool/react-spline` | 4.0.0 |
 | Icons | `lucide-react` | 0.470.0 |
 | MDX | `@next/mdx` 14.1.0, `@mdx-js/loader` 3.x, `@mdx-js/react` 3.x |
@@ -46,7 +46,7 @@ Lux ID (`lux.id`) is the **Web3 identity portal** for the Lux ecosystem. It is a
 ## Project Structure
 
 ```
-luxfi/id/
+lux.network/id/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx          # Root layout (html lang='en', dark class, black bg)
@@ -127,13 +127,13 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
 - `images: \{ unoptimized: true \}` -- required for static export
 - `typescript.ignoreBuildErrors: true` -- WIP, build proceeds despite TS errors
 - `eslint.ignoreDuringBuilds: true` -- WIP, build proceeds despite lint errors
-- `transpilePackages`: `@hanzo/ui`, `@hanzo/auth`, `@hanzo/commerce`, `@luxfi/ui`, `@luxfi/data`, `@luxfi/menu-icons`
+- `transpilePackages`: `@hanzo/ui`, `@hanzo/auth`, `@hanzo/commerce`, `@luxdao/ui`, `@luxdao/data`, `@luxdao/menu-icons`
 
 ## Tailwind Configuration
 
-Uses the `@luxfi/ui` Tailwind preset with content scanning across:
+Uses the `@luxdao/ui` Tailwind preset with content scanning across:
 - `src/**/*.tsx` (local components)
-- `./node_modules/@luxfi/ui/**/*.\{ts,tsx\}` (Lux UI library)
+- `./node_modules/@luxdao/ui/**/*.\{ts,tsx\}` (Lux UI library)
 - `./node_modules/@hanzo/**/*.\{ts,tsx\}` (Hanzo UI library)
 
 ## Commands
@@ -165,27 +165,27 @@ pnpm clean
 
 `lux.id` (this repo) is the **identity portal** -- a static marketing/profile site for Web3 identity.
 
-`luxfi/login` is the **authentication portal** -- the actual login/signup/forgot-password flow that authenticates users against Hanzo IAM (Casdoor). The login portal proxies to `iam.hanzo.ai` for authentication and redirects to `cloud.lux.network` after success.
+`lux.network/login` is the **authentication portal** -- the actual login/signup/forgot-password flow that authenticates users against Hanzo IAM (Casdoor). The login portal proxies to `iam.hanzo.ai` for authentication and redirects to `cloud.lux.network` after success.
 
 Both share the `lux.id` domain conceptually but serve different purposes. The login portal runs as a standalone Next.js server (Docker, port 3000), while this identity portal is statically exported.
 
 ## Shared Lux UI Pattern
 
-This site follows the standard pattern used across all Lux ecosystem sites (`@luxfi/bitcoin`, `@luxfi/bridge`, etc.):
+This site follows the standard pattern used across all Lux ecosystem sites (`@luxdao/bitcoin`, `@luxdao/bridge`, etc.):
 
-1. **Package**: `@luxfi/<name>` with `pnpm@10.12.4`
+1. **Package**: `@luxdao/<name>` with `pnpm@10.12.4`
 2. **Framework**: Next.js 15.1.6 App Router
-3. **UI**: `@luxfi/ui` 5.5.2 + `@hanzo/ui` 5.3.22
+3. **UI**: `@luxdao/ui` 5.5.2 + `@hanzo/ui` 5.3.22
 4. **Auth**: `@hanzo/auth` 2.5.5
 5. **Commerce**: `@hanzo/commerce` 7.3.8
 6. **3D**: `@splinetool/react-spline` 4.0.0
 7. **Output**: Static export
 8. **Dark theme**: Default `className='dark'` on `<html>`
-9. **Site def**: Imports `mainNav` and `footer.standard` from `@luxfi/ui/site-def`
+9. **Site def**: Imports `mainNav` and `footer.standard` from `@luxdao/ui/site-def`
 
 ## Related Skills
 
 - `lux/lux-login.md` -- Authentication portal (login/signup/OAuth2 flows)
 - `lux/lux-wallet.md` -- Wallet integration
-- `lux/lux-ui.md` -- Shared UI component libraries (@luxfi/ui, @hanzo/ui)
+- `lux/lux-ui.md` -- Shared UI component libraries (@luxdao/ui, @hanzo/ui)
 - `lux/lux-bridge.md` -- Bridge uses identity

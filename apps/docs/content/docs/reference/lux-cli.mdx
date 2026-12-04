@@ -5,13 +5,13 @@ description: "Developer Toolchain for Blockchain Development"
 
 ## Overview
 
-`github.com/luxfi/cli` is the command-line tool for Lux blockchain development, local network management, validator operations, key management, DEX trading, MPC wallets, and Kubernetes node deployment. Version 1.22.5, built on `spf13/cobra`.
+`lux.network/cli` is the command-line tool for Lux blockchain development, local network management, validator operations, key management, DEX trading, MPC wallets, and Kubernetes node deployment. Version 1.22.5, built on `spf13/cobra`.
 
 ## Module
 
 | Field | Value |
 |-------|-------|
-| Module | `github.com/luxfi/cli` |
+| Module | `lux.network/cli` |
 | Go | 1.26.1 |
 | Version | 1.22.5 (from `cmd/root.go`) / 1.9.9 (from `VERSION` file) |
 | Binary | `lux` |
@@ -24,19 +24,19 @@ description: "Developer Toolchain for Blockchain Development"
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `luxfi/sdk` | v1.16.46 | Lux SDK (wallet, API, tx building) |
-| `luxfi/node` | v1.23.21 | Node binary management |
-| `luxfi/evm` | v0.8.35 | EVM/Sovereign L1 EVM configuration |
-| `luxfi/evm` | v0.8.35 | C-Chain EVM (Lux EVM module, supersedes coreth) |
-| `luxfi/netrunner` | v1.15.7 | Local network runner |
-| `luxfi/genesis` | v1.6.1 | Genesis configuration |
-| `luxfi/warp` | v1.18.5 | Cross-chain Warp messaging |
-| `luxfi/crypto` | v1.17.42 | Cryptographic operations |
-| `luxfi/keychain` | v1.0.2 | Key management |
-| `luxfi/ledger` | v1.1.6 | Hardware wallet support |
-| `luxfi/config` | v1.1.2 | Configuration management |
-| `luxfi/erc20-go` | v0.2.1 | ERC20 token operations |
-| `luxfi/lpm` | v1.9.4 | Lux Plugin Manager |
+| `lux.network/sdk` | v1.16.46 | Lux SDK (wallet, API, tx building) |
+| `lux.network/node` | v1.23.21 | Node binary management |
+| `lux.network/evm` | v0.8.35 | EVM/Sovereign L1 EVM configuration |
+| `lux.network/evm` | v0.8.35 | C-Chain EVM (Lux EVM module, supersedes coreth) |
+| `lux.network/netrunner` | v1.15.7 | Local network runner |
+| `lux.network/genesis` | v1.6.1 | Genesis configuration |
+| `lux.network/warp` | v1.18.5 | Cross-chain Warp messaging |
+| `lux.network/crypto` | v1.17.42 | Cryptographic operations |
+| `lux.network/keychain` | v1.0.2 | Key management |
+| `lux.network/ledger` | v1.1.6 | Hardware wallet support |
+| `lux.network/config` | v1.1.2 | Configuration management |
+| `lux.network/erc20-go` | v0.2.1 | ERC20 token operations |
+| `lux.network/lpm` | v1.9.4 | Lux Plugin Manager |
 | `spf13/cobra` | v1.10.2 | CLI framework |
 | `spf13/viper` | v1.21.0 | Configuration |
 | `aws/aws-sdk-go-v2` | v1.41.1 | AWS cloud operations |
@@ -285,7 +285,7 @@ lux node deploy --mainnet
 lux node deploy --testnet --set image.tag=luxd-v1.23.15
 
 # Zero-downtime rolling upgrade
-lux node upgrade --mainnet --image ghcr.io/luxfi/node:v1.23.6
+lux node upgrade --mainnet --image oci.hanzo.ai/luxdao/node:v1.23.6
 
 # Operations
 lux node status --mainnet
@@ -379,4 +379,4 @@ lux chain upgrade apply          # Apply to running chain
 - `pkg/utils/`: General utilities (metrics, tracking)
 - `internal/migrations/`: Data migration system
 
-The CLI uses `luxfi/log` for structured logging with configurable levels. Logging defaults to WARN display level; file logging at INFO level. Output goes to `$HOME/.lux/logs/`.
+The CLI uses `lux.network/log` for structured logging with configurable levels. Logging defaults to WARN display level; file logging at INFO level. Output goes to `$HOME/.lux/logs/`.

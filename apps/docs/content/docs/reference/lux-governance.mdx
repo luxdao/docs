@@ -11,11 +11,11 @@ Lux Governance covers **on-chain voting, treasury management, fractal DAO infras
 
 | Repo | Module/Package | Purpose |
 |------|----------------|---------|
-| `github.com/luxfi/dao` | `@luxfi/contracts`, `@pars/vote` | Full DAO platform (React + Solidity) |
-| `github.com/luxfi/lps` | N/A | Lux Proposals (governance specs) |
-| `github.com/luxfi/standard` | `@luxfi/standard` | Core governance Solidity contracts (ABIs) |
-| `github.com/luxfi/vote` | `@pars/vote` | Web voting frontend |
-| `github.com/luxfi/treasury` | N/A | Treasury management |
+| `lux.network/dao` | `@luxdao/contracts`, `@pars/vote` | Full DAO platform (React + Solidity) |
+| `lux.network/lps` | N/A | Lux Proposals (governance specs) |
+| `lux.network/standard` | `@luxdao/standard` | Core governance Solidity contracts (ABIs) |
+| `lux.network/vote` | `@pars/vote` | Web voting frontend |
+| `lux.network/treasury` | N/A | Treasury management |
 
 ## Technology Stack
 
@@ -23,7 +23,7 @@ Lux Governance covers **on-chain voting, treasury management, fractal DAO infras
 |-------|------------|
 | Frontend | React 18, TypeScript, Vite, Chakra UI |
 | Web3 | Wagmi v2, Viem v2, RainbowKit v2 |
-| Wallet | `@luxfi/wallet` (omnichain: EVM + Solana) |
+| Wallet | `@luxdao/wallet` (omnichain: EVM + Solana) |
 | Contracts | Solidity, Hardhat, Foundry (Forge) |
 | Testing | Playwright (E2E), Vitest |
 | Indexing | The Graph (subgraph) |
@@ -115,7 +115,7 @@ isHuman = humanityScore  &gt;= 50
 
 ## Lux Proposals (LPs)
 
-Governance changes tracked via **LPs** at `github.com/luxfi/lps`:
+Governance changes tracked via **LPs** at `lux.network/lps`:
 
 | Range | Chain | Examples |
 |-------|-------|---------|
@@ -143,21 +143,21 @@ Currently 350+ proposals in the repository.
 ## Package Architecture
 
 ```
-@luxfi/standard    Core ABIs (Council, Charter, Identity, Veto, Sanction)
+@luxdao/standard    Core ABIs (Council, Charter, Identity, Veto, Sanction)
     ^
     |  re-exports
-@luxfi/contracts   DAO-specific ABIs + per-network addresses
+@luxdao/contracts   DAO-specific ABIs + per-network addresses
     ^
     |  imports
-@luxfi/wallet      Omnichain wallet SDK (RainbowKit + Solana)
+@luxdao/wallet      Omnichain wallet SDK (RainbowKit + Solana)
 ```
 
 ### Import Usage
 
 ```typescript
-// From @luxfi/contracts (DAO apps)
+// From @luxdao/contracts (DAO apps)
 
-// From @luxfi/standard directly (general use)
+// From @luxdao/standard directly (general use)
 
 // Wallet SDK
 ```
@@ -172,7 +172,7 @@ dao/
       pages/        # Route pages
       providers/    # Context providers (wagmi, rainbowkit)
       hooks/        # useIdentity, useSoulID, useKarma
-  contracts/        # Solidity contracts (@luxfi/contracts)
+  contracts/        # Solidity contracts (@luxdao/contracts)
     contracts/      # .sol files
     ignition/       # Hardhat Ignition deployment modules
     publish/        # ABIs and deployed addresses
@@ -180,7 +180,7 @@ dao/
   sdk/              # TypeScript SDK
   subgraph/         # The Graph indexing
   packages/
-    wallet/         # @luxfi/wallet SDK
+    wallet/         # @luxdao/wallet SDK
   e2e/              # Playwright E2E tests
   stack/            # Docker Compose full stack
 ```

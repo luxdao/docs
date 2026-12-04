@@ -5,7 +5,7 @@ description: "Documentation for Lux Staking"
 
 ## Overview
 
-`github.com/luxfi/staking` is a focused Go package that handles TLS certificate parsing, public key extraction, and signature verification for the Lux blockchain staking layer. It provides a minimal, performance-oriented alternative to Go's `crypto/x509` package, parsing only the fields needed for node identity validation: the public key and raw certificate bytes. Validators on the Lux network use TLS certificates as their identity, and this package is the foundation for verifying those identities.
+`lux.network/staking` is a focused Go package that handles TLS certificate parsing, public key extraction, and signature verification for the Lux blockchain staking layer. It provides a minimal, performance-oriented alternative to Go's `crypto/x509` package, parsing only the fields needed for node identity validation: the public key and raw certificate bytes. Validators on the Lux network use TLS certificates as their identity, and this package is the foundation for verifying those identities.
 
 ## When to use
 
@@ -18,8 +18,8 @@ description: "Documentation for Lux Staking"
 ## Hard requirements
 
 - Go 1.26.1+
-- Module path: `github.com/luxfi/staking`
-- All dependencies use `github.com/luxfi/*` packages exclusively -- never `go-ethereum` or `luxfi`
+- Module path: `lux.network/staking`
+- All dependencies use `lux.network/*` packages exclusively -- never `go-ethereum` or `luxfi`
 - Go package versions stay at v1.x.x (no v2+ bumps)
 - RSA keys must be 2048-bit or 4096-bit with public exponent 65537
 - ECDSA keys must use P-256 curve
@@ -60,7 +60,7 @@ err := staking.ValidateRSAPublicKeyIsWellFormed(rsaPubKey)
 
 ### Certificate type
 
-The `Certificate` type is an alias for `ids.Certificate` from `github.com/luxfi/ids`. It holds:
+The `Certificate` type is an alias for `ids.Certificate` from `lux.network/ids`. It holds:
 - `Raw []byte` -- the original ASN.1 DER-encoded certificate
 - `PublicKey crypto.PublicKey` -- the extracted RSA or ECDSA public key
 
@@ -105,8 +105,8 @@ staking/
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/constants` | v1.4.2 | MaxCertificateLen size constant |
-| `github.com/luxfi/ids` | v1.2.9 | Certificate type definition |
+| `lux.network/constants` | v1.4.2 | MaxCertificateLen size constant |
+| `lux.network/ids` | v1.2.9 | Certificate type definition |
 | `golang.org/x/crypto` | v0.47.0 | ASN.1 cryptobyte parsing |
 
 ### Error types

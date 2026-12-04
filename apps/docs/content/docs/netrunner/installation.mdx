@@ -9,13 +9,13 @@ icon: Download
 Download the latest release binary:
 
 ```bash
-curl -sSfL https://raw.githubusercontent.com/luxfi/netrunner/main/scripts/install.sh | sh -s
+curl -sSfL https://raw.githubusercontent.com/luxdao/netrunner/main/scripts/install.sh | sh -s
 ```
 
 Install a specific version:
 
 ```bash
-curl -sSfL https://raw.githubusercontent.com/luxfi/netrunner/main/scripts/install.sh | sh -s v1.3.1
+curl -sSfL https://raw.githubusercontent.com/luxdao/netrunner/main/scripts/install.sh | sh -s v1.3.1
 ```
 
 The binary installs to `~/bin`. Add it to your PATH:
@@ -29,7 +29,7 @@ export PATH=~/bin:$PATH
 Requires Go 1.21 or later:
 
 ```bash
-git clone https://github.com/luxfi/netrunner.git
+git clone https://github.com/luxdao/netrunner.git
 cd netrunner
 ./scripts/build.sh
 ```
@@ -39,14 +39,14 @@ The binary is placed in `./bin/netrunner`.
 ## Go Install
 
 ```bash
-go install github.com/luxfi/netrunner@latest
+go install lux.network/netrunner@latest
 ```
 
 ## Docker
 
 ```bash
-docker pull ghcr.io/luxfi/netrunner:latest
-docker run -p 8080:8080 -p 8081:8081 ghcr.io/luxfi/netrunner:latest
+docker pull oci.hanzo.ai/luxdao/netrunner:latest
+docker run -p 8080:8080 -p 8081:8081 oci.hanzo.ai/luxdao/netrunner:latest
 ```
 
 ## Verify Installation

@@ -10,15 +10,15 @@ Lux Quasar is the consensus engine for the Lux network. It is a unified, leaderl
 **This is an original consensus protocol** built from first principles around Photonic Selection -- not derived from earlier metastable voting schemes.
 
 There are two code locations:
-- **Library** (`github.com/luxfi/consensus`): The standalone consensus engine with protocol implementations, multi-language SDKs, and the Quasar protocol stack.
-- **Node integration** (`github.com/luxfi/node/consensus`): The node-level wiring that binds Quasar to P-Chain finality events, the ZAP agentic bridge, and Pulsar coordinator lifecycle.
+- **Library** (`lux.network/consensus`): The standalone consensus engine with protocol implementations, multi-language SDKs, and the Quasar protocol stack.
+- **Node integration** (`lux.network/node/consensus`): The node-level wiring that binds Quasar to P-Chain finality events, the ZAP agentic bridge, and Pulsar coordinator lifecycle.
 
 ## Quick Reference
 
 | Item | Value |
 |------|-------|
-| Library module | `github.com/luxfi/consensus` |
-| Node module | `github.com/luxfi/node` (subpackage `consensus/`) |
+| Library module | `lux.network/consensus` |
+| Node module | `lux.network/node` (subpackage `consensus/`) |
 | Go version | 1.26.1 |
 | Finality | 2-round, sub-second |
 | Test coverage | 96%+ |
@@ -192,7 +192,7 @@ Quasar's post-quantum strength rests on **two independent lattice families**,
 each emitting one O(1) group signature. They are independent libraries with no
 import line between them; Quasar consumes them as parallel kernels.
 
-**Pulsar (TALUS)** — [`github.com/luxfi/pulsar`](https://github.com/luxfi/pulsar) v1.2.0
+**Pulsar (TALUS)** — [`lux.network/pulsar`](https://github.com/luxdao/pulsar) v1.2.0
 
 - **Basis**: Module-LWE (ML-DSA-65, FIPS 204)
 - **Output**: threshold signature **byte-identical to a single-party FIPS-204
@@ -202,7 +202,7 @@ import line between them; Quasar consumes them as parallel kernels.
 - **Keygen profiles**: Pulsar-MPC (honest-majority N ≥ 2T−1) / Pulsar-TEE
 - **Verification**: `pulsarwire.VerifyBytes`
 
-**Corona (Ringtail)** — [`github.com/luxfi/corona`](https://github.com/luxfi/corona) v0.8.0
+**Corona (Ringtail)** — [`lux.network/corona`](https://github.com/luxdao/corona) v0.8.0
 
 - **Basis**: Ring-LWE (Ringtail; BKLMTT, ePrint 2024/1113)
 - **Dealerless**: native Pedersen DKG over `R_q` + proactive resharing — carries
@@ -213,7 +213,7 @@ import line between them; Quasar consumes them as parallel kernels.
 
 Quasar includes a Verkle witness system for hyper-efficient state verification:
 
-- Uses `github.com/luxfi/crypto/ipa/banderwagon` for Verkle tree commitments
+- Uses `lux.network/crypto/ipa/banderwagon` for Verkle tree commitments
 - IPA (Inner Product Argument) opening proofs for O(log n) verification
 - When PQ finality is assumed, skip heavy BLS re-verification -- just verify Verkle commitment
 - Compressed witnesses under 200 bytes for network transmission
@@ -326,28 +326,28 @@ node/consensus/
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/crypto` | v1.19.26 | BLS12-381, threshold signatures, IPA/banderwagon |
-| `github.com/luxfi/pulsar` | v1.1.5 | Module-LWE (ML-DSA) threshold — Pulsar / TALUS kernel |
-| `github.com/luxfi/corona` | v0.7.9 | Ring-LWE post-quantum threshold signatures (Ringtail) |
-| `github.com/luxfi/magnetar` | v1.2.3 | SLH-DSA (FIPS 205) threshold kernel |
-| `github.com/luxfi/threshold` | v1.9.9 | Threshold protocol primitives |
-| `github.com/luxfi/database` | v1.17.42 | State storage |
-| `github.com/luxfi/ids` | v1.2.9 | Block/node/chain identifiers |
-| `github.com/luxfi/p2p` | v1.18.9 | Peer-to-peer networking |
-| `github.com/luxfi/warp` | v1.18.5 | Cross-chain messaging |
-| `github.com/luxfi/lattice/v7` | v7.0.0 | Post-quantum lattice cryptography |
-| `github.com/luxfi/zap` | v0.2.0 | Zero-copy agent protocol |
-| `github.com/luxfi/validators` | v1.0.0 | Validator set management |
-| `github.com/luxfi/runtime` | v1.0.0 | Chain runtime context |
-| `github.com/luxfi/accel` | v1.0.1 | Hardware acceleration |
-| `github.com/luxfi/math` | v1.2.3 | Math utilities |
-| `github.com/luxfi/metric` | v1.5.0 | Prometheus metrics |
-| `github.com/luxfi/log` | v1.4.1 | Structured logging |
-| `github.com/luxfi/version` | v1.0.1 | Version management |
-| `github.com/luxfi/sampler` | v1.0.0 | Random sampling |
-| `github.com/luxfi/vm` | v1.0.27 | Virtual machine interface |
-| `github.com/luxfi/geth` | v1.16.73 | EVM compatibility layer |
-| `github.com/luxfi/zapdb/v4` | v4.9.1 | ZAP database |
+| `lux.network/crypto` | v1.19.26 | BLS12-381, threshold signatures, IPA/banderwagon |
+| `lux.network/pulsar` | v1.1.5 | Module-LWE (ML-DSA) threshold — Pulsar / TALUS kernel |
+| `lux.network/corona` | v0.7.9 | Ring-LWE post-quantum threshold signatures (Ringtail) |
+| `lux.network/magnetar` | v1.2.3 | SLH-DSA (FIPS 205) threshold kernel |
+| `lux.network/threshold` | v1.9.9 | Threshold protocol primitives |
+| `lux.network/database` | v1.17.42 | State storage |
+| `lux.network/ids` | v1.2.9 | Block/node/chain identifiers |
+| `lux.network/p2p` | v1.18.9 | Peer-to-peer networking |
+| `lux.network/warp` | v1.18.5 | Cross-chain messaging |
+| `lux.network/lattice/v7` | v7.0.0 | Post-quantum lattice cryptography |
+| `lux.network/zap` | v0.2.0 | Zero-copy agent protocol |
+| `lux.network/validators` | v1.0.0 | Validator set management |
+| `lux.network/runtime` | v1.0.0 | Chain runtime context |
+| `lux.network/accel` | v1.0.1 | Hardware acceleration |
+| `lux.network/math` | v1.2.3 | Math utilities |
+| `lux.network/metric` | v1.5.0 | Prometheus metrics |
+| `lux.network/log` | v1.4.1 | Structured logging |
+| `lux.network/version` | v1.0.1 | Version management |
+| `lux.network/sampler` | v1.0.0 | Random sampling |
+| `lux.network/vm` | v1.0.27 | Virtual machine interface |
+| `lux.network/geth` | v1.16.73 | EVM compatibility layer |
+| `lux.network/zapdb/v4` | v4.9.1 | ZAP database |
 | `github.com/cloudflare/circl` | v1.6.3 | Post-quantum crypto primitives |
 | `github.com/supranational/blst` | v0.3.16 | BLS signature performance |
 
@@ -388,7 +388,7 @@ node/consensus/
 
 | Language | Performance | Build |
 |----------|-------------|-------|
-| Go | Primary | `go get github.com/luxfi/consensus` |
+| Go | Primary | `go get lux.network/consensus` |
 | C | 9M+ blocks/sec | `cd consensus/c && make && sudo make install` |
 | Rust FFI | High | `lux-consensus = "1.22.0"` in Cargo.toml |
 | Python (Cython) | 6.7M blocks/sec | `pip install lux-consensus` |
@@ -436,7 +436,7 @@ ZAP includes a `StakeRegistry` interface for stake-weighted voting:
 
 ### Consensus Transport
 
-Consensus messages are transported via **ZAP** (`github.com/luxfi/zap`), the zero-copy binary protocol. ZAP provides 17x faster serialization than JSON-RPC with zero heap allocations on the parse path.
+Consensus messages are transported via **ZAP** (`lux.network/zap`), the zero-copy binary protocol. ZAP provides 17x faster serialization than JSON-RPC with zero heap allocations on the parse path.
 
 Node-to-node connections use **PQ-TLS 1.3** for transport encryption:
 - **ML-KEM-768 + X25519** hybrid key exchange (Go 1.26 default via `crypto/tls`)

@@ -9,7 +9,7 @@ The wallet supports building and signing transactions for all Lux chain types.
 ## UTXO Transfers (X-Chain)
 
 ```go
-import "github.com/luxfi/sdk/wallet"
+import "lux.network/sdk/wallet"
 
 w := wallet.New(1, xChainID)
 w.ImportKey(privKey)
@@ -36,8 +36,8 @@ if err != nil {
 
 ```go
 import (
-    "github.com/luxfi/geth/core/types"
-    "github.com/luxfi/geth/ethclient"
+    "lux.network/geth/core/types"
+    "lux.network/geth/ethclient"
     "math/big"
 )
 

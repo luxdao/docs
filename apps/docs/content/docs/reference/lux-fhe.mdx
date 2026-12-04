@@ -5,7 +5,7 @@ description: "Documentation for Lux FHE - Fully Homomorphic Encryption"
 
 ## Overview
 
-Lux FHE (`github.com/luxfi/fhe`) is a pure-Go Fully Homomorphic Encryption library and complete FHE ecosystem for the Lux Network. It provides TFHE boolean gate evaluation with programmable bootstrapping, integer arithmetic via radix decomposition, CKKS approximate arithmetic, threshold decryption (t-of-n), lazy carry propagation, SIMD-optimized NTT, and a standalone HTTP daemon (`fhed`). The monorepo also contains JavaScript SDKs, Solidity contracts, WASM bindings, Python ML integration, Hardhat/Foundry plugins, and 25+ example applications.
+Lux FHE (`lux.network/fhe`) is a pure-Go Fully Homomorphic Encryption library and complete FHE ecosystem for the Lux Network. It provides TFHE boolean gate evaluation with programmable bootstrapping, integer arithmetic via radix decomposition, CKKS approximate arithmetic, threshold decryption (t-of-n), lazy carry propagation, SIMD-optimized NTT, and a standalone HTTP daemon (`fhed`). The monorepo also contains JavaScript SDKs, Solidity contracts, WASM bindings, Python ML integration, Hardhat/Foundry plugins, and 25+ example applications.
 
 ### Why
 
@@ -16,9 +16,9 @@ FHE enables computation on encrypted data without decryption. On a blockchain, t
 | Layer | Technology |
 |-------|-----------|
 | Core library | Go 1.25.5, pure Go (no CGO required) |
-| Lattice primitives | `github.com/luxfi/lattice/v7` (LWE, RLWE, RGSW, blind rotation, NTT) |
+| Lattice primitives | `lux.network/lattice/v7` (LWE, RLWE, RGSW, blind rotation, NTT) |
 | Threshold | Go (`pkg/threshold/`) with LSSS (Shamir) over 256-bit prime field |
-| Cluster discovery | `github.com/luxfi/mdns` (mDNS/DNS-SD, zero-config) |
+| Cluster discovery | `lux.network/mdns` (mDNS/DNS-SD, zero-config) |
 | Daemon | `fhed` v0.3.0, HTTP API, `urfave/cli/v3` |
 | JavaScript SDKs | `@luxfhe/v1-sdk` (single-key), `@luxfhe/v2-sdk` (threshold), TypeScript |
 | Solidity contracts | `@luxfhe/contracts` (FHE.sol, FheOS.sol, IFHE.sol, token/finance/governance) |
@@ -33,14 +33,14 @@ FHE enables computation on encrypted data without decryption. On a blockchain, t
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/lattice/v7` | v7.0.0 | LWE/RLWE/RGSW primitives, blind rotation, ring operations |
-| `github.com/luxfi/mdns` | v0.1.0 | mDNS peer discovery for threshold clusters |
+| `lux.network/lattice/v7` | v7.0.0 | LWE/RLWE/RGSW primitives, blind rotation, ring operations |
+| `lux.network/mdns` | v0.1.0 | mDNS peer discovery for threshold clusters |
 | `github.com/urfave/cli/v3` | v3.6.2 | CLI framework for fhed |
 | `github.com/google/uuid` | v1.6.0 | Session and node IDs |
 
 ### OSS Base
 
-Pure-Go implementation built on `github.com/luxfi/lattice` (fork of Lattigo lattice library). No upstream TFHE dependency in the Go core -- the boolean FHE scheme is implemented from scratch using lattice primitives. The broader ecosystem (FHEVM, coprocessor, Rust KMS) is based on Zama's toolchain -- see `lux/lux-fhevm.md` for that layer.
+Pure-Go implementation built on `lux.network/lattice` (fork of Lattigo lattice library). No upstream TFHE dependency in the Go core -- the boolean FHE scheme is implemented from scratch using lattice primitives. The broader ecosystem (FHEVM, coprocessor, Rust KMS) is based on Zama's toolchain -- see `lux/lux-fhevm.md` for that layer.
 
 ## When to use
 
@@ -56,9 +56,9 @@ Pure-Go implementation built on `github.com/luxfi/lattice` (fork of Lattigo latt
 ## Hard requirements
 
 - Go  &gt;= 1.25.5 for the core library
-- `github.com/luxfi/lattice/v7` -- never use raw Lattigo or any other lattice library
-- `github.com/luxfi/mdns` for peer discovery (local replace in go.mod: `replace github.com/luxfi/mdns => ../mdns`)
-- Pure Go mode works with `CGO_ENABLED=0`; GPU acceleration requires `CGO_ENABLED=1` plus `github.com/luxfi/gpu`
+- `lux.network/lattice/v7` -- never use raw Lattigo or any other lattice library
+- `lux.network/mdns` for peer discovery (local replace in go.mod: `replace lux.network/mdns => ../mdns`)
+- Pure Go mode works with `CGO_ENABLED=0`; GPU acceleration requires `CGO_ENABLED=1` plus `lux.network/gpu`
 - Node.js 18+ for JavaScript SDKs
 - Solidity ^0.8.24 for FHE contracts
 - FHE types: `FheBool`, `FheUint4`, `FheUint8`, `FheUint16`, `FheUint32`, `FheUint64`, `FheUint128`, `FheUint160` (Ethereum addresses), `FheUint256`
@@ -68,7 +68,7 @@ Pure-Go implementation built on `github.com/luxfi/lattice` (fork of Lattigo latt
 
 | Item | Value |
 |------|-------|
-| Go module | `github.com/luxfi/fhe` |
+| Go module | `lux.network/fhe` |
 | Go version | 1.25.5 |
 | fhed version | 0.3.0 |
 | License | BSD-3-Clause (core), Lux Ecosystem License 1.2 |
@@ -86,7 +86,7 @@ Pure-Go implementation built on `github.com/luxfi/lattice` (fork of Lattigo latt
 package main
 
     "fmt"
-    "github.com/luxfi/fhe"
+    "lux.network/fhe"
 )
 
 func main() {
@@ -134,7 +134,7 @@ func main() {
 ### Architecture
 
 ```
-github.com/luxfi/fhe
+lux.network/fhe
 ├── Core Go Library (package fhe)
 │   ├── fhe.go            Parameters, keys, key generation
 │   ├── encryptor.go      Boolean encryption (secret key)
@@ -291,7 +291,7 @@ Standalone HTTP server for FHE operations.
 
 ```bash
 # Install
-go install github.com/luxfi/fhe/cmd/fhed@latest
+go install lux.network/fhe/cmd/fhed@latest
 
 # Standard mode
 fhed start --http :8448 --params PN10QP27
@@ -322,7 +322,7 @@ fhed reshare --input ./keys --new-t 3 --new-n 5 --output ./reshared
 
 ### Solidity Contracts
 
-Canonical FHE contracts live in `@luxfi/contracts` (at `~/work/lux/standard/contracts/fhe/`). Development happens in `luxfhe/contracts/` with `pnpm sync` to copy to the standard location.
+Canonical FHE contracts live in `@luxdao/contracts` (at `~/work/lux/standard/contracts/fhe/`). Development happens in `luxfhe/contracts/` with `pnpm sync` to copy to the standard location.
 
 ```solidity
 
@@ -412,7 +412,7 @@ luxd (--dev mode)
 
 ## Troubleshooting
 
-**Build fails with lattice import errors** -- The go.mod has `replace github.com/luxfi/mdns => ../mdns`. Ensure the `mdns` repo exists at the sibling path. For CI, remove the replace directive and use tagged versions.
+**Build fails with lattice import errors** -- The go.mod has `replace lux.network/mdns => ../mdns`. Ensure the `mdns` repo exists at the sibling path. For CI, remove the replace directive and use tagged versions.
 
 **CGO_ENABLED=0 errors** -- The core library works in pure Go mode. GPU acceleration (`ntt_simd.go`, Metal/CUDA) requires CGO_ENABLED=1. Tests with `//go:build !cgo` tag verify pure-Go functionality.
 
@@ -422,7 +422,7 @@ luxd (--dev mode)
 
 **JavaScript SDK "cannot find module"** -- Use `@luxfhe/v2-sdk` for threshold mode, `@luxfhe/v1-sdk` for single-key. Do not mix. Install with `pnpm add @luxfhe/v2-sdk`.
 
-**Solidity compilation errors** -- FHE contracts require Solidity ^0.8.24. Use `@luxfi/contracts` (canonical location), not `@luxfhe/contracts` (development). Run `pnpm sync` in luxfhe/contracts/ to update the canonical location.
+**Solidity compilation errors** -- FHE contracts require Solidity ^0.8.24. Use `@luxdao/contracts` (canonical location), not `@luxfhe/contracts` (development). Run `pnpm sync` in luxfhe/contracts/ to update the canonical location.
 
 **Key serialization incompatibility** -- Keys are serialized with Go's `encoding/gob`. They are not compatible across different parameter sets. Always regenerate keys when changing parameters.
 

@@ -5,7 +5,7 @@ icon: Scale
 ---
 
 > This page mirrors the canonical IP/licensing strategy at
-> [github.com/luxfi/.github/profile/README.md](https://github.com/luxfi/.github/blob/main/profile/README.md).
+> [lux.network/.github/profile/README.md](https://github.com/luxdao/.github/blob/main/profile/README.md).
 > The `LICENSE` file in each repository is the binding artifact; this page is
 > navigational documentation. Where this page and any repo `LICENSE` disagree,
 > the `LICENSE` wins.
@@ -20,8 +20,8 @@ embedding, or building a commercial product on top of Lux code.
 
 | Tier | Visibility | License | Who can use freely | What lives there |
 |------|------------|---------|--------------------|------------------|
-| **Public** | `github.com/luxfi/*` (public) | BSD-3-Clause (and a few inherited Apache-2.0 / MIT / GPL / LGPL / MPL / BSL repos — see classification table below) | Anyone, any purpose, including commercial forks | Pure-Go reference implementations. Protocol specs. Types and codecs. Commodity primitives that have no patent claim. |
-| **Patent-protected** | `github.com/luxfi/*` (public) | Lux Ecosystem License v1.2 (Eco), or Lux Research License with Patent Reservation, or Lux Genesis License | Authorized Networks (Lux Primary NetID=1 and EVM 96369; official Lux testnets and devnets; Descending Chains) and Research Use | FHE design and runtime, DEX matching engine, novel post-quantum cryptography (lamport, lattice, corona, threshold MPC), KMS, MPC, bridge, consensus internals. Source visible (so prior art is established and forks for Authorized Networks are unblocked); commercial use outside Authorized Networks gated. |
+| **Public** | `lux.network/*` (public) | BSD-3-Clause (and a few inherited Apache-2.0 / MIT / GPL / LGPL / MPL / BSL repos — see classification table below) | Anyone, any purpose, including commercial forks | Pure-Go reference implementations. Protocol specs. Types and codecs. Commodity primitives that have no patent claim. |
+| **Patent-protected** | `lux.network/*` (public) | Lux Ecosystem License v1.2 (Eco), or Lux Research License with Patent Reservation, or Lux Genesis License | Authorized Networks (Lux Primary NetID=1 and EVM 96369; official Lux testnets and devnets; Descending Chains) and Research Use | FHE design and runtime, DEX matching engine, novel post-quantum cryptography (lamport, lattice, corona, threshold MPC), KMS, MPC, bridge, consensus internals. Source visible (so prior art is established and forks for Authorized Networks are unblocked); commercial use outside Authorized Networks gated. |
 | **Private performance moat** | `github.com/lux-private/*` (private org, not on public GitHub) | Commercial license / NDA only | Lux Industries Inc. and paying customers under contract | Production-grade C++ / CUDA / Metal / MLX / FPGA implementations of the same algorithms — the actual performance you cannot get from the public reference. Currently being extracted from `luxcpp/*` (see "Extraction status" below). |
 
 Definitions of "Authorized Network", "Descending Chain", "Research Use",
@@ -40,7 +40,7 @@ those two concerns.
 |-------|--------------|----------------|-------------------|
 | BSD-3-Clause commodity | BSD 3-Clause (or inherited Apache-2.0 / MIT / GPL / LGPL / MPL / BSL where vendored) | None | Permissive open source; commercial use and forks unrestricted under the named license. |
 | Patent-protected source-visible (Eco) | Lux Ecosystem License v1.2, Lux Research with Patent Reservation, or Lux Genesis License | None | Contract-only — source is visible so prior art is fixed and Authorized Networks can fork; commercial use outside Authorized Networks legally requires a signed paid license (Confluent Server / MongoDB SSPL pattern). |
-| Closed performance moat | Commercial License Only (`lux-private/*`, not on public GitHub) | **`luxfi/license` token verified at startup** | Fail-closed runtime check (HashiCorp Vault EE / NVIDIA cuDNN pattern) — token signed by Lux Industries Inc., verified offline against an embedded public key. No phone-home. |
+| Closed performance moat | Commercial License Only (`lux-private/*`, not on public GitHub) | **`lux.network/license` token verified at startup** | Fail-closed runtime check (HashiCorp Vault EE / NVIDIA cuDNN pattern) — token signed by Lux Industries Inc., verified offline against an embedded public key. No phone-home. |
 
 Two things this table makes explicit:
 
@@ -263,8 +263,8 @@ license is whatever the public repo's `LICENSE` declares.
 
 | Source | What moves | Target | Status |
 |--------|------------|--------|--------|
-| `luxfi/dex` | Production matching engine | `lux-private/dex-engine` | Pending org bootstrap |
-| `luxfi/fpga` | FPGA bitstreams + RTL | `lux-private/fpga` | Pending org bootstrap |
+| `lux.network/dex` | Production matching engine | `lux-private/dex-engine` | Pending org bootstrap |
+| `lux.network/fpga` | FPGA bitstreams + RTL | `lux-private/fpga` | Pending org bootstrap |
 | `luxcpp/cuda/*` | Already proprietary; will mirror to `lux-private/cuda` | `lux-private/cuda` | Pending org bootstrap |
 | `luxcpp/lux-cuda`, `luxcpp/lux-metal`, `luxcpp/lux-webgpu` (no LICENSE) | GPU kernel sources | `lux-private/gpu-kernels` | Pending org bootstrap |
 
@@ -289,6 +289,6 @@ binding artifact. This page is documentation, not a license.
 
 - [Open-Core Enterprise Edition](/open-core) — the operational companion
   explaining the build / runtime mechanics behind each tier
-- [`luxfi/.github` profile README](https://github.com/luxfi/.github/blob/main/profile/README.md) — canonical source of truth
-- [`luxfi/license`](https://github.com/luxfi/license) — canonical license text repository
-- The `LICENSE` file in any individual `luxfi/*` repository — the binding legal text for that repository
+- [`lux.network/.github` profile README](https://github.com/luxdao/.github/blob/main/profile/README.md) — canonical source of truth
+- [`lux.network/license`](https://github.com/luxdao/license) — canonical license text repository
+- The `LICENSE` file in any individual `lux.network/*` repository — the binding legal text for that repository

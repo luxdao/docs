@@ -36,7 +36,7 @@ EXAMPLES:
   lux node deploy --testnet --set image.tag=luxd-v1.23.15
 
   # Zero-downtime upgrade (partition-based, per-pod health checks)
-  lux node upgrade --mainnet --image ghcr.io/luxfi/node:v1.23.6
+  lux node upgrade --mainnet --image oci.hanzo.ai/luxdao/node:v1.23.6
 
   # Check status
   lux node status --mainnet
@@ -275,9 +275,9 @@ PROCESS:
   6. If any pod fails health check, stops and prints rollback command
 
 EXAMPLES:
-  lux node upgrade --mainnet --image ghcr.io/luxfi/node:v1.23.5
-  lux node upgrade --testnet --image ghcr.io/luxfi/node:v1.23.5 --stability-wait 60s
-  lux node upgrade --devnet --image ghcr.io/luxfi/node:v1.23.5 --dry-run
+  lux node upgrade --mainnet --image oci.hanzo.ai/luxdao/node:v1.23.5
+  lux node upgrade --testnet --image oci.hanzo.ai/luxdao/node:v1.23.5 --stability-wait 60s
+  lux node upgrade --devnet --image oci.hanzo.ai/luxdao/node:v1.23.5 --dry-run
 
 **Usage:**
 

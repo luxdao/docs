@@ -5,7 +5,7 @@ description: "Documentation for Lux Exchange API - GraphQL Proxy and Token Data 
 
 ## Overview
 
-Lux Exchange API (`github.com/luxfi/exchange-api`) is a **TypeScript Express server** that serves as a GraphQL proxy for the Lux DEX frontend. It intercepts Uniswap-compatible GraphQL queries, handles LUX/ZOO chain queries natively using Blockscout and subgraph data sources, and proxies all other chain queries to the upstream Uniswap API. Works alongside `exchange-proxy` (Go CORS proxy for raw Uniswap endpoints) and `exchange-sdk` (TypeScript order matching engine library).
+Lux Exchange API (`lux.network/exchange-api`) is a **TypeScript Express server** that serves as a GraphQL proxy for the Lux DEX frontend. It intercepts Uniswap-compatible GraphQL queries, handles LUX/ZOO chain queries natively using Blockscout and subgraph data sources, and proxies all other chain queries to the upstream Uniswap API. Works alongside `exchange-proxy` (Go CORS proxy for raw Uniswap endpoints) and `exchange-sdk` (TypeScript order matching engine library).
 
 ## When to use
 
@@ -17,7 +17,7 @@ Lux Exchange API (`github.com/luxfi/exchange-api`) is a **TypeScript Express ser
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` package paths -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` package paths -- NEVER `go-ethereum` or `luxfi`
 2. Native chain handling is determined by `NATIVE_CHAINS` set: `LUX` and `ZOO`
 3. Stablecoins (USDT, USDC, LUSD, DAI, BUSD) are force-priced to $1.00
 4. Prices and volumes exceeding 1e12 are capped to 0 (subgraph overflow artifacts)
@@ -27,7 +27,7 @@ Lux Exchange API (`github.com/luxfi/exchange-api`) is a **TypeScript Express ser
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/exchange-api` |
+| Repo | `lux.network/exchange-api` |
 | Language | TypeScript (ES2022, strict mode) |
 | Runtime | Node.js 22 |
 | Framework | Express 4.21 |
@@ -42,9 +42,9 @@ Lux Exchange API (`github.com/luxfi/exchange-api`) is a **TypeScript Express ser
 
 | Service | Repo | Language | Port | Purpose |
 |---------|------|----------|------|---------|
-| **exchange-api** | `github.com/luxfi/exchange-api` | TypeScript | 4000 | GraphQL proxy, native chain data |
-| **exchange-proxy** | `github.com/luxfi/exchange-proxy` | Go | 8088 | CORS proxy for raw Uniswap APIs |
-| **exchange-sdk** | `github.com/luxfi/exchange-sdk` | TypeScript | - | Order matching engine library |
+| **exchange-api** | `lux.network/exchange-api` | TypeScript | 4000 | GraphQL proxy, native chain data |
+| **exchange-proxy** | `lux.network/exchange-proxy` | Go | 8088 | CORS proxy for raw Uniswap APIs |
+| **exchange-sdk** | `lux.network/exchange-sdk` | TypeScript | - | Order matching engine library |
 
 ### Request Flow
 
@@ -77,8 +77,8 @@ exchange-api :4000
 | Source | Default URL | Purpose |
 |--------|------------|---------|
 | Blockscout | `https://api-explore.lux.network` | ERC-20 token list, on-chain stats |
-| V2 Subgraph | `https://subgraph.lux.network/subgraphs/name/luxfi/uniswap-v2` | V2 AMM pairs, tokens, swaps |
-| V3 Subgraph | `https://subgraph.lux.network/subgraphs/name/luxfi/uniswap-v3` | V3 pools, tokens, swaps |
+| V2 Subgraph | `https://subgraph.lux.network/subgraphs/name/luxdao/uniswap-v2` | V2 AMM pairs, tokens, swaps |
+| V3 Subgraph | `https://subgraph.lux.network/subgraphs/name/luxdao/uniswap-v3` | V3 pools, tokens, swaps |
 | Uniswap API | `https://interface.gateway.uniswap.org/v1/graphql` | Non-native chain proxy target |
 
 ### Cache TTLs
@@ -149,13 +149,13 @@ exchange-api/
     cache.ts          -- In-memory TTL cache with periodic cleanup
     lux-tokens.ts     -- 20 known LUX mainnet tokens with metadata
   Dockerfile          -- Multi-stage Node 22 alpine
-  package.json        -- @luxfi/exchange-api@0.1.0
+  package.json        -- @luxdao/exchange-api@0.1.0
   tsconfig.json       -- ES2022, strict, commonjs
 
 exchange-proxy/
   main.go             -- HTTP server with graceful shutdown
   proxy/proxy.go      -- CORS proxy, in-memory cache, upstream routing
-  go.mod              -- github.com/luxfi/exchange-proxy, Go 1.23
+  go.mod              -- lux.network/exchange-proxy, Go 1.23
 
 exchange-sdk/
   src/

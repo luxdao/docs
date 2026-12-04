@@ -7,7 +7,7 @@ export async function getLLMText(page: Page) {
   const processed = await page.data.getText('processed');
   return `# ${page.data.title}
 URL: https://docs.lux.network${page.url}
-Source: https://github.com/luxfi/docs/blob/main/apps/docs/content/docs/${page.path}
+Source: https://github.com/luxdao/docs/blob/main/apps/docs/content/docs/${page.path}
 
 ${page.data.description ?? ''}
 

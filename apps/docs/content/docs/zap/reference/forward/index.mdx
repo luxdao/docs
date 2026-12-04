@@ -6,7 +6,7 @@ description: "Package forward is the canonical HIP-0110 'HTTP-over-ZAP' contract
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/zap/forward"
+import "lux.network/zap/forward"
 ```
 
 Package forward is the canonical HIP-0110 "HTTP-over-ZAP" contract.
@@ -22,12 +22,12 @@ cover the entire boundary:
 	Push     — backend → gateway, one per server-initiated stream frame
 	           (SSE / WebSocket), correlated to a Forward by ConnID.
 
-On-wire bytes are github.com/luxfi/zap Objects. Every field is packed
+On-wire bytes are lux.network/zap Objects. Every field is packed
 at an explicit byte offset within the object's fixed payload.
 
 # Offset discipline
 
-luxfi/zap's ObjectBuilder.SetBytes / SetText write an 8-byte slot at
+lux.network/zap's ObjectBuilder.SetBytes / SetText write an 8-byte slot at
 the field offset: &#123;relOffset uint32, length uint32}. The variable-
 length data tail is appended after the fixed section in Finish(), and
 the relOffset is patched to point at it. Consequently EVERY text or

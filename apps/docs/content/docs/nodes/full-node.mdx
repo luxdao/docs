@@ -28,7 +28,7 @@ A full node validates all transactions, maintains the current network state, and
     The install script downloads the latest release and sets up a systemd service:
 
     ```bash
-    curl -sSfL https://raw.githubusercontent.com/luxfi/node/main/scripts/install.sh | sh
+    curl -sSfL https://raw.githubusercontent.com/luxdao/node/main/scripts/install.sh | sh
     ```
 
     The binary is installed to `/usr/local/bin/luxd` and the data directory defaults to `~/.luxd/`.
@@ -38,13 +38,13 @@ A full node validates all transactions, maintains the current network state, and
 
     ```bash
     # Linux (amd64)
-    curl -L https://github.com/luxfi/node/releases/latest/download/luxd-linux-amd64.tar.gz | tar xz
+    curl -L https://github.com/luxdao/node/releases/latest/download/luxd-linux-amd64.tar.gz | tar xz
 
     # Linux (arm64)
-    curl -L https://github.com/luxfi/node/releases/latest/download/luxd-linux-arm64.tar.gz | tar xz
+    curl -L https://github.com/luxdao/node/releases/latest/download/luxd-linux-arm64.tar.gz | tar xz
 
     # macOS (arm64)
-    curl -L https://github.com/luxfi/node/releases/latest/download/luxd-darwin-arm64.tar.gz | tar xz
+    curl -L https://github.com/luxdao/node/releases/latest/download/luxd-darwin-arm64.tar.gz | tar xz
     ```
 
     Move the binary to your PATH:
@@ -60,14 +60,14 @@ A full node validates all transactions, maintains the current network state, and
       -p 9650:9650 \
       -p 9651:9651 \
       -v ~/.luxd:/root/.luxd \
-      ghcr.io/luxfi/node:latest
+      oci.hanzo.ai/luxdao/node:latest
     ```
   </Tab>
   <Tab value="Build from Source">
     Requires Go 1.22+:
 
     ```bash
-    git clone https://github.com/luxfi/node.git
+    git clone https://github.com/luxdao/node.git
     cd node
     ./scripts/build.sh
     ```
@@ -222,7 +222,7 @@ A community Grafana dashboard is available for monitoring Lux nodes. Import it b
   <Step>
     ### Download the New Version
     ```bash
-    curl -sSfL https://raw.githubusercontent.com/luxfi/node/main/scripts/install.sh | sh
+    curl -sSfL https://raw.githubusercontent.com/luxdao/node/main/scripts/install.sh | sh
     ```
   </Step>
   <Step>

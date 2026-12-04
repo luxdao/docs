@@ -5,7 +5,7 @@ description: "Documentation for Lux Genesis"
 
 ## Overview
 
-`github.com/luxfi/genesis` is a Go module that provides canonical genesis configurations for all Lux blockchain networks. It contains embedded genesis JSON for mainnet, testnet, devnet, and local/custom networks, along with CLI tools for generating, extracting, and validating genesis state. The package supports the primary C-Chain (EVM), P-Chain (Platform), X-Chain (Exchange), and sovereign L1 chains (Zoo, SPC, Hanzo, Pars).
+`lux.network/genesis` is a Go module that provides canonical genesis configurations for all Lux blockchain networks. It contains embedded genesis JSON for mainnet, testnet, devnet, and local/custom networks, along with CLI tools for generating, extracting, and validating genesis state. The package supports the primary C-Chain (EVM), P-Chain (Platform), X-Chain (Exchange), and sovereign L1 chains (Zoo, SPC, Hanzo, Pars).
 
 ## When to use
 
@@ -19,8 +19,8 @@ description: "Documentation for Lux Genesis"
 ## Hard requirements
 
 - Go 1.26.1+
-- Module path: `github.com/luxfi/genesis`
-- All dependencies use `github.com/luxfi/*` packages exclusively -- never `go-ethereum` or `luxfi`
+- Module path: `lux.network/genesis`
+- All dependencies use `lux.network/*` packages exclusively -- never `go-ethereum` or `luxfi`
 - Go package versions stay at v1.x.x (no v2+ bumps)
 - Never expose or commit private keys or mnemonics
 - Treasury address `0x9011E888251AB053B7bD1cdB598Db4f9DEd94714` is canonical across all networks
@@ -141,14 +141,14 @@ genesis/
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/constants` | v1.4.4 | Network ID constants |
-| `github.com/luxfi/ids` | v1.2.9 | Node/chain identifiers |
-| `github.com/luxfi/crypto` | v1.17.40 | Cryptographic primitives |
-| `github.com/luxfi/vm` | v1.0.33 | Virtual machine types |
-| `github.com/luxfi/utxo` | v0.2.4 | UTXO model types |
-| `github.com/luxfi/go-bip32` | v1.0.2 | HD key derivation |
-| `github.com/luxfi/go-bip39` | v1.1.2 | Mnemonic generation |
-| `github.com/luxfi/tls` | v1.0.3 | TLS certificate handling |
+| `lux.network/constants` | v1.4.4 | Network ID constants |
+| `lux.network/ids` | v1.2.9 | Node/chain identifiers |
+| `lux.network/crypto` | v1.17.40 | Cryptographic primitives |
+| `lux.network/vm` | v1.0.33 | Virtual machine types |
+| `lux.network/utxo` | v0.2.4 | UTXO model types |
+| `lux.network/go-bip32` | v1.0.2 | HD key derivation |
+| `lux.network/go-bip39` | v1.1.2 | Mnemonic generation |
+| `lux.network/tls` | v1.0.3 | TLS certificate handling |
 
 ### Dynamic P-Chain allocations
 

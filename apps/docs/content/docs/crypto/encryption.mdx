@@ -18,7 +18,7 @@ Symmetric encryption, hybrid encryption, and post-quantum key encapsulation for 
 Combines ECDH key agreement with AES-GCM symmetric encryption.
 
 ```go
-import "github.com/luxfi/crypto/ecies"
+import "lux.network/crypto/ecies"
 
 ciphertext, err := ecies.Encrypt(recipientPubKey, plaintext)
 plaintext, err := ecies.Decrypt(recipientPrivKey, ciphertext)
@@ -29,7 +29,7 @@ plaintext, err := ecies.Decrypt(recipientPrivKey, ciphertext)
 Post-quantum key encapsulation based on lattice problems.
 
 ```go
-import "github.com/luxfi/crypto/mlkem"
+import "lux.network/crypto/mlkem"
 
 pub, priv, err := mlkem.GenerateKey()
 ciphertext, sharedSecret, err := mlkem.Encapsulate(pub)

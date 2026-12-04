@@ -4,7 +4,7 @@ description: KYC, AML, sanctions screening, and regulatory frameworks
 icon: ShieldCheck
 ---
 
-The `luxfi/compliance` module provides a complete regulated financial compliance stack: identity verification, KYC orchestration, AML/sanctions screening, transaction monitoring, payment compliance, and multi-jurisdiction regulatory frameworks. Zero external dependencies -- standard library only.
+The `lux.network/compliance` module provides a complete regulated financial compliance stack: identity verification, KYC orchestration, AML/sanctions screening, transaction monitoring, payment compliance, and multi-jurisdiction regulatory frameworks. Zero external dependencies -- standard library only.
 
 ## Overview
 
@@ -41,8 +41,8 @@ All providers validate webhook signatures via HMAC-SHA256.
 
 ```go
 import (
-    "github.com/luxfi/compliance/pkg/kyc"
-    "github.com/luxfi/compliance/pkg/idv"
+    "lux.network/compliance/pkg/kyc"
+    "lux.network/compliance/pkg/idv"
 )
 
 svc := kyc.NewService()
@@ -80,7 +80,7 @@ Screen individuals against global sanctions lists and politically exposed person
 Match types: exact, fuzzy (Levenshtein distance), partial. Risk scoring: low, medium, high, critical.
 
 ```go
-import "github.com/luxfi/compliance/pkg/aml"
+import "lux.network/compliance/pkg/aml"
 
 screeningSvc := aml.NewScreeningService()
 result, err := screeningSvc.Screen(ctx, aml.ScreenRequest{
@@ -127,7 +127,7 @@ Alert lifecycle: `open -> investigating -> escalated -> closed/filed`.
 ### Real-Time AML Engine
 
 For real-time scored monitoring beyond in-process static rules, delegate to the
-[Lux AML engine](/compliance/aml) (`github.com/luxfi/aml`, the `amld` service) — a
+[Lux AML engine](/compliance/aml) (`lux.network/aml`, the `amld` service) — a
 native, single-binary AML/CFT monitoring engine. It evaluates every transaction
 against a configurable rules DSL and a weight-of-evidence scoring model, returning
 an action, a risk score, activation alerts, and sanctions matches. Screen a
@@ -160,7 +160,7 @@ Multi-jurisdiction compliance rules are built in:
 Each jurisdiction defines: required identity fields, application validation rules, and transaction limits.
 
 ```go
-import "github.com/luxfi/compliance/pkg/regulatory"
+import "lux.network/compliance/pkg/regulatory"
 
 jur := regulatory.Get("USA")
 err := jur.ValidateApplication(application)
@@ -174,7 +174,7 @@ limits := jur.TransactionLimits()
 FATF Recommendation 16 requires originator and beneficiary information for transfers over $3,000:
 
 ```go
-import "github.com/luxfi/compliance/pkg/payments"
+import "lux.network/compliance/pkg/payments"
 
 result := payments.ValidateTravelRule(payments.TransferInfo{
     Amount:           5000,
@@ -201,11 +201,11 @@ The most common integration. Import packages and use them in your Go application
 
 ```go
 import (
-    "github.com/luxfi/compliance/pkg/kyc"
-    "github.com/luxfi/compliance/pkg/idv"
-    "github.com/luxfi/compliance/pkg/aml"
-    "github.com/luxfi/compliance/pkg/regulatory"
-    "github.com/luxfi/compliance/pkg/payments"
+    "lux.network/compliance/pkg/kyc"
+    "lux.network/compliance/pkg/idv"
+    "lux.network/compliance/pkg/aml"
+    "lux.network/compliance/pkg/regulatory"
+    "lux.network/compliance/pkg/payments"
 )
 ```
 
@@ -243,4 +243,4 @@ ComplianceModule.forRoot({
 })
 ```
 
-The TypeScript SDK lives in [luxfi/bank/pkg/compliance](https://github.com/luxfi/bank/tree/main/pkg/compliance).
+The TypeScript SDK lives in [lux.network/bank/pkg/compliance](https://github.com/luxdao/bank/tree/main/pkg/compliance).

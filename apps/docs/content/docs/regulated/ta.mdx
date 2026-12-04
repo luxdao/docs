@@ -38,18 +38,18 @@ A TA uses Compliance plus settlement webhooks and a cap table store:
 mkdir tad && cd tad
 go mod init github.com/yourorg/tad
 go get github.com/hanzoai/base
-go get github.com/luxfi/compliance
+go get lux.network/compliance
 ```
 
-A TA does not need `luxfi/broker` or `luxfi/cex` since it does not route or match orders.
+A TA does not need `lux.network/broker` or `lux.network/cex` since it does not route or match orders.
 
 ### 2. Set up compliance
 
 ```go
 import (
-    "github.com/luxfi/compliance/pkg/aml"
-    "github.com/luxfi/compliance/pkg/kyc"
-    "github.com/luxfi/compliance/pkg/idv"
+    "lux.network/compliance/pkg/aml"
+    "lux.network/compliance/pkg/kyc"
+    "lux.network/compliance/pkg/idv"
 )
 
 // KYC -- verify every shareholder identity
@@ -69,7 +69,7 @@ aml.InstallDefaultRules(monSvc)
 The TA receives webhook notifications when trades settle on an ATS or clearing house. Each notification contains the security, buyer, seller, quantity, and settlement timestamp.
 
 ```go
-import "github.com/luxfi/compliance/pkg/webhook"
+import "lux.network/compliance/pkg/webhook"
 
 webhookHandler := webhook.NewHandler(webhook.Config{
     MaxRetries:      3,
@@ -130,9 +130,9 @@ import (
     "time"
 
     "github.com/hanzoai/base"
-    "github.com/luxfi/compliance/pkg/aml"
-    compapi "github.com/luxfi/compliance/pkg/api"
-    "github.com/luxfi/compliance/pkg/webhook"
+    "lux.network/compliance/pkg/aml"
+    compapi "lux.network/compliance/pkg/api"
+    "lux.network/compliance/pkg/webhook"
 )
 
 func main() {
@@ -215,7 +215,7 @@ SEC Rules 17Ad-6 and 17Ad-7 require a TA to maintain:
 | Correspondence | 3 years | All written communications with holders |
 | Complaint log | 3 years | Every complaint and resolution |
 
-The cap table ledger with immutable audit trail satisfies the transfer journal and shareholder list requirements. Pair with the `luxfi/compliance` webhook handler's idempotency and dead letter queue for complete audit coverage.
+The cap table ledger with immutable audit trail satisfies the transfer journal and shareholder list requirements. Pair with the `lux.network/compliance` webhook handler's idempotency and dead letter queue for complete audit coverage.
 
 ## Configuration
 
@@ -242,4 +242,4 @@ docker run -p 8080:8080 \
 
 ## Reference
 
-See [partner/app](https://github.com/luxfi/app) for a working transfer agent implementation built on these components.
+See [partner/app](https://github.com/luxdao/app) for a working transfer agent implementation built on these components.

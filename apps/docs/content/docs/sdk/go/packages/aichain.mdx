@@ -1,29 +1,29 @@
 ---
 title: "aichain"
-description: "dial.go wires the LIVE EVM transport (luxfi/evm/ethclient) into the SDK."
+description: "dial.go wires the LIVE EVM transport (lux.network/evm/ethclient) into the SDK."
 ---
 
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/sdk/aichain"
+import "lux.network/sdk/aichain"
 ```
 
-dial.go wires the LIVE EVM transport (luxfi/evm/ethclient) into the SDK.
+dial.go wires the LIVE EVM transport (lux.network/evm/ethclient) into the SDK.
 
-It is behind the `livedial` build tag because luxfi/evm is a heavy node-side
+It is behind the `livedial` build tag because lux.network/evm is a heavy node-side
 module: with GOWORK=off (the SDK's CI lane) its published version drags in a
-luxfi/upgrade pin that does not resolve standalone — the same reason the lux
-workspace force-replaces luxfi/upgrade in go.work. The CORE SDK (encoders,
+lux.network/upgrade pin that does not resolve standalone — the same reason the lux
+workspace force-replaces lux.network/upgrade in go.work. The CORE SDK (encoders,
 receipt/proof codecs, the Client over the EVMBackend interface, all tests)
-therefore compiles and tests with NO luxfi/evm dependency, so default
+therefore compiles and tests with NO lux.network/evm dependency, so default
 `GOWORK=off go test ./...` stays green. Build/import this file only inside the
 lux workspace (where evm resolves) or with `-tags livedial`:
 
 	c, err := aichain.Dial("https://api.lux.network/v1/chain/c", privKeyHex)
 
 Everywhere else, construct the Client directly from any EVMBackend
-(aichain.NewClient) — luxfi/evm/ethclient.Client satisfies that interface, so
+(aichain.NewClient) — lux.network/evm/ethclient.Client satisfies that interface, so
 callers already holding a node client pass it straight through with no tag.
 
 Package aichain is the developer-facing client SDK for the Lux A-Chain
@@ -51,7 +51,7 @@ recomputed hash. wire_test.go freezes golden vectors so any drift fails the
 build; the optional `crossmodule` build tag cross-checks against the live
 chains/aivm encoders.
 
-keccak256 is luxfi/crypto.Keccak256 — the canonical keccak in the Lux stack,
+keccak256 is lux.network/crypto.Keccak256 — the canonical keccak in the Lux stack,
 the same primitive the geth-side precompile and the A-Chain settlement engine
 use — so a digest computed here equals one computed on either chain
 bit-for-bit.
@@ -350,9 +350,9 @@ func (c *Client) WaitReceipt(ctx context.Context, intentID common.Hash) (Inferen
 
 ### EVMBackend
 
-EVMBackend is the SUBSET of luxfi/evm/ethclient.Client this SDK needs: enough
+EVMBackend is the SUBSET of lux.network/evm/ethclient.Client this SDK needs: enough
 to read chain id / nonce / fees, send a tx, poll a receipt, and make an
-eth_call. luxfi/evm/ethclient.Client satisfies it directly (see DialClient),
+eth_call. lux.network/evm/ethclient.Client satisfies it directly (see DialClient),
 and a test can supply a mock without a live chain. Keeping the surface minimal
 is the decoupling: the SDK depends on these eight methods, not on the whole
 node client.

@@ -11,7 +11,7 @@ Lux Teleport is a **cross-chain bridge protocol** using Multi-Party Compute (MPC
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/teleport` |
+| Repo | `lux.network/teleport` |
 | Language | TypeScript, Solidity |
 | Package Manager | pnpm 8+ |
 | Node.js | 18+ |
@@ -21,7 +21,7 @@ Lux Teleport is a **cross-chain bridge protocol** using Multi-Party Compute (MPC
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` references -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` references -- NEVER `go-ethereum` or `luxfi`
 2. Use EIP-712 typed data signing for all bridge signatures
 3. Derive all claim fields from on-chain logs -- NEVER from request parameters
 4. Use `spawn()` for MPC process invocation -- NEVER `exec()` (shell injection risk)
@@ -114,7 +114,7 @@ cd ./target/release/examples/
 ### Build
 
 ```bash
-git clone https://github.com/luxfi/teleport.git
+git clone https://github.com/luxdao/teleport.git
 cd teleport
 
 # Contracts
@@ -188,7 +188,7 @@ cd mpc && pnpm test
 
 Extends Teleport with fully private bridging:
 
-- **FHE encrypted amounts**: Pedersen commitments + FHE via `luxfi/fhe`
+- **FHE encrypted amounts**: Pedersen commitments + FHE via `lux.network/fhe`
 - **Bulletproof range proofs**: Verify amounts without revealing values (BN254 precompiles)
 - **ZNote**: UTXO-style shielded notes for X-Chain integration
 - **Z-Chain AMM**: Homomorphic private swaps (encrypted reserves, encrypted orders)

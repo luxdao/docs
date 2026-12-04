@@ -7,7 +7,7 @@ The Go SDK provides typed wrappers around all Lux node JSON-RPC endpoints. Each 
 
 ## C-Chain (EVM) RPC
 
-Use the standard `github.com/luxfi/geth/ethclient` package for EVM calls:
+Use the standard `lux.network/geth/ethclient` package for EVM calls:
 
 ```go
 package main
@@ -16,8 +16,8 @@ import (
     "context"
     "fmt"
 
-    "github.com/luxfi/geth/common"
-    "github.com/luxfi/geth/ethclient"
+    "lux.network/geth/common"
+    "lux.network/geth/ethclient"
 )
 
 func main() {
@@ -50,7 +50,7 @@ func main() {
 Platform chain operations use the `platformvm` client for validator and staking queries:
 
 ```go
-import "github.com/luxfi/sdk/platformvm"
+import "lux.network/sdk/platformvm"
 
 client := platformvm.NewClient(
     "https://api.lux.network/v1/chain/p",
@@ -67,7 +67,7 @@ validators, err := client.GetCurrentValidators(
 Exchange chain operations for UTXO-based asset management:
 
 ```go
-import "github.com/luxfi/sdk/xvm"
+import "lux.network/sdk/xvm"
 
 client := xvm.NewClient(
     "https://api.lux.network/v1/chain/x",

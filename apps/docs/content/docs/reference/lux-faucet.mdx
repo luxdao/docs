@@ -17,12 +17,12 @@ Lux Faucet distributes **testnet tokens** for Lux Network development. It is a T
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/faucet` |
+| Repo | `lux.network/faucet` |
 | Language | TypeScript |
 | Package manager | pnpm ( &gt;=8.0.0) |
 | Runtime | Node.js ( &gt;=17) |
 | Server | Express on port 8000 |
-| Frontend | Next.js on port 3000 (`@luxfi/faucet-app` v2.0.0) |
+| Frontend | Next.js on port 3000 (`@luxdao/faucet-app` v2.0.0) |
 | Key deps | `express`, `web3`, `luxfi`, `express-rate-limit`, `wagmi`, `viem`, `react-google-recaptcha-v3` |
 | License | BSD 3-Clause |
 | Live | faucet.lux.network |
@@ -35,13 +35,13 @@ faucet/
   server.ts          -- Express API server (TypeScript)
   types.ts           -- Shared type definitions
   config.json        -- Chain configs, rate limits, ERC-20 tokens
-  package.json       -- Root package (@luxfi/faucet)
+  package.json       -- Root package (@luxdao/faucet)
   pnpm-workspace.yaml
   vms/
     evm.ts           -- EVM chain transaction handler
     evmTypes.ts      -- EVM type definitions
     ERC20Interface.json -- ERC-20 ABI
-  app/               -- Next.js frontend (@luxfi/faucet-app v2.0.0)
+  app/               -- Next.js frontend (@luxdao/faucet-app v2.0.0)
     src/             -- React components, pages
     next.config.ts
     package.json
@@ -56,7 +56,7 @@ faucet/
 ## One-file quickstart
 
 ```bash
-git clone https://github.com/luxfi/faucet.git
+git clone https://github.com/luxdao/faucet.git
 cd faucet
 
 # Create .env from example

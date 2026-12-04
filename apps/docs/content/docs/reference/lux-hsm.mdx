@@ -5,7 +5,7 @@ description: "Documentation for Lux HSM - Unified Hardware Security Module Integ
 
 ## Overview
 
-Lux HSM (`github.com/luxfi/hsm`) is a **unified Go library** for hardware security module, KMS, and custody operations across the Lux ecosystem. It provides a single entry point for password providers (symmetric KMS decrypt), signing providers (asymmetric sign/verify), post-quantum ML-DSA signatures (FIPS 204 via Cloudflare CIRCL), threshold key share storage with AES-256-GCM encryption, and HSM-attested threshold signing.
+Lux HSM (`lux.network/hsm`) is a **unified Go library** for hardware security module, KMS, and custody operations across the Lux ecosystem. It provides a single entry point for password providers (symmetric KMS decrypt), signing providers (asymmetric sign/verify), post-quantum ML-DSA signatures (FIPS 204 via Cloudflare CIRCL), threshold key share storage with AES-256-GCM encryption, and HSM-attested threshold signing.
 
 ## When to use
 
@@ -17,7 +17,7 @@ Lux HSM (`github.com/luxfi/hsm`) is a **unified Go library** for hardware securi
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` packages -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` packages -- NEVER `go-ethereum` or `luxfi`
 2. NEVER store key shares in plaintext -- always use `KeyShareVault` with AES-256-GCM
 3. NEVER hardcode passwords -- use PasswordProvider interface (cloud KMS or env/file)
 4. Cloud SDK calls use raw HTTP with SigV4/OAuth -- NO AWS/GCP/Azure SDK imports
@@ -27,11 +27,11 @@ Lux HSM (`github.com/luxfi/hsm`) is a **unified Go library** for hardware securi
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/hsm` |
+| Module | `lux.network/hsm` |
 | Go | 1.26.1 |
 | License | Apache 2.0 |
 | Package Type | Library (no binary) |
-| Core Dependency | `github.com/luxfi/crypto@v1.19.0` |
+| Core Dependency | `lux.network/crypto@v1.19.0` |
 | Transitive | `github.com/cloudflare/circl@v1.6.3` (ML-DSA) |
 | Released tag | v1.1.4 |
 

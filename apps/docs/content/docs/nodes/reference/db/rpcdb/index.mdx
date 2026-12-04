@@ -6,7 +6,7 @@ description: "Package rpcdb is luxd's canonical Layer C home for the rpcdb servi
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/node/db/rpcdb"
+import "lux.network/node/db/rpcdb"
 ```
 
 Package rpcdb is luxd's canonical Layer C home for the rpcdb service:
@@ -15,8 +15,8 @@ transport adapter per supported wire protocol.
 
 Layered topology:
 
-	Layer A — wire framing                   (github.com/luxfi/api/zap)
-	Layer B — service spec (data carriers)   (github.com/luxfi/proto/rpcdb)
+	Layer A — wire framing                   (lux.network/api/zap)
+	Layer B — service spec (data carriers)   (lux.network/proto/rpcdb)
 	Layer C — service impl + transports      (this package)
 
 One Service. Many transport adapters. Adding a new transport is a

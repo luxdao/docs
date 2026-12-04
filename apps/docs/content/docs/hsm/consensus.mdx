@@ -4,7 +4,7 @@ description: HSM-backed signing for Lux consensus protocols
 icon: Shield
 ---
 
-The `github.com/luxfi/hsm` package provides HSM integration for Lux consensus threshold signing, supporting BLS, FROST, CGGMP21, and Pulsar (lattice-based post-quantum) protocols.
+The `lux.network/hsm` package provides HSM integration for Lux consensus threshold signing, supporting BLS, FROST, CGGMP21, and Pulsar (lattice-based post-quantum) protocols.
 
 ## Architecture
 
@@ -40,11 +40,11 @@ Wraps any `threshold.Signer` with HSM attestation. Works with all four supported
 
 ```go
 import (
-    "github.com/luxfi/hsm"
-    "github.com/luxfi/crypto/threshold"
-    _ "github.com/luxfi/crypto/threshold/bls"     // Register BLS
-    _ "github.com/luxfi/mpc/pkg/threshold"        // Register CGGMP21/FROST
-    _ "github.com/luxfi/corona/threshold"        // Register Pulsar
+    "lux.network/hsm"
+    "lux.network/crypto/threshold"
+    _ "lux.network/crypto/threshold/bls"     // Register BLS
+    _ "lux.network/mpc/pkg/threshold"        // Register CGGMP21/FROST
+    _ "lux.network/corona/threshold"        // Register Pulsar
 )
 
 // Create HSM signer for attestation

@@ -7,7 +7,7 @@ icon: Rocket
 This is the one page to read before building on Lux. It states what the
 network launches and the rules every chain, VM, and precompile obeys.
 Every fact here is verified against shipping code; the formal version is
-[LP-0121](https://github.com/luxfi/lps).
+[LP-0121](https://github.com/luxdao/lps).
 
 Three rules govern the whole system:
 
@@ -15,7 +15,7 @@ Three rules govern the whole system:
    [Quasar](/consensus) engine owns all consensus, gossip, and
    propagation. A VM never ships its own.
 2. **One slot map.** Every native precompile has exactly one address, set
-   by one constant in `luxfi/precompile`. Docs describe that constant;
+   by one constant in `lux.network/precompile`. Docs describe that constant;
    they never redefine it.
 3. **One place for value.** A unit of value lives on exactly one chain at
    a time. Cross-chain motion is an atomic conserving move. The bridge is
@@ -74,9 +74,9 @@ same: delete the private path, let the engine carry it, replay state from
 block bytes only.
 
 The DEX VM has two forms that must not be confused: the **native** VM
-(`luxfi/dex/pkg/dchain`) runs the matcher at block `Verify` over its own
+(`lux.network/dex/pkg/dchain`) runs the matcher at block `Verify` over its own
 state — this is the canonical go-live target where matching *is* the
-deterministic state transition; the **proxy** (`luxfi/chains/dexvm`, which
+deterministic state transition; the **proxy** (`lux.network/chains/dexvm`, which
 `node/vms/dexvm` re-exports) is a stateless atomic proxy that relays fills
 from an external venue into blocks. Both honor the boundary — the engine
 owns gossip and finality, and every validator reaches the same state from
@@ -148,7 +148,7 @@ consensus PQ legs:
 
 ## Precompile slot map
 
-These are the **registered constants** in `luxfi/precompile` — the only
+These are the **registered constants** in `lux.network/precompile` — the only
 source of truth. The native PQ precompiles are separate primitives at
 separate slots; P3Q is one consumer that dispatches *to* them.
 
@@ -224,4 +224,4 @@ A unit of value lives on exactly one chain at a time, drawn from
 - [Chains & VMs](/chains) — per-VM detail
 - [PQ Precompiles](/precompile/pq-crypto) — the crypto block
 - [Post-Quantum](/post-quantum) — the threat model and migration
-- [LP-0121](https://github.com/luxfi/lps) — the formal standard
+- [LP-0121](https://github.com/luxdao/lps) — the formal standard

@@ -5,7 +5,7 @@ index: true
 icon: Container
 ---
 
-The Lux Operator (`github.com/luxfi/operator`) is a Kubernetes operator that manages Lux blockchain infrastructure declaratively. Built in Rust using the `kube-rs` framework, it reconciles custom resources every 60 seconds to maintain desired state.
+The Lux Operator (`lux.network/operator`) is a Kubernetes operator that manages Lux blockchain infrastructure declaratively. Built in Rust using the `kube-rs` framework, it reconciles custom resources every 60 seconds to maintain desired state.
 
 ## Custom Resource Definitions
 
@@ -36,7 +36,7 @@ The operator runs as a single-replica Deployment with leader election. It watche
 ## Image
 
 ```
-ghcr.io/luxfi/operator:v0.3.9
+oci.hanzo.ai/luxdao/operator:v0.3.9
 ```
 
 Cross-compiled with musl for `linux/amd64`. Build locally with:

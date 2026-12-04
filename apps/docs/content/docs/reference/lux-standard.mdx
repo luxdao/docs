@@ -5,7 +5,7 @@ description: "Documentation for Lux Standard - Smart Contract Standards"
 
 ## Overview
 
-Lux Standard (`github.com/luxfi/standard`) is the official Solidity smart contract library for the Lux Network ecosystem. It provides production-ready contracts across 40+ modules covering token standards (LRC20/721/1155), DeFi protocols (AMM, perps, lending, liquid staking), cross-chain bridges, post-quantum cryptography precompiles, FHE (Fully Homomorphic Encryption) confidential contracts, DAO governance, Safe multisig wallets, NFT marketplaces, account abstraction, prediction markets, privacy primitives, and yield strategies. Published as `@luxfi/contracts` on npm.
+Lux Standard (`lux.network/standard`) is the official Solidity smart contract library for the Lux Network ecosystem. It provides production-ready contracts across 40+ modules covering token standards (LRC20/721/1155), DeFi protocols (AMM, perps, lending, liquid staking), cross-chain bridges, post-quantum cryptography precompiles, FHE (Fully Homomorphic Encryption) confidential contracts, DAO governance, Safe multisig wallets, NFT marketplaces, account abstraction, prediction markets, privacy primitives, and yield strategies. Published as `@luxdao/contracts` on npm.
 
 ### Why
 
@@ -21,7 +21,7 @@ Lux Standard is the canonical contract library for building on Lux C-Chain and s
 | Testing | Foundry (forge test), Hardhat (mocha/chai) |
 | Security | Slither, Echidna, Medusa, Semgrep, CodeQL, Aderyn |
 | Dependencies | OpenZeppelin 5.4.0, Safe Contracts 1.4.1, solmate, PRBMath |
-| Package | `@luxfi/contracts` v1.6.0 on npm |
+| Package | `@luxdao/contracts` v1.6.0 on npm |
 | License | BSD-3-Clause |
 
 ### Key Dependencies
@@ -52,13 +52,13 @@ Lux Standard is the canonical contract library for building on Lux C-Chain and s
 
 - Foundry installed (`curl -L https://foundry.paradigm.xyz | bash && foundryup`)
 - Node.js 18+ for Hardhat/TypeChain workflows
-- Use `@luxfi/contracts` import paths, never `@openzeppelin` directly for token bases (use LRC20 not ERC20)
+- Use `@luxdao/contracts` import paths, never `@openzeppelin` directly for token bases (use LRC20 not ERC20)
 - All tokens must use Lux naming: LRC20, LRC721, LRC1155 (not ERC20, ERC721, ERC1155)
 - Solidity ^0.8.24 minimum for new contracts (0.8.28 recommended)
 - Cancun EVM target (`evmVersion = "cancun"` in foundry.toml)
 - via-IR compilation enabled for optimizer
 - Optimizer runs: 200
-- Remapping: `@luxfi/contracts/=contracts/` in foundry.toml
+- Remapping: `@luxdao/contracts/=contracts/` in foundry.toml
 - FHE contracts require T-Chain (ThresholdVM) -- will not work on plain C-Chain
 - Post-quantum precompiles (ML-DSA, FROST, etc.) require Lux-specific EVM precompile addresses
 - Never use well-known test keys -- derive keys from `LUX_MNEMONIC`
@@ -68,7 +68,7 @@ Lux Standard is the canonical contract library for building on Lux C-Chain and s
 
 ```bash
 # Clone and setup
-git clone https://github.com/luxfi/standard.git && cd standard
+git clone https://github.com/luxdao/standard.git && cd standard
 forge install && pnpm install
 
 # Build
@@ -127,12 +127,12 @@ forge doc --serve
 
 ```bash
 # Install published contracts
-npm install @luxfi/contracts@1.6.0
+npm install @luxdao/contracts@1.6.0
 
 # Foundry installation
-forge install luxfi/standard
+forge install lux.network/standard
 # Add to remappings.txt:
-# @luxfi/contracts/=lib/standard/contracts/
+# @luxdao/contracts/=lib/standard/contracts/
 ```
 
 ## One-file quickstart
@@ -170,45 +170,45 @@ Lux uses LRC (Lux Request for Comment) naming for its token standards. These are
 
 | Contract | Import | Description |
 |----------|--------|-------------|
-| `LRC20` | `@luxfi/contracts/tokens/LRC20.sol` | Base fungible token |
-| `LRC20Basic` | `@luxfi/contracts/tokens/LRC20/LRC20Basic.sol` | Minimal implementation |
-| `LRC20Capped` | `@luxfi/contracts/tokens/LRC20/LRC20Capped.sol` | Maximum supply cap |
-| `LRC20Burnable` | `@luxfi/contracts/tokens/LRC20/extensions/LRC20Burnable.sol` | Burn functionality |
-| `LRC20Mintable` | `@luxfi/contracts/tokens/LRC20/extensions/LRC20Mintable.sol` | Mint functionality |
-| `LRC20Permit` | `@luxfi/contracts/tokens/LRC20/extensions/LRC20Permit.sol` | Gasless approvals (EIP-2612) |
-| `LRC20FlashMint` | `@luxfi/contracts/tokens/LRC20/extensions/LRC20FlashMint.sol` | Flash minting |
-| `LRC20Wrapper` | `@luxfi/contracts/tokens/LRC20/LRC20Wrapper.sol` | Token wrapping |
-| `SafeLRC20` | `@luxfi/contracts/tokens/LRC20/SafeLRC20.sol` | Safe transfer helpers |
-| `LRC20B` | `@luxfi/contracts/tokens/LRC20B.sol` | Bridgeable (mint/burn by bridge) |
+| `LRC20` | `@luxdao/contracts/tokens/LRC20.sol` | Base fungible token |
+| `LRC20Basic` | `@luxdao/contracts/tokens/LRC20/LRC20Basic.sol` | Minimal implementation |
+| `LRC20Capped` | `@luxdao/contracts/tokens/LRC20/LRC20Capped.sol` | Maximum supply cap |
+| `LRC20Burnable` | `@luxdao/contracts/tokens/LRC20/extensions/LRC20Burnable.sol` | Burn functionality |
+| `LRC20Mintable` | `@luxdao/contracts/tokens/LRC20/extensions/LRC20Mintable.sol` | Mint functionality |
+| `LRC20Permit` | `@luxdao/contracts/tokens/LRC20/extensions/LRC20Permit.sol` | Gasless approvals (EIP-2612) |
+| `LRC20FlashMint` | `@luxdao/contracts/tokens/LRC20/extensions/LRC20FlashMint.sol` | Flash minting |
+| `LRC20Wrapper` | `@luxdao/contracts/tokens/LRC20/LRC20Wrapper.sol` | Token wrapping |
+| `SafeLRC20` | `@luxdao/contracts/tokens/LRC20/SafeLRC20.sol` | Safe transfer helpers |
+| `LRC20B` | `@luxdao/contracts/tokens/LRC20B.sol` | Bridgeable (mint/burn by bridge) |
 
 **LRC721 - Non-Fungible Tokens**
 
 | Contract | Import | Description |
 |----------|--------|-------------|
-| `LRC721` | `@luxfi/contracts/tokens/LRC721/LRC721.sol` | Base NFT |
-| `LRC721B` | `@luxfi/contracts/tokens/LRC721B.sol` | Bridgeable NFT |
+| `LRC721` | `@luxdao/contracts/tokens/LRC721/LRC721.sol` | Base NFT |
+| `LRC721B` | `@luxdao/contracts/tokens/LRC721B.sol` | Bridgeable NFT |
 
 **LRC1155 - Multi-Tokens**
 
 | Contract | Import | Description |
 |----------|--------|-------------|
-| `LRC1155` | `@luxfi/contracts/tokens/LRC1155/LRC1155.sol` | Multi-token standard |
-| `LRC1155B` | `@luxfi/contracts/tokens/LRC1155B.sol` | Bridgeable multi-token |
+| `LRC1155` | `@luxdao/contracts/tokens/LRC1155/LRC1155.sol` | Multi-token standard |
+| `LRC1155B` | `@luxdao/contracts/tokens/LRC1155B.sol` | Bridgeable multi-token |
 
 **LRC4626 - Tokenized Vaults**
 
 | Contract | Import | Description |
 |----------|--------|-------------|
-| `LRC4626` | `@luxfi/contracts/tokens/LRC4626/LRC4626.sol` | ERC-4626 vault standard |
+| `LRC4626` | `@luxdao/contracts/tokens/LRC4626/LRC4626.sol` | ERC-4626 vault standard |
 
 **Platform Tokens**
 
 | Contract | Import | Description |
 |----------|--------|-------------|
-| `LUX` | `@luxfi/contracts/tokens/LUX.sol` | Native platform token |
-| `WLUX` | `@luxfi/contracts/tokens/WLUX.sol` | Wrapped LUX |
-| `LUSD` | `@luxfi/contracts/tokens/LUSD.sol` | Lux Dollar stablecoin |
-| `AI` | `@luxfi/contracts/tokens/AI.sol` | AI compute mining token |
+| `LUX` | `@luxdao/contracts/tokens/LUX.sol` | Native platform token |
+| `WLUX` | `@luxdao/contracts/tokens/WLUX.sol` | Wrapped LUX |
+| `LUSD` | `@luxdao/contracts/tokens/LUSD.sol` | Lux Dollar stablecoin |
+| `AI` | `@luxdao/contracts/tokens/AI.sol` | AI compute mining token |
 
 ### FHE Contracts (Fully Homomorphic Encryption)
 
@@ -519,7 +519,7 @@ NFT automated market maker with bonding curves (`contracts/lssvm/`):
 ```
 standard/
   contracts/              # All Solidity source (796 files)
-    package.json          # @luxfi/contracts v1.6.0 (npm package)
+    package.json          # @luxdao/contracts v1.6.0 (npm package)
     tokens/               # LRC20, LRC721, LRC1155, LRC4626, platform tokens
     fhe/                  # FHE confidential contracts (T-Chain)
     governance/           # DAO, Governor, vLUX, GaugeController
@@ -588,7 +588,7 @@ Multi-network deployments across Zoo (200200), Hanzo (36963), SPC (36911), and P
 Enable `via_ir = true` in foundry.toml (already default). This enables the Yul IR pipeline which handles deep stacks.
 
 **Import resolution fails in Foundry**
-Check `remappings.txt` and `foundry.toml` remappings match. Key mapping: `@luxfi/contracts/=contracts/`. Run `forge remappings` to debug.
+Check `remappings.txt` and `foundry.toml` remappings match. Key mapping: `@luxdao/contracts/=contracts/`. Run `forge remappings` to debug.
 
 **FHE contracts fail to deploy**
 FHE contracts require T-Chain (ThresholdVM) with FHE precompiles at `0x0700...0080-0083`. They will revert on standard C-Chain or Hardhat local network. Use `MockFheOps.sol` for local testing.
@@ -612,7 +612,7 @@ PQ precompiles (ML-DSA, FROST, etc.) are Lux-specific EVM extensions. They do no
 The `foundry.toml` sets `script = "contracts/script"` and `test = "test"`. If tests reference contracts in unusual paths, check that remappings cover the import.
 
 **npm publish fails**
-The npm package is at `contracts/package.json` (name: `@luxfi/contracts`). Publish from the contracts directory: `npm publish ./contracts --access public`
+The npm package is at `contracts/package.json` (name: `@luxdao/contracts`). Publish from the contracts directory: `npm publish ./contracts --access public`
 
 ## Related Skills
 

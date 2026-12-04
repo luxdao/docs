@@ -11,7 +11,7 @@ Lux Tokens is the **canonical token registry** for the Lux ecosystem. It stores 
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/tokens` |
+| Repo | `lux.network/tokens` |
 | Branch | `main` |
 | Language | Python 3 (scripts only, data is JSON/CSV) |
 | Hosting | Vercel (root redirects to `lux.network`) |
@@ -20,7 +20,7 @@ Lux Tokens is the **canonical token registry** for the Lux ecosystem. It stores 
 | Lux token logo directories | **432** |
 | Ethereum token logo directories | **1** (minimal, most logos referenced by Lux address) |
 | Logo format | `<chain>-tokens/<checksummed-address>/logo.png` |
-| Logo URL pattern | `https://raw.githubusercontent.com/luxfi/wallet/main/tokens/lux-tokens/<address>/logo.png` |
+| Logo URL pattern | `https://raw.githubusercontent.com/luxdao/wallet/main/tokens/lux-tokens/<address>/logo.png` |
 | Python dependencies | `pandas`, `pycoingecko`, `GitPython` |
 
 ## Repository Structure
@@ -63,7 +63,7 @@ Each `.config` file is a JSON object with a single `data` array:
       "address": "0x69A95185ee2a045CDC4bCd1b1Df10710395e4e23",
       "name": "$Poolz Finance",
       "symbol": "POOLZ",
-      "imageUri": "https://raw.githubusercontent.com/luxfi/wallet/main/tokens/lux-tokens/0x96CE.../logo.png",
+      "imageUri": "https://raw.githubusercontent.com/luxdao/wallet/main/tokens/lux-tokens/0x96CE.../logo.png",
       "resourceId": "0x000000000000000000000069a95185ee2a045cdc4bcd1b1df10710395e4e2301"
     }
   ]
@@ -112,7 +112,7 @@ Logos stored at `<chain>-tokens/<checksummed-address>/logo.png`:
 
 Logo URLs served from GitHub raw content:
 ```
-https://raw.githubusercontent.com/luxfi/wallet/main/tokens/lux-tokens/<address>/logo.png
+https://raw.githubusercontent.com/luxdao/wallet/main/tokens/lux-tokens/<address>/logo.png
 ```
 
 Requirements for logo files:

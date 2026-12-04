@@ -12,11 +12,11 @@ Import packages directly. No external dependencies.
 
 ```go
 import (
-    "github.com/luxfi/compliance/pkg/kyc"
-    "github.com/luxfi/compliance/pkg/idv"
-    "github.com/luxfi/compliance/pkg/aml"
-    "github.com/luxfi/compliance/pkg/payments"
-    "github.com/luxfi/compliance/pkg/regulatory"
+    "lux.network/compliance/pkg/kyc"
+    "lux.network/compliance/pkg/idv"
+    "lux.network/compliance/pkg/aml"
+    "lux.network/compliance/pkg/payments"
+    "lux.network/compliance/pkg/regulatory"
 )
 
 // Initialize services
@@ -55,7 +55,7 @@ All services are thread-safe (`sync.RWMutex`). IDs are generated with `crypto/ra
 
 ## TypeScript SDK
 
-The `@luxbank/compliance` TypeScript SDK lives in [luxfi/bank/pkg/compliance](https://github.com/luxfi/bank/tree/main/pkg/compliance). It wraps the HTTP API.
+The `@luxbank/compliance` TypeScript SDK lives in [lux.network/bank/pkg/compliance](https://github.com/luxdao/bank/tree/main/pkg/compliance). It wraps the HTTP API.
 
 ### NestJS Module
 
@@ -119,7 +119,7 @@ All endpoints (except `/healthz` and webhooks) require `X-Api-Key` header. See t
 ## Docker
 
 ```bash
-docker build --platform linux/amd64 -t ghcr.io/luxfi/compliance:latest .
+docker build --platform linux/amd64 -t oci.hanzo.ai/luxdao/compliance:latest .
 ```
 
 ### Compose
@@ -127,7 +127,7 @@ docker build --platform linux/amd64 -t ghcr.io/luxfi/compliance:latest .
 ```yaml
 services:
   compliance:
-    image: ghcr.io/luxfi/compliance:latest
+    image: oci.hanzo.ai/luxdao/compliance:latest
     ports:
       - "8091:8091"
     environment:
@@ -142,4 +142,4 @@ services:
       retries: 3
 ```
 
-Image: `ghcr.io/luxfi/compliance` -- 6.8 MB, alpine-based, healthcheck on `/healthz`.
+Image: `oci.hanzo.ai/luxdao/compliance` -- 6.8 MB, alpine-based, healthcheck on `/healthz`.

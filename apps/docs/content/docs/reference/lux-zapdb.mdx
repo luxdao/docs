@@ -5,7 +5,7 @@ description: "ZapDB serves as the low-level storage engine across the Lux blockc
 
 ## Overview
 
-ZapDB is a fork of BadgerDB (dgraph-io/badger) published as `github.com/luxfi/zapdb/v4`. It is an embeddable, persistent, high-performance key-value database written in pure Go. ZapDB uses an LSM tree with a separate value log (WiscKey design) to achieve high read and write throughput simultaneously, with concurrent ACID transactions using serializable snapshot isolation (SSI).
+ZapDB is a fork of BadgerDB (dgraph-io/badger) published as `lux.network/zapdb/v4`. It is an embeddable, persistent, high-performance key-value database written in pure Go. ZapDB uses an LSM tree with a separate value log (WiscKey design) to achieve high read and write throughput simultaneously, with concurrent ACID transactions using serializable snapshot isolation (SSI).
 
 ZapDB serves as the low-level storage engine across the Lux blockchain stack and is the backend for the Hanzo ORM's ZAP driver.
 
@@ -19,7 +19,7 @@ ZapDB serves as the low-level storage engine across the Lux blockchain stack and
 
 ## Hard requirements
 
-1. ALWAYS import `github.com/luxfi/zapdb/v4` -- NEVER `github.com/dgraph-io/badger`
+1. ALWAYS import `lux.network/zapdb/v4` -- NEVER `github.com/dgraph-io/badger`
 2. Go packages stay at v4.x.x; v4.0.0 and v4.3.0 are retracted
 3. The Go package name is `badger` (import path ends with zapdb/v4, but package is `badger`)
 4. Close the DB with `db.Close()` to prevent data corruption
@@ -29,8 +29,8 @@ ZapDB serves as the low-level storage engine across the Lux blockchain stack and
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/zapdb` |
-| Module | `github.com/luxfi/zapdb/v4` |
+| Repo | `lux.network/zapdb` |
+| Module | `lux.network/zapdb/v4` |
 | Go version | 1.26.1 |
 | Package name | `badger` |
 | License | Apache 2.0 |
@@ -42,7 +42,7 @@ ZapDB serves as the low-level storage engine across the Lux blockchain stack and
 ### Directory structure
 
 ```
-luxfi/zapdb/
+lux.network/zapdb/
   db.go                    -- DB type: Open, Close, transaction management
   txn.go                   -- Transaction: Get, Set, Delete, Commit, Discard
   iterator.go              -- Iterator: prefix scan, seek, key-value access

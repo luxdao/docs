@@ -11,8 +11,8 @@ Lux provides official SDKs for interacting with the network across multiple lang
 
 | SDK | Package | Status | Install |
 |-----|---------|--------|---------|
-| JavaScript/TypeScript | `@luxfi/sdk` | Stable | `npm install @luxfi/sdk` |
-| Go | `github.com/luxfi/sdk` | Stable | `go get github.com/luxfi/sdk` |
+| JavaScript/TypeScript | `@luxdao/sdk` | Stable | `npm install @luxdao/sdk` |
+| Go | `lux.network/sdk` | Stable | `go get lux.network/sdk` |
 | Rust | `luxfi-sdk` | Beta | `cargo add luxfi-sdk` |
 | Python | `luxfi` | Alpha | `pip install luxfi` |
 
@@ -23,13 +23,13 @@ The primary SDK for web and Node.js applications.
 ### Installation
 
 ```bash
-npm install @luxfi/sdk
+npm install @luxdao/sdk
 ```
 
 ### Create a Wallet
 
 ```typescript
-import { Lux, BinTools, Buffer } from "@luxfi/sdk";
+import { Lux, BinTools, Buffer } from "@luxdao/sdk";
 
 const lux = new Lux("api.lux.network", 443, "https");
 const xchain = lux.XChain();
@@ -63,7 +63,7 @@ console.log("Confirmed");
 ### Query Balances
 
 ```typescript
-import { Lux } from "@luxfi/sdk";
+import { Lux } from "@luxdao/sdk";
 
 const lux = new Lux("api.lux.network", 443, "https");
 const xchain = lux.XChain();
@@ -79,7 +79,7 @@ The Go SDK is well-suited for backend services, CLI tools, and infrastructure.
 ### Installation
 
 ```bash
-go get github.com/luxfi/sdk@latest
+go get lux.network/sdk@latest
 ```
 
 ### Create a Client
@@ -92,7 +92,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/luxfi/sdk/client"
+    "lux.network/sdk/client"
 )
 
 func main() {
@@ -117,7 +117,7 @@ import (
     "fmt"
     "log"
 
-    "github.com/luxfi/sdk/client"
+    "lux.network/sdk/client"
 )
 
 func main() {
@@ -149,7 +149,7 @@ import (
     "log"
     "math/big"
 
-    "github.com/luxfi/sdk/ethclient"
+    "lux.network/sdk/ethclient"
 )
 
 func main() {

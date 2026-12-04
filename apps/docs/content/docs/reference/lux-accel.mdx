@@ -5,7 +5,7 @@ description: "Documentation for Lux Accel - C++ GPU/Crypto/FHE Acceleration Libr
 
 ## Overview
 
-LuxCPP is a **multi-repo C++ monorepo** providing GPU-accelerated compute for blockchain, cryptography, FHE, ML, and DEX workloads. The workspace at `~/work/luxcpp/` contains 15+ sub-repos under the **`github.com/luxcpp/*`** GitHub organization, with public-facing packages referenced as **`github.com/luxfi/*`** where applicable. The architecture is plugin-based: a core GPU library provides a stable C ABI, and backend plugins (Metal, CUDA, WebGPU) are built and loaded separately at runtime.
+LuxCPP is a **multi-repo C++ monorepo** providing GPU-accelerated compute for blockchain, cryptography, FHE, ML, and DEX workloads. The workspace at `~/work/luxcpp/` contains 15+ sub-repos under the **`github.com/luxcpp/*`** GitHub organization, with public-facing packages referenced as **`lux.network/*`** where applicable. The architecture is plugin-based: a core GPU library provides a stable C ABI, and backend plugins (Metal, CUDA, WebGPU) are built and loaded separately at runtime.
 
 ### Tech Stack
 
@@ -47,7 +47,7 @@ LuxCPP is a **multi-repo C++ monorepo** providing GPU-accelerated compute for bl
 - macOS 12+ for Metal backend (Apple Silicon recommended)
 - CUDA Toolkit 12.0+ and Compute Capability 7.0+ (Volta+) for CUDA backend
 - Dawn or wgpu-native for WebGPU backend
-- All repos use `github.com/luxcpp/*` remotes (NOT `github.com/luxfi/*` for the C++ repos)
+- All repos use `github.com/luxcpp/*` remotes (NOT `lux.network/*` for the C++ repos)
 - Public C API header is `<lux/gpu.h>` -- stable ABI, never break it
 - Backend plugins export exactly one symbol: `lux_gpu_backend_init`
 - Plugin naming: `libluxgpu_backend_<name>.\{so,dylib,dll\}`
@@ -232,7 +232,7 @@ The `fhe/` sub-repo is a fork of OpenFHE with Lux GPU extensions. Supports:
 - **CKKS**: Approximate arithmetic on reals
 - **BGV/BFV**: Exact integer arithmetic
 - **Threshold FHE**: Distributed decryption (Shamir-based)
-- **Go bindings**: `github.com/luxfi/fhe/go` (tfhe, ckks, threshold packages)
+- **Go bindings**: `lux.network/fhe/go` (tfhe, ckks, threshold packages)
 
 ### CUDA Licensing
 

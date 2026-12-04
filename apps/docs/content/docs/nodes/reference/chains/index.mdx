@@ -6,7 +6,7 @@ description: "bootstrap_sync.go — the node-side wiring for INITIAL SYNC."
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/node/chains"
+import "lux.network/node/chains"
 ```
 
 bootstrap_sync.go — the node-side wiring for INITIAL SYNC. The blockHandler is both
@@ -121,7 +121,7 @@ IDs, and execution state are byte-identical, so there is no re-genesis — only 
 coordinated node upgrade (the whole validator set ships together).
 
 quorum.go — the node-layer wiring that makes the consensus engine's α-of-K
-quorum-cert finality LIVE. The consensus engine (luxfi/consensus
+quorum-cert finality LIVE. The consensus engine (lux.network/consensus
 engine/chain) defines the quorum RULE and the vote/cert topology interfaces;
 THIS file supplies the concrete node implementations the engine needs:
 

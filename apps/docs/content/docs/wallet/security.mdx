@@ -61,12 +61,12 @@ TEE custody extension, composed over a shared attestation verifier.
 
 | Module | Tag | Role |
 |--------|-----|------|
-| [`luxfi/mpc`](https://github.com/luxfi/mpc) | v1.16.0 | Threshold MPC custody — **CGGMP21** (secp256k1 ECDSA) and **FROST** (Schnorr / ed25519). t-of-n signing, DKG, resharing, refresh, and a policy engine. |
-| [`luxfi/tee`](https://github.com/luxfi/tee) | v0.1.0 | **Optional** TEE-backed threshold-signing custody extension (attested enclave). One-way dependency on the signing kernels; **not** required by the threshold core. |
-| [`luxfi/cc`](https://github.com/luxfi/cc) | v0.2.0 | One attestation verifier (six production CPU/GPU vendors: AMD SEV-SNP, Intel TDX, Intel SGX, NVIDIA nvtrust, AWS Nitro, ARM CCA) the custody modules call before releasing a key share into hardware. See [Confidential Compute](/confidential-compute). |
+| [`lux.network/mpc`](https://github.com/luxdao/mpc) | v1.16.0 | Threshold MPC custody — **CGGMP21** (secp256k1 ECDSA) and **FROST** (Schnorr / ed25519). t-of-n signing, DKG, resharing, refresh, and a policy engine. |
+| [`lux.network/tee`](https://github.com/luxdao/tee) | v0.1.0 | **Optional** TEE-backed threshold-signing custody extension (attested enclave). One-way dependency on the signing kernels; **not** required by the threshold core. |
+| [`lux.network/cc`](https://github.com/luxdao/cc) | v0.2.0 | One attestation verifier (six production CPU/GPU vendors: AMD SEV-SNP, Intel TDX, Intel SGX, NVIDIA nvtrust, AWS Nitro, ARM CCA) the custody modules call before releasing a key share into hardware. See [Confidential Compute](/confidential-compute). |
 
 <Callout>
-  The optional extension model: `luxfi/mpc` (MPC custody) and `luxfi/tee` (TEE
+  The optional extension model: `lux.network/mpc` (MPC custody) and `lux.network/tee` (TEE
   custody) are **add-ons**. The post-quantum consensus core depends on neither —
   the permissionless chain runs dealerless without a TEE. Operators opt into MPC
   or TEE custody for institutional key management; it is never a trust assumption
@@ -75,7 +75,7 @@ TEE custody extension, composed over a shared attestation verifier.
 
 ### Policy engine
 
-`luxfi/mpc` ships a Fireblocks/Utila-style policy engine for MPC wallets —
+`lux.network/mpc` ships a Fireblocks/Utila-style policy engine for MPC wallets —
 per-transaction rules (amount caps, allow-lists, approval quorums) gate every
 signing request before the threshold ceremony runs. This is the in-house custody
 policy layer; external custodian co-signing (Utila / Fireblocks / regulated

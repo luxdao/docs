@@ -5,14 +5,14 @@ description: "Custom Stateful Precompiles"
 
 ## Overview
 
-The Lux EVM provides two layers of precompiled contracts: **chain-integrated precompiles** in `github.com/luxfi/evm/precompile/contracts/` (deployer allowlist, fee manager, native minter, reward manager, tx allowlist, warp) and **extended precompiles** in `github.com/luxfi/precompile` (50+ contracts spanning post-quantum cryptography, zero-knowledge proofs, threshold signatures, FHE, AI mining, cross-chain bridges, and a native DEX). All precompiles follow the LP (Lux Proposal) address scheme defined in LP-0099.
+The Lux EVM provides two layers of precompiled contracts: **chain-integrated precompiles** in `lux.network/evm/precompile/contracts/` (deployer allowlist, fee manager, native minter, reward manager, tx allowlist, warp) and **extended precompiles** in `lux.network/precompile` (50+ contracts spanning post-quantum cryptography, zero-knowledge proofs, threshold signatures, FHE, AI mining, cross-chain bridges, and a native DEX). All precompiles follow the LP (Lux Proposal) address scheme defined in LP-0099.
 
 ## Modules
 
 | Module | Go | Key Dependencies |
 |--------|------|-----------------|
-| `github.com/luxfi/evm` (precompile/) | 1.26.1 | `luxfi/geth@v1.16.75`, `luxfi/crypto@v1.17.40`, `luxfi/warp@v1.18.5`, `luxfi/vm@v1.0.38` |
-| `github.com/luxfi/precompile` | 1.26.1 | `luxfi/geth@v1.16.73`, `luxfi/fhe@v1.7.6`, `luxfi/lattice/v7`, `luxfi/threshold@v1.5.0`, `luxfi/corona@v0.2.0`, `cloudflare/circl@v1.6.3`, `consensys/gnark-crypto@v0.19.2` |
+| `lux.network/evm` (precompile/) | 1.26.1 | `lux.network/geth@v1.16.75`, `lux.network/crypto@v1.17.40`, `lux.network/warp@v1.18.5`, `lux.network/vm@v1.0.38` |
+| `lux.network/precompile` | 1.26.1 | `lux.network/geth@v1.16.73`, `lux.network/fhe@v1.7.6`, `lux.network/lattice/v7`, `lux.network/threshold@v1.5.0`, `lux.network/corona@v0.2.0`, `cloudflare/circl@v1.6.3`, `consensys/gnark-crypto@v0.19.2` |
 
 ## Address Scheme (LP-0099)
 
@@ -60,7 +60,7 @@ Helper functions: `PrecompileAddress(p, c, ii)`, `ChainSlot(name)`, `FamilyPage(
 The core execution interface. Each precompile implements `Run`:
 
 ```go
-// github.com/luxfi/evm/precompile/contract/interfaces.go
+// lux.network/evm/precompile/contract/interfaces.go
 type StatefulPrecompiledContract interface {
     Run(accessibleState AccessibleState, caller common.Address, addr common.Address,
         input []byte, suppliedGas uint64, readOnly bool) (ret []byte, remainingGas uint64, err error)
@@ -87,7 +87,7 @@ type AccessibleState interface {
 Contracts are built from `StatefulPrecompileFunction` entries, dispatched by 4-byte ABI selector:
 
 ```go
-// github.com/luxfi/evm/precompile/contract/contract.go
+// lux.network/evm/precompile/contract/contract.go
 contract, err := contract.NewStatefulPrecompileContract(
     fallback,  // optional: called when input is empty
     []*contract.StatefulPrecompileFunction{
@@ -156,7 +156,7 @@ type Configurator interface {
 }
 ```
 
-## Chain-Integrated Precompiles (luxfi/evm)
+## Chain-Integrated Precompiles (lux.network/evm)
 
 ### AllowList Pattern
 
@@ -245,32 +245,32 @@ Gas breakdown for verification:
 
 Implements `Predicater` (validates warp predicates in access lists) and `Accepter` (writes messages on block acceptance).
 
-## Extended Precompiles (luxfi/precompile)
+## Extended Precompiles (lux.network/precompile)
 
 Registered via `registry/registry.go` force-imports in `init()`:
 
 ```go
 // registry/registry.go
-    _ "github.com/luxfi/precompile/mldsa"     // ML-DSA (FIPS 204)
-    _ "github.com/luxfi/precompile/mlkem"     // ML-KEM (FIPS 203)
-    _ "github.com/luxfi/precompile/pqcrypto"  // Unified PQ crypto
-    _ "github.com/luxfi/precompile/slhdsa"    // SLH-DSA (FIPS 205)
-    _ "github.com/luxfi/precompile/ecies"     // EC Integrated Encryption
-    _ "github.com/luxfi/precompile/fhe"       // Fully Homomorphic Encryption
-    _ "github.com/luxfi/precompile/hpke"      // Hybrid Public Key Encryption
-    _ "github.com/luxfi/precompile/ring"      // Ring signatures
-    _ "github.com/luxfi/precompile/cggmp21"   // Threshold ECDSA
-    _ "github.com/luxfi/precompile/frost"     // Threshold Schnorr
-    _ "github.com/luxfi/precompile/corona"    // 0x012206 Corona (Ring-LWE threshold)
-    _ "github.com/luxfi/precompile/pulsar"    // 0x012204 Pulsar (Module-LWE threshold FIPS 204)
-    _ "github.com/luxfi/precompile/kzg4844"   // KZG commitments
-    _ "github.com/luxfi/precompile/zk"        // ZK proofs
-    _ "github.com/luxfi/precompile/secp256r1" // P-256 verification
-    _ "github.com/luxfi/precompile/ai"        // AI mining
-    _ "github.com/luxfi/precompile/dex"       // Native DEX
-    _ "github.com/luxfi/precompile/graph"     // GraphQL query
-    _ "github.com/luxfi/precompile/blake3"    // Blake3 hash
-    _ "github.com/luxfi/precompile/dead"      // Dead/burn address
+    _ "lux.network/precompile/mldsa"     // ML-DSA (FIPS 204)
+    _ "lux.network/precompile/mlkem"     // ML-KEM (FIPS 203)
+    _ "lux.network/precompile/pqcrypto"  // Unified PQ crypto
+    _ "lux.network/precompile/slhdsa"    // SLH-DSA (FIPS 205)
+    _ "lux.network/precompile/ecies"     // EC Integrated Encryption
+    _ "lux.network/precompile/fhe"       // Fully Homomorphic Encryption
+    _ "lux.network/precompile/hpke"      // Hybrid Public Key Encryption
+    _ "lux.network/precompile/ring"      // Ring signatures
+    _ "lux.network/precompile/cggmp21"   // Threshold ECDSA
+    _ "lux.network/precompile/frost"     // Threshold Schnorr
+    _ "lux.network/precompile/corona"    // 0x012206 Corona (Ring-LWE threshold)
+    _ "lux.network/precompile/pulsar"    // 0x012204 Pulsar (Module-LWE threshold FIPS 204)
+    _ "lux.network/precompile/kzg4844"   // KZG commitments
+    _ "lux.network/precompile/zk"        // ZK proofs
+    _ "lux.network/precompile/secp256r1" // P-256 verification
+    _ "lux.network/precompile/ai"        // AI mining
+    _ "lux.network/precompile/dex"       // Native DEX
+    _ "lux.network/precompile/graph"     // GraphQL query
+    _ "lux.network/precompile/blake3"    // Blake3 hash
+    _ "lux.network/precompile/dead"      // Dead/burn address
 )
 ```
 
@@ -352,7 +352,7 @@ Optional interfaces precompiles can implement:
 
 ## How to Add a New Precompile
 
-1. Create package under `precompile/contracts/` (chain-integrated) or as separate `luxfi/precompile/` subpackage (extended)
+1. Create package under `precompile/contracts/` (chain-integrated) or as separate `lux.network/precompile/` subpackage (extended)
 2. Define a `Module` with unique `ConfigKey` and LP-aligned `Address`
 3. Implement `contract.StatefulPrecompiledContract` with function selectors
 4. Implement `contract.Configurator` with `MakeConfig`, `MakeGenesisConfig`, `Configure`

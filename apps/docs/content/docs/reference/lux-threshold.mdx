@@ -5,13 +5,13 @@ description: "Documentation for Lux Threshold - Universal Multi-Chain Threshold 
 
 ## Overview
 
-Lux Threshold is a **production-ready threshold signature library** supporting 20+ blockchains with post-quantum security. Written in Go, forked from `taurusgroup/multi-party-sig`. It provides the cryptographic core for `luxfi/mpc` and other signing services.
+Lux Threshold is a **production-ready threshold signature library** supporting 20+ blockchains with post-quantum security. Written in Go, forked from `taurusgroup/multi-party-sig`. It provides the cryptographic core for `lux.network/mpc` and other signing services.
 
 ## Quick reference
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/threshold` |
+| Module | `lux.network/threshold` |
 | Go | 1.26.1 |
 | Binary | `threshold-cli` |
 | Default Branch | `main` |
@@ -20,7 +20,7 @@ Lux Threshold is a **production-ready threshold signature library** supporting 2
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` packages -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` packages -- NEVER `go-ethereum` or `luxfi`
 2. NEVER use JSON for FROST/LSS configs -- crypto types lack JSON marshalers, use CBOR
 3. Use constant-time arithmetic via `cronokirby/saferith` -- no timing side-channels
 
@@ -81,14 +81,14 @@ threshold/
 ### Installation
 
 ```bash
-go get github.com/luxfi/threshold@v1.5.5
+go get lux.network/threshold@v1.5.5
 ```
 
 ### Basic usage
 
 ```go
-    "github.com/luxfi/threshold/protocols/cmp"
-    "github.com/luxfi/threshold/protocols/adapters"
+    "lux.network/threshold/protocols/cmp"
+    "lux.network/threshold/protocols/adapters"
 )
 
 // Generate threshold keys
@@ -126,11 +126,11 @@ pqSignature := pqAdapter.Sign(message, shares, preprocessing)
 ## Key Dependencies
 
 ```
-github.com/luxfi/crypto@v1.17.28       -- ECDSA, EdDSA, BLS curves
-github.com/luxfi/fhe@v1.7.6            -- FHE primitives for TFHE protocol
-github.com/luxfi/lattice/v7@v7.0.0     -- Lattice ops for Pulsar (PQ)
-github.com/luxfi/corona@v0.2.0       -- Post-quantum threshold signatures
-github.com/luxfi/log@v1.4.1            -- Structured logging
+lux.network/crypto@v1.17.28       -- ECDSA, EdDSA, BLS curves
+lux.network/fhe@v1.7.6            -- FHE primitives for TFHE protocol
+lux.network/lattice/v7@v7.0.0     -- Lattice ops for Pulsar (PQ)
+lux.network/corona@v0.2.0       -- Post-quantum threshold signatures
+lux.network/log@v1.4.1            -- Structured logging
 github.com/cronokirby/saferith@v0.33.0 -- Constant-time big integer arithmetic
 github.com/zeebo/blake3@v0.2.4         -- BLAKE3 hashing
 github.com/fxamacker/cbor/v2@v2.9.0    -- CBOR binary serialization
@@ -230,7 +230,7 @@ go test -bench=. ./...
 | LSS config corruption | Same as FROST | Use CBOR via `MarshalLSSConfig()` |
 | Timing attack risk | Non-constant-time math | Use `saferith` for all big int ops |
 | Flaky test | `TestHandler_WaitForResultTimeout` | Known flaky, unrelated to core |
-| Import errors | Using go-ethereum types | Switch to `luxfi/crypto` types |
+| Import errors | Using go-ethereum types | Switch to `lux.network/crypto` types |
 
 ## Related Skills
 

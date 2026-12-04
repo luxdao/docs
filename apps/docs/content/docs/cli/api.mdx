@@ -14,8 +14,8 @@ package main
 import (
     "fmt"
 
-    "github.com/luxfi/cli/pkg/application"
-    "github.com/luxfi/cli/pkg/network"
+    "lux.network/cli/pkg/application"
+    "lux.network/cli/pkg/network"
 )
 
 func main() {
@@ -40,7 +40,7 @@ func main() {
 ## Key Management
 
 ```go
-import "github.com/luxfi/cli/pkg/key"
+import "lux.network/cli/pkg/key"
 
 // Generate a new key set
 keySet, err := key.Generate("validator1")
@@ -59,7 +59,7 @@ for _, k := range keys {
 ## Chain Management
 
 ```go
-import "github.com/luxfi/cli/pkg/chain"
+import "lux.network/cli/pkg/chain"
 
 // Create chain configuration
 cfg := chain.CreateConfig{

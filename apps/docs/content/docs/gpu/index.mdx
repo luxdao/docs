@@ -4,7 +4,7 @@ description: Go bindings for cross-platform GPU acceleration
 icon: Cpu
 ---
 
-Go bindings for `luxcpp/gpu`, providing GPU-accelerated array operations for crypto, ZK, and ML workloads. Used by `github.com/luxfi/accel` for high-level blockchain acceleration.
+Go bindings for `luxcpp/gpu`, providing GPU-accelerated array operations for crypto, ZK, and ML workloads. Used by `lux.network/accel` for high-level blockchain acceleration.
 
 ## Where the GPU stack lives
 
@@ -14,7 +14,7 @@ There is one implementation — C++ — and everything else is a binding to it.
 | Language | Role |
 |---|---|
 | C++ (`luxcpp/gpu`, `luxcpp/accel`) | The kernels and the launchers. The whole stack. |
-| Go (`luxfi/gpu`, `luxfi/accel`) | cgo bindings. Passes Go-heap pointers across the boundary. |
+| Go (`lux.network/gpu`, `lux.network/accel`) | cgo bindings. Passes Go-heap pointers across the boundary. |
 | Rust | None. |
 
 Two consequences follow, and both matter more here than for a pure library:
@@ -73,7 +73,7 @@ fails at configure time rather than falling back. See
 ## Quick Start
 
 ```go
-import "github.com/luxfi/gpu"
+import "lux.network/gpu"
 
 a := gpu.Ones([]int{1024, 1024}, gpu.Float32)
 b := gpu.Random([]int{1024, 1024}, gpu.Float32)

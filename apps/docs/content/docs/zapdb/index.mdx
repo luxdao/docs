@@ -5,7 +5,7 @@ index: true
 icon: Database
 ---
 
-ZapDB (`github.com/luxfi/zapdb/v4`) is an embeddable, persistent key-value database written in pure Go. It is the default storage engine for Lux blockchain nodes and is used by the MPC system for encrypted key share storage.
+ZapDB (`lux.network/zapdb/v4`) is an embeddable, persistent key-value database written in pure Go. It is the default storage engine for Lux blockchain nodes and is used by the MPC system for encrypted key share storage.
 
 ## Design
 
@@ -27,7 +27,7 @@ ZapDB is based on the WiscKey paper, which separates keys from values in an LSM 
 ## Quick Start
 
 ```go
-import "github.com/luxfi/zapdb/v4"
+import "lux.network/zapdb/v4"
 
 // Open a database
 db, err := badger.Open(badger.DefaultOptions("/tmp/zapdb"))

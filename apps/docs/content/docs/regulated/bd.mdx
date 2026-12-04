@@ -41,16 +41,16 @@ The key difference from an ATS: orders always route to external venues. There is
 mkdir bdd && cd bdd
 go mod init github.com/yourorg/bdd
 go get github.com/hanzoai/base
-go get github.com/luxfi/broker
-go get github.com/luxfi/compliance
+go get lux.network/broker
+go get lux.network/compliance
 ```
 
 ### 2. Register providers
 
 ```go
 import (
-    "github.com/luxfi/broker/pkg/provider"
-    "github.com/luxfi/broker/pkg/provider/envconfig"
+    "lux.network/broker/pkg/provider"
+    "lux.network/broker/pkg/provider/envconfig"
 )
 
 registry := provider.NewRegistry()
@@ -62,7 +62,7 @@ A BD typically connects to multiple venues for best execution. At minimum, regis
 ### 3. Create broker with smart order routing
 
 ```go
-import "github.com/luxfi/broker/pkg/api"
+import "lux.network/broker/pkg/api"
 
 brokerSrv := api.NewServer(api.Config{
     Registry:         registry,
@@ -77,9 +77,9 @@ brokerSrv := api.NewServer(api.Config{
 
 ```go
 import (
-    "github.com/luxfi/compliance/pkg/aml"
-    "github.com/luxfi/compliance/pkg/kyc"
-    "github.com/luxfi/compliance/pkg/idv"
+    "lux.network/compliance/pkg/aml"
+    "lux.network/compliance/pkg/kyc"
+    "lux.network/compliance/pkg/idv"
 )
 
 // KYC service with IDV provider
@@ -117,11 +117,11 @@ import (
     "os"
 
     "github.com/hanzoai/base"
-    "github.com/luxfi/broker/pkg/api"
-    "github.com/luxfi/broker/pkg/provider"
-    "github.com/luxfi/broker/pkg/provider/envconfig"
-    "github.com/luxfi/compliance/pkg/aml"
-    compapi "github.com/luxfi/compliance/pkg/api"
+    "lux.network/broker/pkg/api"
+    "lux.network/broker/pkg/provider"
+    "lux.network/broker/pkg/provider/envconfig"
+    "lux.network/compliance/pkg/aml"
+    compapi "lux.network/compliance/pkg/api"
 )
 
 func main() {
@@ -162,7 +162,7 @@ func main() {
 |--------|-----|-----|
 | Internal matching | Yes (CLOB engine) | No |
 | Order routing | Internal first, then external | External only |
-| `luxfi/cex` dependency | Required | Not used |
+| `lux.network/cex` dependency | Required | Not used |
 | Registration | Form ATS-N + Form BD | Form BD only |
 | Fair access rules | Yes (if >5% volume) | No |
 | Best execution | Rule 5310 | Rule 5310 |

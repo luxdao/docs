@@ -5,18 +5,18 @@ description: "Documentation for Lux DAO - Governor Contracts description: '## Qu
 
 ## Overview
 
-Lux DAO is the **decentralized governance platform** for the Lux Protocol ecosystem. It provides modular governor contracts, fractal (nested) DAO support, on-chain identity with Karma reputation, and a React frontend at lux.vote. Built on `@luxfi/standard` contracts with political-terminology naming (Council, Charter, Sanction, Veto).
+Lux DAO is the **decentralized governance platform** for the Lux Protocol ecosystem. It provides modular governor contracts, fractal (nested) DAO support, on-chain identity with Karma reputation, and a React frontend at lux.vote. Built on `@luxdao/standard` contracts with political-terminology naming (Council, Charter, Sanction, Veto).
 
 ## Quick reference
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/dao` |
+| Repo | `lux.network/dao` |
 | Branch | `main` |
 | Languages | JavaScript, TypeScript, Solidity, Shell |
 | Frontend | React 18 + Vite + Chakra UI |
 | Web3 | Wagmi v2, Viem v2, RainbowKit v2 |
-| Wallet SDK | `@luxfi/wallet` (EVM + Solana omnichain) |
+| Wallet SDK | `@luxdao/wallet` (EVM + Solana omnichain) |
 | Contracts | Hardhat + Foundry (Solidity) |
 | Local chain | Anvil (chain ID 1337) |
 | E2E tests | Playwright |
@@ -33,10 +33,10 @@ dao/
 │       ├── pages/       # Route pages
 │       ├── providers/   # Context providers
 │       └── utils/       # Utilities
-├── contracts/           # Smart contracts (@luxfi/contracts, submodule)
+├── contracts/           # Smart contracts (@luxdao/contracts, submodule)
 │   ├── contracts/       # Solidity source
 │   ├── ignition/        # Hardhat Ignition deployment modules
-│   └── publish/         # ABIs and addresses (re-exports @luxfi/standard)
+│   └── publish/         # ABIs and addresses (re-exports @luxdao/standard)
 ├── api/                 # Backend API (placeholder)
 ├── sdk/                 # TypeScript SDK (submodule)
 ├── subgraph/            # Graph Protocol integration
@@ -46,7 +46,7 @@ dao/
 │   ├── governance-hooks/  # React hooks for governance
 │   ├── treasury-subgraph-client/ # Treasury subgraph client
 │   ├── ui/              # UI package
-│   └── wallet/          # @luxfi/wallet SDK (RainbowKit + Solana)
+│   └── wallet/          # @luxdao/wallet SDK (RainbowKit + Solana)
 ├── e2e/                 # Playwright E2E tests
 ├── compose.yml          # Full stack (Anvil, API, PostgreSQL, Redis, IPFS)
 ├── Makefile             # All commands
@@ -55,7 +55,7 @@ dao/
 
 ## Governance Contracts (Political Terminology)
 
-From `@luxfi/standard` -- the one source of truth:
+From `@luxdao/standard` -- the one source of truth:
 
 | Contract | Political Analog | Purpose |
 |----------|------------------|---------|
@@ -126,9 +126,9 @@ make build-docker     # Build Docker images
 ## Package Dependencies
 
 ```
-@luxfi/standard   — Core governance ABIs (Council, Charter, Identity, Veto, Sanction)
-@luxfi/contracts  — Re-exports ABIs from @luxfi/standard + network addresses
-@luxfi/wallet     — Omnichain wallet SDK (RainbowKit + Solana)
+@luxdao/standard   — Core governance ABIs (Council, Charter, Identity, Veto, Sanction)
+@luxdao/contracts  — Re-exports ABIs from @luxdao/standard + network addresses
+@luxdao/wallet     — Omnichain wallet SDK (RainbowKit + Solana)
 ```
 
 ## Network Configuration

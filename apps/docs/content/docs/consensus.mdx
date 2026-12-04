@@ -19,7 +19,7 @@ separation — not a certificate-as-finality-trigger — is the canonical model 
 record; the normative spec is **LP-305 (Nova · Quasar · Block-STM)**, with the
 cross-system comparison in LP-306.
 
-Implementation: [`github.com/luxfi/consensus`](https://github.com/luxfi/consensus)
+Implementation: [`lux.network/consensus`](https://github.com/luxdao/consensus)
 `protocol/quasar/` (released **v1.26.0**).
 
 ## Quasar Sub-Protocols
@@ -173,15 +173,15 @@ without degrading finality or cert size.
 
 ## Implementations
 
-Quasar exists in three languages. `luxfi/consensus` (Go) is the one that runs
+Quasar exists in three languages. `lux.network/consensus` (Go) is the one that runs
 on every live network, and the other two conform to it rather than to the spec
 independently — a spec has room for two readings, a running chain does not.
 
 | Language | Module | State |
 |---|---|---|
-| Go | `luxfi/consensus` | The network. `protocol/` covers Photon, Wave, Focus, Prism, Horizon, Flare, Ray, Field, Quasar and Pulsar. |
-| Rust | `lux-consensus` (in `luxfi/consensus/pkg/rust`) | The FPC threshold and luminance planes are byte-exact to Go, checked against the corpus. Used by `hanzod`. |
-| C++ | `luxfi/consensus2` | A leaderless finality gate with real BLS12-381 verification, embedded by `node2d`. Its canonical vote message is byte-identical to Go's. |
+| Go | `lux.network/consensus` | The network. `protocol/` covers Photon, Wave, Focus, Prism, Horizon, Flare, Ray, Field, Quasar and Pulsar. |
+| Rust | `lux-consensus` (in `lux.network/consensus/pkg/rust`) | The FPC threshold and luminance planes are byte-exact to Go, checked against the corpus. Used by `hanzod`. |
+| C++ | `lux.network/consensus2` | A leaderless finality gate with real BLS12-381 verification, embedded by `node2d`. Its canonical vote message is byte-identical to Go's. |
 
 Two properties every implementation has to preserve, because getting either
 wrong looks like a rounding difference and is not one:
@@ -203,5 +203,5 @@ See [Implementations](/implementations) for the full picture and
 - [Post-Quantum Security](/post-quantum) — Pulsar (TALUS) and Corona (Ringtail) in depth
 - [Lux Quasar reference](/reference/lux-quasar) — the cert envelope, suites, and verifier
 - [Threshold VM](/chains/thresholdvm) — M-Chain MPC and F-Chain FHE
-- [`github.com/luxfi/consensus`](https://github.com/luxfi/consensus) — the implementation
+- [`lux.network/consensus`](https://github.com/luxdao/consensus) — the implementation
 - [Run a validator](/nodes)

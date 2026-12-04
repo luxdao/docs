@@ -13,7 +13,7 @@ To add Warp messaging to a chain VM, you need to handle message creation on the 
 ### 1. Create an Unsigned Message
 
 ```go
-import "github.com/luxfi/warp"
+import "lux.network/warp"
 
 msg, err := warp.NewUnsignedMessage(
     networkID,     // uint32
@@ -27,7 +27,7 @@ msg, err := warp.NewUnsignedMessage(
 Use a `Signer` to have the local validator sign the message, or a signature aggregator to collect signatures from multiple validators.
 
 ```go
-import "github.com/luxfi/warp/signer"
+import "lux.network/warp/signer"
 
 // Local signer (for this validator)
 localSigner := signer.NewLocalSigner(blsSecretKey)
@@ -39,7 +39,7 @@ sig, err := localSigner.Sign(msg)
 The signature aggregator collects individual BLS signatures and produces a single `BitSetSignature`.
 
 ```go
-import aggregator "github.com/luxfi/warp/signature-aggregator"
+import aggregator "lux.network/warp/signature-aggregator"
 
 agg := aggregator.New(validatorState, sourceChainID)
 signature, err := agg.AggregateSignatures(ctx, msg, quorumNum, quorumDen)
@@ -64,7 +64,7 @@ if err != nil {
 ### 2. Extract Payload
 
 ```go
-import "github.com/luxfi/warp/payload"
+import "lux.network/warp/payload"
 
 addressedCall, err := payload.ParseAddressedCall(msg.UnsignedMessage.Payload)
 // Use addressedCall.SourceAddress and addressedCall.Payload

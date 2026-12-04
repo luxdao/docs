@@ -11,13 +11,13 @@ Lux Login is the **custom authentication portal** for Lux Network, providing a m
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/login` |
-| Package | `@luxfi/login` v0.1.0 |
+| Repo | `lux.network/login` |
+| Package | `@luxdao/login` v0.1.0 |
 | Default branch | `main` |
 | Framework | Next.js 15 (App Router, `output: 'standalone'`) |
 | Package manager | pnpm 9.15.4 |
 | Node | 22 |
-| Docker image | `ghcr.io/luxfi/login:latest` |
+| Docker image | `oci.hanzo.ai/luxdao/login:latest` |
 | Port | 3000 |
 | Private | Yes |
 
@@ -31,7 +31,7 @@ Lux Login is the **custom authentication portal** for Lux Network, providing a m
 | Font | Inter (Google Fonts, weights 400/500/600) |
 | TypeScript | 5.7.x |
 
-Notably minimal -- no `@luxfi/ui`, no `@hanzo/ui`, no `@hanzo/auth`. This is a standalone auth portal with zero shared component library dependencies.
+Notably minimal -- no `@luxdao/ui`, no `@hanzo/ui`, no `@hanzo/auth`. This is a standalone auth portal with zero shared component library dependencies.
 
 ## Project Structure
 
@@ -228,7 +228,7 @@ Uses Next.js `standalone` output for minimal image size.
 - **Triggers**: Push to `main`, PRs to `main`
 - **Build steps**: `pnpm install --frozen-lockfile` -> `pnpm typecheck` -> `pnpm build`
 - **Docker push** (main branch only): Builds and pushes to GHCR
-- **Tags**: `ghcr.io/luxfi/login:latest` + `ghcr.io/luxfi/login:<commit-sha>`
+- **Tags**: `oci.hanzo.ai/luxdao/login:latest` + `oci.hanzo.ai/luxdao/login:<commit-sha>`
 - **Auth**: `GITHUB_TOKEN` (built-in, no external secrets needed)
 
 ## Commands

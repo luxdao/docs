@@ -12,22 +12,22 @@ icon: Download
 ## Install
 
 ```bash
-go get github.com/luxfi/hsm@latest
+go get lux.network/hsm@latest
 ```
 
 ## Import
 
 ```go
-import "github.com/luxfi/hsm"
+import "lux.network/hsm"
 ```
 
 ## Module Path
 
 ```
-github.com/luxfi/hsm
+lux.network/hsm
 ```
 
-The module has a single external dependency — `github.com/luxfi/crypto` for post-quantum ML-DSA support. All cloud provider integrations use the Go standard library HTTP client with no SDK dependencies.
+The module has a single external dependency — `lux.network/crypto` for post-quantum ML-DSA support. All cloud provider integrations use the Go standard library HTTP client with no SDK dependencies.
 
 ## Verify Installation
 
@@ -37,7 +37,7 @@ package main
 import (
     "context"
     "fmt"
-    "github.com/luxfi/hsm"
+    "lux.network/hsm"
 )
 
 func main() {

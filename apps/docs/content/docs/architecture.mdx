@@ -9,7 +9,7 @@ Lux Network employs a multi-layer architecture designed for scalability, securit
 
 <Callout>
 **One protocol, three implementations.** The design on this page is realised in
-Go, Rust and C++. `luxfi/node` (Go) is what runs on every live network and is
+Go, Rust and C++. `lux.network/node` (Go) is what runs on every live network and is
 the answer the other two are measured against. See
 [Implementations](/implementations) for what exists in each language,
 [Build from source](/build) for how to build them, and
@@ -78,13 +78,13 @@ core depends on **none** of the extensions.
 ```
                   ┌──────────────────────────────────────────┐
                   │   Dealerless PQ-threshold consensus core  │
-                  │   luxfi/consensus · pulsar · corona       │
+                  │   lux.network/consensus · pulsar · corona       │
                   │   (Quasar compact-cert finality)          │
                   └──────────────────────────────────────────┘
                        ▲                 ▲                ▲
         optional ──────┘        optional ┘       depends on (one-way)
    ┌─────────────────┐   ┌─────────────────┐   ┌────────────────────────┐
-   │   luxfi/mpc     │   │   luxfi/tee     │   │   luxfi/cc (attest)    │
+   │   lux.network/mpc     │   │   lux.network/tee     │   │   lux.network/cc (attest)    │
    │  MPC custody    │   │  TEE custody    │   │  one attestation       │
    │  (CGGMP21/FROST)│   │  (attested      │   │  verifier, orthogonal  │
    │                 │   │   enclave)      │   │  hardware Kinds        │
@@ -98,14 +98,14 @@ core depends on **none** of the extensions.
   ML-DSA) and **Corona** (Ring-LWE, Ringtail). Corona's natively-dealerless
   Pedersen DKG carries the permissionless-public guarantee. The core needs no
   TEE and no external MPC vendor. See [Consensus](/consensus).
-- **`luxfi/mpc`** (v1.16.0) — optional MPC custody for bridge/institutional
+- **`lux.network/mpc`** (v1.16.0) — optional MPC custody for bridge/institutional
   signing (CGGMP21 for ECDSA, FROST for Schnorr/EdDSA). The consensus core does
   not depend on it. See [MPC](/mpc) and [Wallet Security](/wallet/security).
-- **`luxfi/tee`** (v0.1.0) — optional TEE-backed threshold-signing *custody*
+- **`lux.network/tee`** (v0.1.0) — optional TEE-backed threshold-signing *custody*
   extension. Explicitly **not** required by the threshold core and **not** used on
   the permissionless/dealerless production signing path; the dependency direction
   is one-way (`tee → pulsar/corona/mpc`, never the reverse).
-- **`luxfi/cc`** (v0.2.0) — one attestation verifier with orthogonal hardware
+- **`lux.network/cc`** (v0.2.0) — one attestation verifier with orthogonal hardware
   `Kind`s, six production CPU/GPU vendors (AMD SEV-SNP, Intel TDX, Intel SGX,
   NVIDIA nvtrust, AWS Nitro, ARM CCA), shared by MPC custody, TEE custody, and
   confidential AI. It depends on none of them. See [Confidential Compute](/confidential-compute).

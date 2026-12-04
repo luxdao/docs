@@ -10,12 +10,12 @@ The Perps module (`contracts/perps/`) implements leveraged perpetual futures tra
 
 | Contract | Import | Purpose |
 |----------|--------|---------|
-| **Vault** | `@luxfi/contracts/perps/core/Vault.sol` | Central liquidity pool and position management |
-| **Router** | `@luxfi/contracts/perps/core/Router.sol` | User-facing position operations |
-| **PositionRouter** | `@luxfi/contracts/perps/core/PositionRouter.sol` | Keeper-executed position changes |
-| **LlpManager** | `@luxfi/contracts/perps/core/LlpManager.sol` | LLP token minting and burning |
-| **LLP** | `@luxfi/contracts/perps/gmx/LLP.sol` | Multi-asset LP token |
-| **LPUSD** | `@luxfi/contracts/perps/tokens/LPUSD.sol` | Internal accounting stablecoin |
+| **Vault** | `@luxdao/contracts/perps/core/Vault.sol` | Central liquidity pool and position management |
+| **Router** | `@luxdao/contracts/perps/core/Router.sol` | User-facing position operations |
+| **PositionRouter** | `@luxdao/contracts/perps/core/PositionRouter.sol` | Keeper-executed position changes |
+| **LlpManager** | `@luxdao/contracts/perps/core/LlpManager.sol` | LLP token minting and burning |
+| **LLP** | `@luxdao/contracts/perps/gmx/LLP.sol` | Multi-asset LP token |
+| **LPUSD** | `@luxdao/contracts/perps/tokens/LPUSD.sol` | Internal accounting stablecoin |
 
 ## Token Naming
 
@@ -29,7 +29,7 @@ The Perps module (`contracts/perps/`) implements leveraged perpetual futures tra
 ## Opening Positions
 
 ```solidity
-import "@luxfi/contracts/perps/core/Router.sol";
+import "@luxdao/contracts/perps/core/Router.sol";
 
 Router router = Router(ROUTER_ADDRESS);
 
@@ -57,7 +57,7 @@ router.increasePosition(
 LPs deposit whitelisted tokens and receive LLP. They earn 70% of trading fees and act as counterparty to all traders.
 
 ```solidity
-import "@luxfi/contracts/perps/core/LlpManager.sol";
+import "@luxdao/contracts/perps/core/LlpManager.sol";
 
 LlpManager manager = LlpManager(MANAGER_ADDRESS);
 
@@ -85,7 +85,7 @@ Positions are liquidated when losses consume the collateral minus the liquidatio
 ## Staking Rewards
 
 ```solidity
-import "@luxfi/contracts/perps/staking/RewardRouterV2.sol";
+import "@luxdao/contracts/perps/staking/RewardRouterV2.sol";
 
 RewardRouterV2 rewardRouter = RewardRouterV2(REWARD_ROUTER);
 

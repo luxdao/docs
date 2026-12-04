@@ -4,7 +4,7 @@ description: Native cross-chain messaging protocol using BLS aggregate signature
 icon: Radio
 ---
 
-Lux Warp (`github.com/luxfi/warp`) is the cross-chain messaging protocol for Lux Network. It enables chains to send verified messages to each other without relying on external bridges or oracles.
+Lux Warp (`lux.network/warp`) is the cross-chain messaging protocol for Lux Network. It enables chains to send verified messages to each other without relying on external bridges or oracles.
 
 ## How It Works
 
@@ -43,7 +43,7 @@ Source Chain                          Destination Chain
 ## Architecture
 
 ```
-github.com/luxfi/warp
+lux.network/warp
 ├── message.go          # UnsignedMessage, Message
 ├── payload/            # AddressedCall, Hash, L1ValidatorRegistration
 ├── backend/            # Message storage and retrieval
@@ -57,9 +57,9 @@ github.com/luxfi/warp
 
 ```go
 require (
-    github.com/luxfi/crypto v1.17.25  // BLS cryptography
-    github.com/luxfi/geth v1.16.53    // EVM types
-    github.com/luxfi/ids v1.2.4       // ID types
-    github.com/luxfi/p2p v1.4.6       // P2P networking
+    lux.network/crypto v1.17.25  // BLS cryptography
+    lux.network/geth v1.16.53    // EVM types
+    lux.network/ids v1.2.4       // ID types
+    lux.network/p2p v1.4.6       // P2P networking
 )
 ```

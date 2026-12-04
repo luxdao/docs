@@ -60,7 +60,7 @@ Pre-trade compliance (8 sequential checks)
 Internal CLOB match (price-time priority)
      |
      v  (unfilled remainder)
-Broker SOR fallback (luxfi/broker)
+Broker SOR fallback (lux.network/broker)
      |
      v
 Execution reports generated
@@ -69,7 +69,7 @@ Execution reports generated
 Post-trade hooks (reporting + surveillance)
 ```
 
-The `MatchEngine` attempts to fill against the internal order book first. Any unfilled quantity is routed to the `luxfi/broker` Smart Order Router, which finds the best external venue (Alpaca, IBKR, Coinbase, etc.) based on price and availability.
+The `MatchEngine` attempts to fill against the internal order book first. Any unfilled quantity is routed to the `lux.network/broker` Smart Order Router, which finds the best external venue (Alpaca, IBKR, Coinbase, etc.) based on price and availability.
 
 ## Circuit Breakers
 

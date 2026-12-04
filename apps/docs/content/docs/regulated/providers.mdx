@@ -4,7 +4,7 @@ description: Connect to 16+ trading venues via the broker provider interface
 icon: Plug
 ---
 
-The `luxfi/broker` provider system abstracts trading venues behind a unified interface. Each provider implements the same `Provider` interface, and `envconfig.RegisterFromEnv()` automatically registers every provider that has credentials in the environment.
+The `lux.network/broker` provider system abstracts trading venues behind a unified interface. Each provider implements the same `Provider` interface, and `envconfig.RegisterFromEnv()` automatically registers every provider that has credentials in the environment.
 
 ## The Provider Interface
 
@@ -76,8 +76,8 @@ type Provider interface {
 
 ```go
 import (
-    "github.com/luxfi/broker/pkg/provider"
-    "github.com/luxfi/broker/pkg/provider/envconfig"
+    "lux.network/broker/pkg/provider"
+    "lux.network/broker/pkg/provider/envconfig"
 )
 
 registry := provider.NewRegistry()
@@ -112,8 +112,8 @@ package myprovider
 
 import (
     "context"
-    "github.com/luxfi/broker/pkg/provider"
-    "github.com/luxfi/broker/pkg/types"
+    "lux.network/broker/pkg/provider"
+    "lux.network/broker/pkg/types"
 )
 
 type MyProvider struct {

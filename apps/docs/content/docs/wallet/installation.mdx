@@ -9,20 +9,20 @@ icon: Download
 Add the wallet package to your Go module:
 
 ```bash
-go get github.com/luxfi/sdk@latest
+go get lux.network/sdk@latest
 ```
 
 The wallet is part of the unified SDK. Import it as:
 
 ```go
-import "github.com/luxfi/sdk/wallet"
-import "github.com/luxfi/sdk/key"
+import "lux.network/sdk/wallet"
+import "lux.network/sdk/key"
 ```
 
 ## Build from Source
 
 ```bash
-git clone https://github.com/luxfi/sdk.git
+git clone https://github.com/luxdao/sdk.git
 cd sdk
 go build ./...
 go test ./...
@@ -58,6 +58,6 @@ The Go SDK wallet depends on:
 
 | Package | Purpose |
 |---------|---------|
-| `github.com/luxfi/crypto` | Cryptographic operations |
-| `github.com/luxfi/ids` | ID and address types |
-| `github.com/luxfi/crypto/bls` | BLS key generation |
+| `lux.network/crypto` | Cryptographic operations |
+| `lux.network/ids` | ID and address types |
+| `lux.network/crypto/bls` | BLS key generation |

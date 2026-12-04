@@ -6,7 +6,7 @@ icon: FileCode
 
 ## IOracle Interface
 
-The core interface at `@luxfi/oracle/prediction/IOracle.sol`.
+The core interface at `@luxdao/oracle/prediction/IOracle.sol`.
 
 ```solidity
 // Assert a claim with defaults
@@ -34,7 +34,7 @@ function getMinimumBond(address currency) external view returns (uint256);
 ## Consumer Example
 
 ```solidity
-import "@luxfi/oracle/prediction/IOracle.sol";
+import "@luxdao/oracle/prediction/IOracle.sol";
 
 contract PriceConsumer is IOracleCallbacks {
     IOracle public oracle;

@@ -5,19 +5,19 @@ description: "Documentation for Lux Web Wallet - Web-Based Network Wallet"
 
 ## Overview
 
-Lux Web Wallet is a **web-based wallet** for the Lux Network. It is a pnpm monorepo with a Vue.js wallet application, a TypeScript wallet SDK (`@luxfi/wallet-sdk`), a Next.js marketing site, and shared UI components. It supports mnemonic, Ledger, and keystore-based access to X-Chain, P-Chain, C-Chain, and EVM assets.
+Lux Web Wallet is a **web-based wallet** for the Lux Network. It is a pnpm monorepo with a Vue.js wallet application, a TypeScript wallet SDK (`@luxdao/wallet-sdk`), a Next.js marketing site, and shared UI components. It supports mnemonic, Ledger, and keystore-based access to X-Chain, P-Chain, C-Chain, and EVM assets.
 
 ## When to use
 
 - Building or deploying the Lux web wallet UI
-- Integrating the `@luxfi/wallet-sdk` for programmatic wallet operations
+- Integrating the `@luxdao/wallet-sdk` for programmatic wallet operations
 - Working with Lux chain transactions (X/P/C) from a browser
 
 ## Quick reference
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/wwallet` |
+| Repo | `lux.network/wwallet` |
 | Language | TypeScript |
 | Package manager | pnpm |
 | Workspaces | `app`, `components`, `sdk`, `web` |
@@ -31,7 +31,7 @@ Lux Web Wallet is a **web-based wallet** for the Lux Network. It is a pnpm monor
 | Workspace | Package | Purpose |
 |-----------|---------|---------|
 | `app/` | `@luxwallet/app` v0.1.4 | Vue 2.6 wallet SPA (Vuetify, Vue Router, Vuex) |
-| `sdk/` | `@luxfi/wallet-sdk` v0.20.29 | Core wallet SDK (X/P/C chain ops, Ledger, BIP32/39, Bitcoin) |
+| `sdk/` | `@luxdao/wallet-sdk` v0.20.29 | Core wallet SDK (X/P/C chain ops, Ledger, BIP32/39, Bitcoin) |
 | `web/` | (Next.js site) | Marketing / landing page |
 | `components/` | Shared UI components | Reusable Vue components |
 
@@ -41,7 +41,7 @@ Vue.js single-page application with:
 
 - **Framework**: Vue 2.6, Vuetify 2.6, Vue Router, Vuex
 - **Chain support**: X-Chain, P-Chain, C-Chain via `luxnet` SDK
-- **Ledger**: `@luxfi/hw-app-lux`, `@luxfi/hw-app-luxz`, `@ledgerhq/hw-transport-webhid`
+- **Ledger**: `@luxdao/hw-app-lux`, `@luxdao/hw-app-luxz`, `@ledgerhq/hw-transport-webhid`
 - **EVM**: ethers.js 5.6, web3.js 4.10, `@ethereumjs/tx`
 - **Bitcoin**: `bitcoinjs-lib`, `bip32`, `bip39`, `ecpair`, `tiny-secp256k1`
 - **Analytics**: `@hanzo/insights`
@@ -49,10 +49,10 @@ Vue.js single-page application with:
 
 ### SDK (`sdk/`)
 
-Published as `@luxfi/wallet-sdk` on npm:
+Published as `@luxdao/wallet-sdk` on npm:
 
 - **Peer dep**: `luxnet  &gt;= 3.15.5`
-- **Key deps**: `@luxfi/cloud`, `@luxfi/hw-app-lux`, `@metamask/eth-sig-util`, ethers 5.6
+- **Key deps**: `@luxdao/cloud`, `@luxdao/hw-app-lux`, `@metamask/eth-sig-util`, ethers 5.6
 - **Bitcoin**: Full BIP32/39/ecpair/bitcoinjs-lib support
 - **Build**: Rollup, TypeScript 5.4
 - **Tests**: Jest
@@ -60,7 +60,7 @@ Published as `@luxfi/wallet-sdk` on npm:
 ## One-file quickstart
 
 ```bash
-git clone https://github.com/luxfi/wwallet.git
+git clone https://github.com/luxdao/wwallet.git
 cd wwallet
 pnpm install
 
@@ -76,10 +76,10 @@ cd sdk && pnpm test
 
 ```
 luxnet@3.15.6           -- Lux JS SDK (X/P/C chain)
-@luxfi/wallet-sdk       -- Wallet SDK (published npm package)
-@luxfi/cloud            -- Lux cloud API client
-@luxfi/hw-app-lux       -- Ledger app for Lux
-@luxfi/hw-app-luxz      -- Ledger app for Lux Z-chain
+@luxdao/wallet-sdk       -- Wallet SDK (published npm package)
+@luxdao/cloud            -- Lux cloud API client
+@luxdao/hw-app-lux       -- Ledger app for Lux
+@luxdao/hw-app-luxz      -- Ledger app for Lux Z-chain
 @hanzo/insights         -- Analytics
 vue@2.6                 -- Frontend framework
 ethers@5.6              -- EVM interaction

@@ -11,7 +11,7 @@ The Liquid Protocol (`contracts/liquid/`) provides yield-bearing bridge tokens a
 The master yield vault. Deposit WLUX, receive xLUX shares. All protocol fees (DEX, bridge, lending, perps, NFT) flow into this vault, increasing the value of xLUX over time.
 
 ```solidity
-import "@luxfi/contracts/liquid/LiquidLUX.sol";
+import "@luxdao/contracts/liquid/LiquidLUX.sol";
 
 LiquidLUX vault = LiquidLUX(VAULT_ADDRESS);
 
@@ -52,14 +52,14 @@ Yield-bearing wrapped tokens bridged from external chains. All use `LRC20B` as t
 
 | Token | Import | Source Asset |
 |-------|--------|--------------|
-| **LETH** | `@luxfi/contracts/liquid/tokens/LETH.sol` | Ethereum ETH |
-| **LBTC** | `@luxfi/contracts/liquid/tokens/LBTC.sol` | Bitcoin BTC |
-| **LUSD** | `@luxfi/contracts/liquid/tokens/LUSD.sol` | USD stablecoins |
-| **LUSDC** | `@luxfi/contracts/liquid/tokens/LUSDC.sol` | USDC |
-| **LUSDT** | `@luxfi/contracts/liquid/tokens/LUSDT.sol` | USDT |
-| **LSOL** | `@luxfi/contracts/liquid/tokens/LSOL.sol` | Solana SOL |
-| **LBNB** | `@luxfi/contracts/liquid/tokens/LBNB.sol` | BNB |
-| **LLUX** | `@luxfi/contracts/liquid/tokens/LLUX.sol` | Lux LUX |
+| **LETH** | `@luxdao/contracts/liquid/tokens/LETH.sol` | Ethereum ETH |
+| **LBTC** | `@luxdao/contracts/liquid/tokens/LBTC.sol` | Bitcoin BTC |
+| **LUSD** | `@luxdao/contracts/liquid/tokens/LUSD.sol` | USD stablecoins |
+| **LUSDC** | `@luxdao/contracts/liquid/tokens/LUSDC.sol` | USDC |
+| **LUSDT** | `@luxdao/contracts/liquid/tokens/LUSDT.sol` | USDT |
+| **LSOL** | `@luxdao/contracts/liquid/tokens/LSOL.sol` | Solana SOL |
+| **LBNB** | `@luxdao/contracts/liquid/tokens/LBNB.sol` | BNB |
+| **LLUX** | `@luxdao/contracts/liquid/tokens/LLUX.sol` | Lux LUX |
 
 ### Token Naming Convention
 
@@ -72,7 +72,7 @@ Yield-bearing wrapped tokens bridged from external chains. All use `LRC20B` as t
 All liquid tokens extend `LiquidToken`, which adds ERC-3156 flash loan support:
 
 ```solidity
-import "@luxfi/contracts/liquid/LiquidToken.sol";
+import "@luxdao/contracts/liquid/LiquidToken.sol";
 
 // Flash loan any liquid token
 function executeFlashLoan(

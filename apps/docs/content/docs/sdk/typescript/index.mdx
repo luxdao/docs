@@ -5,20 +5,20 @@ index: true
 icon: FileCode
 ---
 
-The TypeScript SDK (`@luxfi/sdk`) provides a fully typed interface for building applications on Lux Network. It supports all chain types with native TypeScript types and works in both Node.js and browser environments.
+The TypeScript SDK (`@luxdao/sdk`) provides a fully typed interface for building applications on Lux Network. It supports all chain types with native TypeScript types and works in both Node.js and browser environments.
 
 ## Installation
 
 ```bash
-npm install @luxfi/sdk
+npm install @luxdao/sdk
 # or
-pnpm add @luxfi/sdk
+pnpm add @luxdao/sdk
 ```
 
 ## Quick Start
 
 ```typescript
-import { LuxClient } from "@luxfi/sdk";
+import { LuxClient } from "@luxdao/sdk";
 
 const client = new LuxClient({
   network: "mainnet",
@@ -40,11 +40,11 @@ console.log("Balance:", balance, "wei");
 
 | Package | Purpose |
 |---------|---------|
-| `@luxfi/sdk` | Top-level client for all chain operations |
-| `@luxfi/sdk/wallet` | HD wallet with BIP-44 derivation |
-| `@luxfi/sdk/rpc` | Typed JSON-RPC client |
-| `@luxfi/sdk/contracts` | Smart contract interaction helpers |
-| `@luxfi/sdk/types` | TypeScript type definitions |
+| `@luxdao/sdk` | Top-level client for all chain operations |
+| `@luxdao/sdk/wallet` | HD wallet with BIP-44 derivation |
+| `@luxdao/sdk/rpc` | Typed JSON-RPC client |
+| `@luxdao/sdk/contracts` | Smart contract interaction helpers |
+| `@luxdao/sdk/types` | TypeScript type definitions |
 
 ## Chain Support
 

@@ -6,7 +6,7 @@ description: "Package dexsession is the ZAP/Cap'n-Proto orchestration layer for 
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/zap/dexsession"
+import "lux.network/zap/dexsession"
 ```
 
 Package dexsession is the ZAP/Cap'n-Proto orchestration layer for the Lux DEX.
@@ -29,8 +29,8 @@ sign), and POINTERS (DExportRef) — never in authority over a balance.
 
 # Why the invariant holds structurally, not just by policy
 
-The C-side value boundary (luxfi/precompile/dex/native_dchain_client.go) and
-the D-side value boundary (luxfi/dex/pkg/dchain/atomic.go) both operate on EVM
+The C-side value boundary (lux.network/precompile/dex/native_dchain_client.go) and
+the D-side value boundary (lux.network/dex/pkg/dchain/atomic.go) both operate on EVM
 host capabilities (a StateDB and an AtomicState / shared memory). This package
 holds NONE of those: it has no StateDB, no AtomicState, no shared memory, and
 — by deliberate module discipline — no compile-time edge to the precompile or
@@ -280,7 +280,7 @@ func (fsn *FullServiceNode) Bootstrap(peerID string, grant Authority) DexSession
 ### ID
 
 ID is a 32-byte identifier (chain id, tx id, market id, intent id, asset id).
-Byte-identical to luxfi/ids ids.ID and to an EVM bytes32. Native asset == the
+Byte-identical to lux.network/ids ids.ID and to an EVM bytes32. Native asset == the
 all-zero ID (mirrors ids.Empty in the dexvm ledger).
 
 

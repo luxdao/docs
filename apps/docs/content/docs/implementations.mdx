@@ -7,7 +7,7 @@ Lux is one protocol with three implementations. They are not three products.
 They are three programs that must produce the same answer to the same question,
 and one of them is the answer.
 
-**`luxfi/node` (Go) is the network.** It is what runs on mainnet, testnet and
+**`lux.network/node` (Go) is the network.** It is what runs on mainnet, testnet and
 devnet. When Rust or C++ disagrees with it, Rust or C++ is wrong — not because
 Go is better written, but because a chain has exactly one history and Go is
 already keeping it. An implementation is correct only insofar as it reproduces,
@@ -23,11 +23,11 @@ the corpus. A claim with no vector behind it is not a claim.
 
 | | Language | Repository | Binary | What it is |
 |---|---|---|---|---|
-| **luxd** | Go | `luxfi/node` | `luxd` | The network. Every live chain. The oracle every other row is measured against. |
+| **luxd** | Go | `lux.network/node` | `luxd` | The network. Every live chain. The oracle every other row is measured against. |
 | **hanzod** | Rust | `hanzo/node` | `hanzod` | The Rust node. Runs the Quasar engine through the `lux-consensus` crate. |
-| **node2** | C++ | `luxfi/node2` | `node2d` | The C++ daemon. Embeds `luxfi/consensus2` as its finality gate. |
+| **node2** | C++ | `lux.network/node2` | `node2d` | The C++ daemon. Embeds `lux.network/consensus2` as its finality gate. |
 
-All three now live in one repository. `luxfi/node` holds the Go node itself —
+All three now live in one repository. `lux.network/node` holds the Go node itself —
 `cmd/luxd` and everything under it are that module, not a fetch — and the Rust
 and C++ runtimes sit beside it with the corpus that compares them. The reference
 implementation and the two ports being one checkout is what makes parity a thing
@@ -42,13 +42,13 @@ Supporting crates and libraries, one concern each:
 
 | Plane | Go | Rust | C++ |
 |---|---|---|---|
-| Consensus | `luxfi/consensus` | `lux-consensus` (`luxfi/consensus/pkg/rust`) | `luxfi/consensus2` |
-| EVM | `luxfi/geth`, `luxfi/evm`, `luxfi/evmgpu` | `lux-evm` — `revm` as the machine, `alloy` for the encodings | `cevm` |
-| Wire — arena codec | `luxfi/zap` | `hanzo-zap` | — |
-| Wire — frame RPC | `luxfi/api/zap` | — | `luxcpp/zap-cpp-core` |
+| Consensus | `lux.network/consensus` | `lux-consensus` (`lux.network/consensus/pkg/rust`) | `lux.network/consensus2` |
+| EVM | `lux.network/geth`, `lux.network/evm`, `lux.network/evmgpu` | `lux-evm` — `revm` as the machine, `alloy` for the encodings | `cevm` |
+| Wire — arena codec | `lux.network/zap` | `hanzo-zap` | — |
+| Wire — frame RPC | `lux.network/api/zap` | — | `luxcpp/zap-cpp-core` |
 | HTTP over ZAP | `zap-proto/http` | — | — |
 | Service framework | `zap-proto/zip` | — | — |
-| GPU | `luxfi/gpu` (bindings) | — | `luxcpp/gpu`, `luxcpp/accel` |
+| GPU | `lux.network/gpu` (bindings) | — | `luxcpp/gpu`, `luxcpp/accel` |
 
 ## The six planes
 
@@ -82,16 +82,16 @@ Building and passing your own tests is the easy half. What the tables below
 record is the harder half — whether the thing agrees with Go. `—` means it does
 not exist in that language and is not meant to.
 
-### Go — `luxfi/*`
+### Go — `lux.network/*`
 
 | Plane | State |
 |---|---|
-| node | The oracle. `./scripts/build.sh` on `luxfi/node` produces `luxd`; the local devnet answers `/v1/info` and `/v1/health`. |
+| node | The oracle. `./scripts/build.sh` on `lux.network/node` produces `luxd`; the local devnet answers `/v1/info` and `/v1/health`. |
 | consensus | The oracle. `go test ./protocol/...` green across Photon, Wave, Focus, Prism, Horizon, Flare, Ray, Field, Quasar, Pulsar. |
-| EVM | The oracle, with a **split to settle**: `luxfi/geth`'s `Hash19` and `luxfi/evm`'s `HeaderSerializable` encode the same header to different byte lengths. One block, one hash — one of the two shapes has to go, and until it does no other language can conform to "the" preimage. |
-| ZAP | The oracle. `luxfi/zap` emits version word `2` and accepts `1` and `2`. |
+| EVM | The oracle, with a **split to settle**: `lux.network/geth`'s `Hash19` and `lux.network/evm`'s `HeaderSerializable` encode the same header to different byte lengths. One block, one hash — one of the two shapes has to go, and until it does no other language can conform to "the" preimage. |
+| ZAP | The oracle. `lux.network/zap` emits version word `2` and accepts `1` and `2`. |
 | zip | `zap-proto/zip`. Go only — it is the service framework, not a wire format. |
-| GPU | `luxfi/gpu` is a cgo binding over the C++ stack, not an independent implementation. |
+| GPU | `lux.network/gpu` is a cgo binding over the C++ stack, not an independent implementation. |
 
 ### Rust — `hanzo/node`, `lux-rs/*`
 
@@ -104,7 +104,7 @@ not exist in that language and is not meant to.
 | zip | — |
 | GPU | — |
 
-### C++ — `luxfi/node2`, `luxfi/consensus2`, `cevm`, `luxcpp/*`
+### C++ — `lux.network/node2`, `lux.network/consensus2`, `cevm`, `luxcpp/*`
 
 | Plane | State |
 |---|---|

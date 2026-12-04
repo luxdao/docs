@@ -7,7 +7,7 @@ description: Building and running Docker images
 
 ```bash
 cd explorer
-docker build -t ghcr.io/luxfi/explorer:latest \
+docker build -t oci.hanzo.ai/luxdao/explorer:latest \
   --build-arg VERSION=$(git describe --tags) \
   -f Dockerfile .
 ```
@@ -18,7 +18,7 @@ Single-stage build: Go compilation -> Alpine runtime. No Elixir, no Redis, no Po
 
 ```bash
 cd explore
-docker build -t ghcr.io/luxfi/explore:latest \
+docker build -t oci.hanzo.ai/luxdao/explore:latest \
   --build-arg GIT_COMMIT_SHA=$(git rev-parse HEAD) \
   -f Dockerfile .
 ```

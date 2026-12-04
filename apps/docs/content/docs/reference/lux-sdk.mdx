@@ -11,7 +11,7 @@ Lux SDK is the **official Go SDK** for building and managing Lux networks. It pr
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/sdk` |
+| Module | `lux.network/sdk` |
 | Go | 1.26.1 |
 | Entry point | `sdk.go` (`LuxSDK` struct) |
 | Main API | `sdk.New(cfg)` returns `*LuxSDK` |
@@ -20,39 +20,39 @@ Lux SDK is the **official Go SDK** for building and managing Lux networks. It pr
 
 | Dependency | Version | Purpose |
 |------------|---------|---------|
-| `github.com/luxfi/consensus` | v1.22.63 | Quasar consensus engine |
-| `github.com/luxfi/evm` | v0.8.35 | C-Chain EVM |
-| `github.com/luxfi/node` | v1.23.4 | Lux node implementation |
-| `github.com/luxfi/netrunner` | v1.15.11 | Network testing orchestrator |
-| `github.com/luxfi/genesis` | v1.6.1 | Genesis configuration |
-| `github.com/luxfi/warp` | v1.18.5 | Cross-chain Warp messaging |
-| `github.com/luxfi/ledger` | v1.1.6 | Hardware wallet support |
-| `github.com/luxfi/lpm` | v1.9.4 | Lux Plugin Manager |
-| `github.com/luxfi/crypto` | v1.17.40 | Cryptographic primitives |
-| `github.com/luxfi/geth` | v1.16.75 | Lux Geth (EVM client) |
-| `github.com/luxfi/ids` | v1.2.9 | ID types (ID, ShortID, NodeID) |
-| `github.com/luxfi/protocol` | v0.0.3 | P-Chain protocol types |
-| `github.com/luxfi/rpc` | v1.0.0 | JSON-RPC client |
-| `github.com/luxfi/utxo` | v0.2.4 | UTXO management |
-| `github.com/luxfi/vm` | v1.0.33 | Virtual machine interfaces |
-| `github.com/luxfi/validators` | v1.0.0 | Validator types |
-| `github.com/luxfi/constants` | v1.4.4 | Network constants |
-| `github.com/luxfi/database` | v1.17.40 | Storage layer |
-| `github.com/luxfi/codec` | v1.1.4 | Serialization codec |
-| `github.com/luxfi/formatting` | v1.0.1 | Encoding utilities |
-| `github.com/luxfi/keychain` | v1.0.2 | Key management |
-| `github.com/luxfi/address` | v1.0.1 | Bech32 address formatting |
-| `github.com/luxfi/api` | v1.0.1 | API types |
-| `github.com/luxfi/bft` | v0.1.5 | BFT consensus |
-| `github.com/luxfi/go-bip32` | v1.0.2 | BIP-32 HD keys |
-| `github.com/luxfi/go-bip39` | v1.1.2 | BIP-39 mnemonics |
-| `github.com/luxfi/runtime` | v1.0.1 | VM runtime |
-| `github.com/luxfi/upgrade` | v1.0.0 | Upgrade management |
-| `github.com/luxfi/tls` | v1.0.3 | TLS certificate utilities |
-| `github.com/luxfi/net` | v0.0.2 | Network utilities |
-| `github.com/luxfi/math` | v1.2.3 | Math utilities |
-| `github.com/luxfi/utils` | v1.1.4 | General utilities |
-| `github.com/luxfi/p2p` | v1.19.2-zap | P2P networking |
+| `lux.network/consensus` | v1.22.63 | Quasar consensus engine |
+| `lux.network/evm` | v0.8.35 | C-Chain EVM |
+| `lux.network/node` | v1.23.4 | Lux node implementation |
+| `lux.network/netrunner` | v1.15.11 | Network testing orchestrator |
+| `lux.network/genesis` | v1.6.1 | Genesis configuration |
+| `lux.network/warp` | v1.18.5 | Cross-chain Warp messaging |
+| `lux.network/ledger` | v1.1.6 | Hardware wallet support |
+| `lux.network/lpm` | v1.9.4 | Lux Plugin Manager |
+| `lux.network/crypto` | v1.17.40 | Cryptographic primitives |
+| `lux.network/geth` | v1.16.75 | Lux Geth (EVM client) |
+| `lux.network/ids` | v1.2.9 | ID types (ID, ShortID, NodeID) |
+| `lux.network/protocol` | v0.0.3 | P-Chain protocol types |
+| `lux.network/rpc` | v1.0.0 | JSON-RPC client |
+| `lux.network/utxo` | v0.2.4 | UTXO management |
+| `lux.network/vm` | v1.0.33 | Virtual machine interfaces |
+| `lux.network/validators` | v1.0.0 | Validator types |
+| `lux.network/constants` | v1.4.4 | Network constants |
+| `lux.network/database` | v1.17.40 | Storage layer |
+| `lux.network/codec` | v1.1.4 | Serialization codec |
+| `lux.network/formatting` | v1.0.1 | Encoding utilities |
+| `lux.network/keychain` | v1.0.2 | Key management |
+| `lux.network/address` | v1.0.1 | Bech32 address formatting |
+| `lux.network/api` | v1.0.1 | API types |
+| `lux.network/bft` | v0.1.5 | BFT consensus |
+| `lux.network/go-bip32` | v1.0.2 | BIP-32 HD keys |
+| `lux.network/go-bip39` | v1.1.2 | BIP-39 mnemonics |
+| `lux.network/runtime` | v1.0.1 | VM runtime |
+| `lux.network/upgrade` | v1.0.0 | Upgrade management |
+| `lux.network/tls` | v1.0.3 | TLS certificate utilities |
+| `lux.network/net` | v0.0.2 | Network utilities |
+| `lux.network/math` | v1.2.3 | Math utilities |
+| `lux.network/utils` | v1.1.4 | General utilities |
+| `lux.network/p2p` | v1.19.2-zap | P2P networking |
 
 ## Package Map
 
@@ -60,7 +60,7 @@ Lux SDK is the **official Go SDK** for building and managing Lux networks. It pr
 
 | Package | Import | Purpose |
 |---------|--------|---------|
-| `sdk` | `github.com/luxfi/sdk` | `LuxSDK` struct -- entry point with `New(cfg)`, `Networks()`, `Blockchains()`, `LaunchNetwork()`, `CreateAndDeployBlockchain()` |
+| `sdk` | `lux.network/sdk` | `LuxSDK` struct -- entry point with `New(cfg)`, `Networks()`, `Blockchains()`, `LaunchNetwork()`, `CreateAndDeployBlockchain()` |
 | `config` | `.../sdk/config` | `Config` struct with `Default()` factory |
 | `constants` | `.../sdk/constants` | SDK-level constants |
 
@@ -70,7 +70,7 @@ Lux SDK is the **official Go SDK** for building and managing Lux networks. It pr
 |---------|--------|---------|
 | `network` | `.../sdk/network` | `NetworkManager` -- create/start/stop networks. Types: `NetworkType` (mainnet/testnet/local/custom), `NetworkStatus`, `NodeType` (validator/api/full/light), `NetworkParams` |
 | `network` (legacy) | `.../sdk/network` | `LegacyNetwork` with predefined `MainnetNetwork` (api.lux.network), `TestnetNetwork` (api-test.lux.network), `LocalNetwork` (127.0.0.1:9630) |
-| `netrunner` | `.../sdk/netrunner` | Wraps `github.com/luxfi/netrunner` for test network orchestration |
+| `netrunner` | `.../sdk/netrunner` | Wraps `lux.network/netrunner` for test network orchestration |
 | `connect` | `.../sdk/connect` | Node connection utilities |
 
 ### Blockchain Creation
@@ -122,7 +122,7 @@ Lux SDK is the **official Go SDK** for building and managing Lux networks. It pr
 
 | Package | Import | Purpose |
 |---------|--------|---------|
-| `contract` | `.../sdk/contract` | Smart contract interaction: `Deploy()`, `Chain()`, ABI parsing, receipt status handling, allocation management. Uses `github.com/luxfi/evm/accounts/abi/bind` |
+| `contract` | `.../sdk/contract` | Smart contract interaction: `Deploy()`, `Chain()`, ABI parsing, receipt status handling, allocation management. Uses `lux.network/evm/accounts/abi/bind` |
 | `contract/contracts` | `.../sdk/contract/contracts` | Precompiled contract interfaces |
 | `contracts/bin` | `.../sdk/contracts/bin` | Compiled contract binaries |
 
@@ -229,8 +229,8 @@ sig, err := kc.Sign(message, address)
 
 ```go
 
-// Contract interaction uses luxfi/evm/accounts/abi/bind
-// and luxfi/geth types for EVM compatibility
+// Contract interaction uses lux.network/evm/accounts/abi/bind
+// and lux.network/geth types for EVM compatibility
 ```
 
 ### Validator Manager (L1)
@@ -245,7 +245,7 @@ sig, err := kc.Sign(message, address)
 
 | VM | Constant | Description |
 |----|----------|-------------|
-| EVM | `VMTypeEVM` | Ethereum Virtual Machine (via luxfi/evm) |
+| EVM | `VMTypeEVM` | Ethereum Virtual Machine (via lux.network/evm) |
 | WASM | `VMTypeWASM` | WebAssembly VM |
 | Custom | `VMTypeCustom` | User-provided VM |
 | TokenVM | `VMTypeTokenVM` | HyperSDK token VM |

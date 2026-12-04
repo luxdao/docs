@@ -12,9 +12,9 @@ Unlike monolithic lending pools (Aave, Compound), each market is isolated. A bad
 
 | Contract | Import | Purpose |
 |----------|--------|---------|
-| **Markets** | `@luxfi/contracts/markets/Markets.sol` | Core lending engine |
-| **Allocator** | `@luxfi/contracts/markets/Allocator.sol` | Capital allocation |
-| **Router** | `@luxfi/contracts/markets/Router.sol` | User-facing router |
+| **Markets** | `@luxdao/contracts/markets/Markets.sol` | Core lending engine |
+| **Allocator** | `@luxdao/contracts/markets/Allocator.sol` | Capital allocation |
+| **Router** | `@luxdao/contracts/markets/Router.sol` | User-facing router |
 
 ## Market Parameters
 
@@ -31,7 +31,7 @@ Each market is defined by:
 ## Usage
 
 ```solidity
-import "@luxfi/contracts/markets/Markets.sol";
+import "@luxdao/contracts/markets/Markets.sol";
 
 Markets markets = Markets(MARKETS_ADDRESS);
 
@@ -82,7 +82,7 @@ The target utilization is typically 90%, ensuring sufficient liquidity for withd
 Markets use the unified Lux Oracle (`contracts/oracle/Oracle.sol`) which aggregates prices from Chainlink, Pyth, TWAP, and the DEX precompile. Each market specifies its oracle at creation time.
 
 ```solidity
-import "@luxfi/contracts/oracle/IOracle.sol";
+import "@luxdao/contracts/oracle/IOracle.sol";
 
 // Oracle returns price with 18 decimal precision
 (uint256 price, uint256 timestamp) = oracle.getPrice(collateralToken);

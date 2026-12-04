@@ -13,8 +13,8 @@ AI proofs generated on the network can mint tokens on any teleport-supported net
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/ai` |
-| Module | `github.com/luxfi/ai` |
+| Repo | `lux.network/ai` |
+| Module | `lux.network/ai` |
 | Go | 1.26.1 |
 | Binary | `lux-ai` |
 | Desktop | `lux-desktop` (Tauri v2 + React + Vite) |
@@ -24,14 +24,14 @@ AI proofs generated on the network can mint tokens on any teleport-supported net
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` packages -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` packages -- NEVER `go-ethereum` or `luxfi`
 2. NEVER use well-known test keys -- generate fresh keys via `LUX_MNEMONIC`
 3. Desktop requires Rust (for Tauri), Node.js 20+, pnpm
 
 ## Architecture
 
 ```
-luxfi/ai
+lux.network/ai
 ├── cmd/
 │   └── lux-ai/          — Main node binary
 ├── pkg/
@@ -52,7 +52,7 @@ luxfi/ai
 ### Build and run the node
 
 ```bash
-git clone https://github.com/luxfi/ai.git
+git clone https://github.com/luxdao/ai.git
 cd ai
 
 # Build
@@ -134,8 +134,8 @@ AI proofs are attested on Q-Chain, then mintable on Lux, Hanzo, or Zoo networks 
 ## Docker
 
 ```bash
-docker build -t luxfi/ai:latest .
-docker run -p 9090:9090 -v ai-data:/data luxfi/ai:latest
+docker build -t lux.network/ai:latest .
+docker run -p 9090:9090 -v ai-data:/data lux.network/ai:latest
 ```
 
 Health check at `http://localhost:9090/health`.

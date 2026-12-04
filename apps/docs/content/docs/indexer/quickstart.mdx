@@ -73,5 +73,5 @@ docker run -it \
   -e RPC_ENDPOINT=http://host.docker.internal:9650/v1/chain/c \
   -e DATABASE_URL=postgresql://indexer:indexer@postgres:5432/indexer \
   -p 4000:4000 \
-  ghcr.io/luxfi/indexer:v0.2.2 indexer -chain cchain
+  oci.hanzo.ai/luxdao/indexer:v0.2.2 indexer -chain cchain
 ```

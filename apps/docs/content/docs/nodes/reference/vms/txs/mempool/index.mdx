@@ -6,7 +6,7 @@ description: "Package mempool"
 {/* Generated from godoc by tools/docgen — edit the Go source, not this file. */}
 
 ```go
-import "github.com/luxfi/node/vms/txs/mempool"
+import "lux.network/node/vms/txs/mempool"
 ```
 
 ## Functions
@@ -33,9 +33,9 @@ on every Add() after the duplicate / size / space / conflict checks
 succeed. A nil verifier is equivalent to New — no admission gate is
 installed and behavior is byte-identical to the prior API.
 
-This is the entry point for encrypted-payload tx pools per luxfi/node#115:
+This is the entry point for encrypted-payload tx pools per lux.network/node#115:
 validators construct a mempool partition with a verifier that runs
-signature + fee + NIZK checks (sourced from luxfi/precompile/fhe) so
+signature + fee + NIZK checks (sourced from lux.network/precompile/fhe) so
 ciphertexts are admitted without decryption.
 
 
@@ -52,7 +52,7 @@ drop reason.
 
 Intended consumers: validators that admit encrypted-payload transactions
 (FHE ciphertext + NIZK proof of well-formedness) without decryption, per
-LP-066 / luxfi/precompile/fhe. The verifier runs signature verify + fee
+LP-066 / lux.network/precompile/fhe. The verifier runs signature verify + fee
 check + NIZK verify; the actual decryption never happens at admission
 time.
 

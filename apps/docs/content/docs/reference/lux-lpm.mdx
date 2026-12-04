@@ -5,7 +5,7 @@ description: "Status: Alpha."
 
 ## Overview
 
-LPM is a command-line tool for managing virtual machine binaries and chain definitions for the Lux Network. It tracks plugin repositories (git-based), downloads and builds VM binaries, installs them to the Lux node plugin directory, and can join chains by installing all required VMs. The default plugin source is `luxfi/plugins-core`, but users can add custom repositories.
+LPM is a command-line tool for managing virtual machine binaries and chain definitions for the Lux Network. It tracks plugin repositories (git-based), downloads and builds VM binaries, installs them to the Lux node plugin directory, and can join chains by installing all required VMs. The default plugin source is `lux.network/plugins-core`, but users can add custom repositories.
 
 **Status**: Alpha.
 
@@ -19,8 +19,8 @@ LPM is a command-line tool for managing virtual machine binaries and chain defin
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` packages -- NEVER `go-ethereum` or `luxfi`
-2. Go packages stay at v1.x.x (module is `github.com/luxfi/lpm`, no version suffix)
+1. ALWAYS use `lux.network/*` packages -- NEVER `go-ethereum` or `luxfi`
+2. Go packages stay at v1.x.x (module is `lux.network/lpm`, no version suffix)
 3. NEVER use well-known test keys -- generate fresh keys via `LUX_MNEMONIC`
 4. Requires a running Lux node for VM hot-reload via admin API (optional; works offline too)
 
@@ -28,11 +28,11 @@ LPM is a command-line tool for managing virtual machine binaries and chain defin
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/lpm` |
-| Module | `github.com/luxfi/lpm` |
+| Repo | `lux.network/lpm` |
+| Module | `lux.network/lpm` |
 | Go version | 1.26.1 |
 | Binary | `build/lpm` |
-| Default plugin repo | `luxfi/plugins-core` (master branch) |
+| Default plugin repo | `lux.network/plugins-core` (master branch) |
 | Plugin dir | `~/.lux/plugins` |
 | LPM state dir | `~/.lpm` |
 | License | See LICENSE |
@@ -42,7 +42,7 @@ LPM is a command-line tool for managing virtual machine binaries and chain defin
 ### Directory structure
 
 ```
-luxfi/lpm/
+lux.network/lpm/
   main/
     main.go                -- Entry point
   cmd/
@@ -93,10 +93,10 @@ luxfi/lpm/
 ### Key dependencies
 
 ```
-github.com/luxfi/codec    v1.1.3    -- Serialization
-github.com/luxfi/ids      v1.2.9    -- ID types (VM IDs, chain IDs)
-github.com/luxfi/sdk      v1.16.46  -- Lux SDK (admin API client)
-github.com/luxfi/crypto   v1.17.40  -- Crypto primitives (indirect)
+lux.network/codec    v1.1.3    -- Serialization
+lux.network/ids      v1.2.9    -- ID types (VM IDs, chain IDs)
+lux.network/sdk      v1.16.46  -- Lux SDK (admin API client)
+lux.network/crypto   v1.17.40  -- Crypto primitives (indirect)
 github.com/go-git/go-git  v5.16.4   -- Git repository operations
 github.com/spf13/cobra    v1.10.2   -- CLI framework
 github.com/spf13/viper    v1.21.0   -- Configuration
@@ -107,14 +107,14 @@ github.com/spf13/afero    v1.15.0   -- Filesystem abstraction (testable)
 
 ```bash
 # Repository management
-lpm add-repository --alias luxfi/core --url https://github.com/luxfi/plugins-core.git --branch master
-lpm remove-repository --alias luxfi/core
+lpm add-repository --alias lux.network/core --url https://github.com/luxdao/plugins-core.git --branch master
+lpm remove-repository --alias lux.network/core
 lpm list-repositories
 lpm update                          # Fetch latest definitions from all repos
 
 # VM installation
 lpm install-vm --vm spacesvm        # Install by alias (partial or fully qualified)
-lpm install-vm --vm luxfi/core:spacesvm   # Fully qualified (repo:vm)
+lpm install-vm --vm lux.network/core:spacesvm   # Fully qualified (repo:vm)
 lpm uninstall-vm --vm spacesvm      # Remove VM binary from plugin dir
 
 # Alternative install sources
@@ -173,7 +173,7 @@ make release            # linux/amd64, linux/arm64, darwin/amd64, darwin/arm64, 
 make install            # Copy to $GOPATH/bin
 
 # Docker
-make docker             # Build luxfi/lpm:VERSION image
+make docker             # Build lux.network/lpm:VERSION image
 
 # CI
 make ci                 # deps, verify, check (fmt, lint, test)
@@ -182,7 +182,7 @@ make ci                 # deps, verify, check (fmt, lint, test)
 ### Install from release binary
 
 ```bash
-curl -sSfL https://raw.githubusercontent.com/luxfi/pm/master/scripts/install.sh | sh -s
+curl -sSfL https://raw.githubusercontent.com/luxdao/pm/master/scripts/install.sh | sh -s
 cd bin && export PATH=$PWD:$PATH
 ```
 
@@ -191,8 +191,8 @@ cd bin && export PATH=$PWD:$PATH
 | Constant | Value |
 |----------|-------|
 | AppName | `lpm` |
-| CoreAlias | `luxfi/plugins-core` |
-| CoreURL | `https://github.com/luxfi/plugins-core.git` |
+| CoreAlias | `lux.network/plugins-core` |
+| CoreURL | `https://github.com/luxdao/plugins-core.git` |
 | CoreBranch | `master` |
 | QualifiedNameDelimiter | `:` |
 | AliasDelimiter | `/` |
@@ -201,7 +201,7 @@ cd bin && export PATH=$PWD:$PATH
 ### VM naming
 
 - Partial alias: `spacesvm` (searches all tracked repos)
-- Fully qualified: `luxfi/core:spacesvm` (org/repo:vm)
+- Fully qualified: `lux.network/core:spacesvm` (org/repo:vm)
 - When multiple repos have the same VM alias, you must use the fully qualified name
 
 ## Troubleshooting

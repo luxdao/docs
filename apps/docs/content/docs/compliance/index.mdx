@@ -4,7 +4,7 @@ description: KYC/AML, sanctions screening, transaction monitoring, and regulator
 icon: ShieldCheck
 ---
 
-The Lux compliance stack (`github.com/luxfi/compliance`) is a regulated financial compliance module providing identity verification, KYC/AML, sanctions screening, transaction monitoring, payment compliance, and multi-jurisdiction regulatory frameworks. Zero external dependencies -- standard library only.
+The Lux compliance stack (`lux.network/compliance`) is a regulated financial compliance module providing identity verification, KYC/AML, sanctions screening, transaction monitoring, payment compliance, and multi-jurisdiction regulatory frameworks. Zero external dependencies -- standard library only.
 
 ## Architecture
 
@@ -27,7 +27,7 @@ The Lux compliance stack (`github.com/luxfi/compliance`) is a regulated financia
                        SDN  HMT           Rule      Validation
 ```
 
-Extends the [hanzoai/iam](https://github.com/hanzoai/iam) `idv/` provider pattern. Consumed by [luxfi/broker](https://github.com/luxfi/broker) and [luxfi/bank](https://github.com/luxfi/bank).
+Extends the [hanzoai/iam](https://github.com/hanzoai/iam) `idv/` provider pattern. Consumed by [lux.network/broker](https://github.com/luxdao/broker) and [lux.network/bank](https://github.com/luxdao/bank).
 
 ## Packages
 
@@ -73,9 +73,9 @@ The server listens on `:8091` by default. All endpoints except `/healthz` and `/
 
 ```go
 import (
-    "github.com/luxfi/compliance/pkg/kyc"
-    "github.com/luxfi/compliance/pkg/idv"
-    "github.com/luxfi/compliance/pkg/aml"
+    "lux.network/compliance/pkg/kyc"
+    "lux.network/compliance/pkg/idv"
+    "lux.network/compliance/pkg/aml"
 )
 
 svc := kyc.NewService()

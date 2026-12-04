@@ -28,10 +28,10 @@ Cross-chain asset movement requires trustless signing. Traditional multisigs are
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `@luxfi/core` | 10.0.6 | Core types (Network, Asset, SwapStatus, Contract) |
-| `@luxfi/threshold` | 1.0.0 | T-Chain ThresholdVM SDK (keygen, sign, reshare) |
-| `@luxfi/ui` | 5.5.1 | Shared UI components |
-| `@luxfi/utila` | 3.0.0 | Protobuf/ConnectRPC client, viem utils |
+| `@luxdao/core` | 10.0.6 | Core types (Network, Asset, SwapStatus, Contract) |
+| `@luxdao/threshold` | 1.0.0 | T-Chain ThresholdVM SDK (keygen, sign, reshare) |
+| `@luxdao/ui` | 5.5.1 | Shared UI components |
+| `@luxdao/utila` | 3.0.0 | Protobuf/ConnectRPC client, viem utils |
 | `@noble/ed25519` | 2.3.0 | Ed25519 crypto primitives |
 | `@openzeppelin/contracts` | 5.0.2 | ERC20, AccessControl, EIP-712, Pausable |
 | `ethers` | 6.13.4 | Ethereum interaction (server) |
@@ -62,7 +62,7 @@ Cross-chain asset movement requires trustless signing. Traditional multisigs are
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/bridge` |
+| Repo | `lux.network/bridge` |
 | Package manager | pnpm@9.15.0 |
 | Workspaces | `app/*`, `pkg/*`, `contracts` |
 | Solidity | 0.8.20 (Hardhat 2.22, optimizer 100 runs, viaIR) |
@@ -72,13 +72,13 @@ Cross-chain asset movement requires trustless signing. Traditional multisigs are
 | MPC API | `api.mpc.lux.network` |
 | White-labels | `bridge.pars.network`, `bridge.hanzo.ai`, `bridge.zoo.ngo` |
 | K8s namespace | `lux-bridge` |
-| Images | `ghcr.io/luxfi/lux-mpc`, `ghcr.io/luxfi/bridge-server`, `ghcr.io/luxfi/bridge-ui` |
+| Images | `oci.hanzo.ai/luxdao/lux-mpc`, `oci.hanzo.ai/luxdao/bridge-server`, `oci.hanzo.ai/luxdao/bridge-ui` |
 
 ## One-file quickstart
 
 ```bash
 # Clone and install
-git clone https://github.com/luxfi/bridge.git && cd bridge
+git clone https://github.com/luxdao/bridge.git && cd bridge
 pnpm install
 
 # Start infrastructure (Lux ID, KMS, NATS, Consul, PostgreSQL)
@@ -153,7 +153,7 @@ curl http://localhost:5000/health
 6. **Signature result**: The combined signature is published to `mpc.mpc_signing_result.<txId>`. Bridge server reconstructs the 65-byte Ethereum signature (`r || s || v`) and returns it to the caller.
 7. **On-chain claim**: The signature is submitted to the destination chain's Bridge contract via `bridgeMint()` or `bridgeWithdraw()`, which verifies the EIP-712 typed data signature against the registered ORACLE_ROLE address.
 
-### MPC Protocols (via @luxfi/threshold)
+### MPC Protocols (via @luxdao/threshold)
 
 | Protocol | Curve | Use Case |
 |----------|-------|----------|
@@ -263,10 +263,10 @@ Created --> UserTransferPending --> UserDepositPending --> BridgeTransferPending
 ### Monorepo Structure
 
 ```
-github.com/luxfi/bridge/
+lux.network/bridge/
   app/
     bridge/          Next.js 14 bridge UI (wagmi, RainbowKit, Solana wallets, TON Connect)
-    bridge3/         Remix v2 bridge UI (next-gen, @luxfi/core, MobX)
+    bridge3/         Remix v2 bridge UI (next-gen, @luxdao/core, MobX)
     explorer/        Next.js transaction explorer
     server/          Express API server (Prisma, MPC integration)
       src/
@@ -284,11 +284,11 @@ github.com/luxfi/bridge/
       prisma/
         schema.prisma      DB schema (Network, Currency, Swap, Transaction, Quote, DepositAction)
   pkg/
-    core/            @luxfi/core v10.0.6 -- types (Network, Asset, SwapStatus, Contract)
-    threshold/       @luxfi/threshold v1.0.0 -- T-Chain ThresholdVM SDK
+    core/            @luxdao/core v10.0.6 -- types (Network, Asset, SwapStatus, Contract)
+    threshold/       @luxdao/threshold v1.0.0 -- T-Chain ThresholdVM SDK
     settings/        @luxbridge/settings -- shared bridge config
     ui/              Shared UI components
-    utila/           @luxfi/utila v3.0.0 -- Protobuf/ConnectRPC, viem utils
+    utila/           @luxdao/utila v3.0.0 -- Protobuf/ConnectRPC, viem utils
   contracts/
     contracts/
       Bridge.sol     Main bridge contract (EIP-712, AccessControl, burn/mint/withdraw)
@@ -337,9 +337,9 @@ Namespace: `lux-bridge`
 
 | Component | Kind | Replicas | Image |
 |-----------|------|----------|-------|
-| MPC nodes | StatefulSet | 5 (3-of-5 threshold) | `ghcr.io/luxfi/mpc:latest` |
-| Bridge server | Deployment | 2 | `ghcr.io/luxfi/bridge-server:latest` |
-| Bridge UI | Deployment | 2 | `ghcr.io/luxfi/bridge-ui:latest` |
+| MPC nodes | StatefulSet | 5 (3-of-5 threshold) | `oci.hanzo.ai/luxdao/mpc:latest` |
+| Bridge server | Deployment | 2 | `oci.hanzo.ai/luxdao/bridge-server:latest` |
+| Bridge UI | Deployment | 2 | `oci.hanzo.ai/luxdao/bridge-ui:latest` |
 | PostgreSQL | StatefulSet | 1 | `ghcr.io/hanzoai/sql:latest` |
 | KV (Valkey) | Deployment | 1 | `hanzoai/kv:latest` |
 

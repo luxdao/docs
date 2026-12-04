@@ -153,8 +153,8 @@ families**, each contributing one O(1) threshold signature:
 
 | Leg | Library | Lattice family | Dealerless? | FIPS posture |
 |-----|---------|----------------|-------------|--------------|
-| **Pulsar** | [`luxfi/pulsar`](https://github.com/luxfi/pulsar) v1.2.0 | Module-LWE (ML-DSA-65) | keygen via committee / ceremony | **stock FIPS-204** — verifies under an unmodified ML-DSA verifier |
-| **Corona** | [`luxfi/corona`](https://github.com/luxfi/corona) v0.8.0 | Ring-LWE (Ringtail) | **natively dealerless** (Pedersen DKG) | not FIPS — a distinct lattice construction |
+| **Pulsar** | [`lux.network/pulsar`](https://github.com/luxdao/pulsar) v1.2.0 | Module-LWE (ML-DSA-65) | keygen via committee / ceremony | **stock FIPS-204** — verifies under an unmodified ML-DSA verifier |
+| **Corona** | [`lux.network/corona`](https://github.com/luxdao/corona) v0.8.0 | Ring-LWE (Ringtail) | **natively dealerless** (Pedersen DKG) | not FIPS — a distinct lattice construction |
 
 Under the `STRICT_QUASAR` posture both legs sign **one** canonical finality
 message under **one** P-Chain-pinned key-era (AND-mode), alongside the classical

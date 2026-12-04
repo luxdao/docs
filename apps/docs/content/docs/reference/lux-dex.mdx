@@ -5,7 +5,7 @@ description: "Ultra-High Performance Order Matching Engine"
 
 ## Overview
 
-LX is an **ultra-high performance Central Limit Order Book (CLOB) order matching engine** with multi-backend acceleration (Go, C++, Rust, CUDA, MLX, FPGA). It is a standalone matching engine -- NOT an AMM. It integrates with `luxfi/exchange` for AMM routing but the core is a price-time priority CLOB with a full derivatives stack (perpetuals, margin, lending, vaults, clearing house).
+LX is an **ultra-high performance Central Limit Order Book (CLOB) order matching engine** with multi-backend acceleration (Go, C++, Rust, CUDA, MLX, FPGA). It is a standalone matching engine -- NOT an AMM. It integrates with `lux.network/exchange` for AMM routing but the core is a price-time priority CLOB with a full derivatives stack (perpetuals, margin, lending, vaults, clearing house).
 
 The engine includes a pluggable gateway layer that aggregates liquidity from the native CLOB and external AMM providers (Uniswap V2/V3/V4, Lux AMM) across multiple chains, plus DAG-based consensus for multi-node orderbook synchronization.
 
@@ -15,7 +15,7 @@ The engine includes a pluggable gateway layer that aggregates liquidity from the
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/dex` |
+| Module | `lux.network/dex` |
 | Go | 1.26.1 |
 | Binary | `luxd` (built to `bin/luxd`) |
 | C++ Engine | `luxcpp/dex/` (CMake, C++17, `-O3 -march=native -flto`) |
@@ -245,7 +245,7 @@ Supported cards: AMD Alveo U50 (8GB HBM, 100GbE), Alveo U55C (16GB HBM, 100GbE),
 
 ### ZAP Binary Protocol (`pkg/api/zap_server.go`)
 
-Ultra-low-latency zero-copy binary protocol via `luxfi/rpc`:
+Ultra-low-latency zero-copy binary protocol via `lux.network/rpc`:
 
 | Message | ID | Wire Size | Description |
 |---------|----|-----------|-------------|
@@ -352,14 +352,14 @@ External integrations: Hummingbot market maker connector (`ext/hummingbot/`, `ex
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/accel` | v1.0.1 | GPU/FPGA acceleration |
-| `github.com/luxfi/czmq/v4` | v4.2.2 | ZeroMQ messaging (C binding) |
-| `github.com/luxfi/database` | v1.2.15 | State storage |
-| `github.com/luxfi/geth` | v1.16.64 | Ethereum types |
-| `github.com/luxfi/log` | v1.2.5 | Structured logging |
-| `github.com/luxfi/rpc` | v1.0.0 | Zero-copy RPC (ZAP protocol) |
-| `github.com/luxfi/crypto` | v1.17.26 | Cryptographic primitives |
-| `github.com/luxfi/ids` | v1.2.5 | ID types (base58) |
+| `lux.network/accel` | v1.0.1 | GPU/FPGA acceleration |
+| `lux.network/czmq/v4` | v4.2.2 | ZeroMQ messaging (C binding) |
+| `lux.network/database` | v1.2.15 | State storage |
+| `lux.network/geth` | v1.16.64 | Ethereum types |
+| `lux.network/log` | v1.2.5 | Structured logging |
+| `lux.network/rpc` | v1.0.0 | Zero-copy RPC (ZAP protocol) |
+| `lux.network/crypto` | v1.17.26 | Cryptographic primitives |
+| `lux.network/ids` | v1.2.5 | ID types (base58) |
 | `github.com/nats-io/nats.go` | v1.48.0 | NATS messaging |
 | `github.com/shopspring/decimal` | v1.4.0 | Decimal arithmetic |
 | `google.golang.org/grpc` | v1.79.1 | gRPC framework |
@@ -402,7 +402,7 @@ make sdk-all        # Build all language SDKs
 
 ## EVM Precompile Integration
 
-The DEX engine integrates with `github.com/luxfi/exchange` via precompiles:
+The DEX engine integrates with `lux.network/exchange` via precompiles:
 
 | Precompile | Address | Purpose |
 |------------|---------|---------|

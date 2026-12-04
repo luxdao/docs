@@ -13,7 +13,7 @@ icon: Zap
 ## Single Binary (Fastest)
 
 ```bash
-git clone https://github.com/luxfi/explorer.git
+git clone https://github.com/luxdao/explorer.git
 cd explorer
 go run ./cmd/explorer --rpc=http://localhost:9650/v1/chain/c
 ```
@@ -25,7 +25,7 @@ Open http://localhost:4000. The embedded frontend and SQLite storage start autom
 If you have a running backend API:
 
 ```bash
-git clone https://github.com/luxfi/explore.git
+git clone https://github.com/luxdao/explore.git
 cd explore
 pnpm install
 cp .env.example .env.local
@@ -44,7 +44,7 @@ Open http://localhost:3000.
 docker run -it \
   -e RPC_ENDPOINT=http://host.docker.internal:9650/v1/chain/c \
   -p 4000:4000 \
-  ghcr.io/luxfi/explorer:latest
+  oci.hanzo.ai/luxdao/explorer:latest
 ```
 
 ## Verify Indexing

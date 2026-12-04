@@ -5,13 +5,13 @@ description: "Multi-Platform HD Wallet"
 
 ## Overview
 
-Lux Wallet is a **multi-platform HD wallet application** built as a Yarn Berry monorepo (`@luxwallet/monorepo` v1.0.0). It ships Desktop (Electron), Web, Mobile (iOS/Android), and Browser Extension from a single TypeScript codebase. Fork of OneKey v5, extensively customized with `@luxfi/*` packages for Lux Network integration, supporting **27 blockchain families** and hardware wallet signing.
+Lux Wallet is a **multi-platform HD wallet application** built as a Yarn Berry monorepo (`@luxwallet/monorepo` v1.0.0). It ships Desktop (Electron), Web, Mobile (iOS/Android), and Browser Extension from a single TypeScript codebase. Fork of OneKey v5, extensively customized with `@luxdao/*` packages for Lux Network integration, supporting **27 blockchain families** and hardware wallet signing.
 
 ## Quick Reference
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/wallet` |
+| Repo | `lux.network/wallet` |
 | Local path | `~/work/lux/wallet/` |
 | Root package | `@luxwallet/monorepo` v1.0.0 |
 | Package manager | Yarn 4.1.0 (Berry) -- NOT pnpm |
@@ -220,7 +220,7 @@ Hardware support via `@onekeyfe/hd-core` v1.0.3 SDK:
 | Trezor | WebExtension | `@trezor/connect-webextension` v9.2.2 |
 | Keystone | QR (air-gapped) | `@keystonehq/keystone-sdk` v0.4.1 |
 | BitBox | WebUSB | `bitbox-api` v0.3.2 |
-| GridPlus Lattice | HTTP | `@luxfi/eth-lattice-keyring` v1.1.1 |
+| GridPlus Lattice | HTTP | `@luxdao/eth-lattice-keyring` v1.1.1 |
 
 **Hardware signing flow** (EVM example):
 1. `KeyringHardware.signTransaction()` gets SDK instance and account path
@@ -263,7 +263,7 @@ The wallet supports DApp interaction via:
 - **Injected provider**: `@onekeyfe/cross-inpage-provider-*` packages inject `window.ethereum` (EVM), `window.solana`, etc.
 - **WalletConnect v2**: `@walletconnect/universal-provider` v2.11.2, `@walletconnect/web3wallet` v1.10.2
 - **Coinbase Wallet SDK**: `@coinbase/wallet-sdk` v3.8.x
-- **Gnosis Safe**: `@gnosis.pm/safe-core-sdk` v1.1.1, `@luxfi/eth-gnosis-keyring` v0.0.2
+- **Gnosis Safe**: `@gnosis.pm/safe-core-sdk` v1.1.1, `@luxdao/eth-gnosis-keyring` v0.0.2
 
 The `ServiceDApp` (946 lines) manages connection lifecycle, permission grants, and method routing.
 
@@ -283,27 +283,27 @@ The `ServiceDApp` (946 lines) manages connection lifecycle, permission grants, a
 
 ## Lux-Specific Packages
 
-The browser extension (`apps/ext`) uses `@luxfi/*` packages for Lux Network integration:
+The browser extension (`apps/ext`) uses `@luxdao/*` packages for Lux Network integration:
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `@luxfi/common` | ^0.3.61 | Shared Lux utilities |
-| `@luxfi/lux-api` | 0.7.23 | Lux Network RPC client |
-| `@luxfi/lux-security-engine` | 2.0.4 | Transaction security analysis |
-| `@luxfi/lux-swap` | 0.0.39 | DEX aggregation |
-| `@luxfi/eth-hd-keyring` | 4.3.2 | HD keyring for EVM |
-| `@luxfi/eth-simple-keyring` | 5.0.1 | Simple key import |
-| `@luxfi/eth-trezor-keyring` | 2.5.2 | Trezor hardware signing |
-| `@luxfi/eth-lattice-keyring` | 1.1.1 | GridPlus Lattice signing |
-| `@luxfi/eth-walletconnect-keyring` | 2.1.3 | WalletConnect keyring |
-| `@luxfi/eth-coinbase-keyring` | 0.0.1 | Coinbase wallet keyring |
-| `@luxfi/eth-gnosis-keyring` | 0.0.2 | Gnosis Safe multisig |
-| `@luxfi/eth-watch-keyring` | 1.0.0 | Watch-only addresses |
-| `@luxfi/gnosis-sdk` | 1.3.6 | Gnosis Safe SDK |
-| `@luxfi/festats` | 1.0.1 | Frontend analytics |
-| `@luxfi/page-provider` | 0.3.5 | DApp page injection |
-| `@luxfi/widgets` | 1.0.9 | Embeddable UI widgets |
-| `blake2b-lux` | github:luxfi/blake2b-lux | Blake2b hash (resolution) |
+| `@luxdao/common` | ^0.3.61 | Shared Lux utilities |
+| `@luxdao/lux-api` | 0.7.23 | Lux Network RPC client |
+| `@luxdao/lux-security-engine` | 2.0.4 | Transaction security analysis |
+| `@luxdao/lux-swap` | 0.0.39 | DEX aggregation |
+| `@luxdao/eth-hd-keyring` | 4.3.2 | HD keyring for EVM |
+| `@luxdao/eth-simple-keyring` | 5.0.1 | Simple key import |
+| `@luxdao/eth-trezor-keyring` | 2.5.2 | Trezor hardware signing |
+| `@luxdao/eth-lattice-keyring` | 1.1.1 | GridPlus Lattice signing |
+| `@luxdao/eth-walletconnect-keyring` | 2.1.3 | WalletConnect keyring |
+| `@luxdao/eth-coinbase-keyring` | 0.0.1 | Coinbase wallet keyring |
+| `@luxdao/eth-gnosis-keyring` | 0.0.2 | Gnosis Safe multisig |
+| `@luxdao/eth-watch-keyring` | 1.0.0 | Watch-only addresses |
+| `@luxdao/gnosis-sdk` | 1.3.6 | Gnosis Safe SDK |
+| `@luxdao/festats` | 1.0.1 | Frontend analytics |
+| `@luxdao/page-provider` | 0.3.5 | DApp page injection |
+| `@luxdao/widgets` | 1.0.9 | Embeddable UI widgets |
+| `blake2b-lux` | github:luxdao/blake2b-lux | Blake2b hash (resolution) |
 
 ## Platforms
 

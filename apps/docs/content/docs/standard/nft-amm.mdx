@@ -10,11 +10,11 @@ The LSSVM module (`contracts/lssvm/`) implements a sudoswap-style NFT AMM. Inste
 
 | Contract | Import | Purpose |
 |----------|--------|---------|
-| **LSSVMPairFactory** | `@luxfi/contracts/lssvm/LSSVMPairFactory.sol` | Deploys new pair pools |
-| **LSSVMPair** | `@luxfi/contracts/lssvm/LSSVMPair.sol` | NFT/token trading pair |
-| **LSSVMRouter** | `@luxfi/contracts/lssvm/LSSVMRouter.sol` | Multi-pool swap routing |
-| **LinearCurve** | `@luxfi/contracts/lssvm/LinearCurve.sol` | Linear bonding curve |
-| **ExponentialCurve** | `@luxfi/contracts/lssvm/ExponentialCurve.sol` | Exponential bonding curve |
+| **LSSVMPairFactory** | `@luxdao/contracts/lssvm/LSSVMPairFactory.sol` | Deploys new pair pools |
+| **LSSVMPair** | `@luxdao/contracts/lssvm/LSSVMPair.sol` | NFT/token trading pair |
+| **LSSVMRouter** | `@luxdao/contracts/lssvm/LSSVMRouter.sol` | Multi-pool swap routing |
+| **LinearCurve** | `@luxdao/contracts/lssvm/LinearCurve.sol` | Linear bonding curve |
+| **ExponentialCurve** | `@luxdao/contracts/lssvm/ExponentialCurve.sol` | Exponential bonding curve |
 
 ## Pool Types
 
@@ -47,7 +47,7 @@ Sell: price = spotPrice / (1 + delta)
 ## Creating a Pool
 
 ```solidity
-import "@luxfi/contracts/lssvm/LSSVMPairFactory.sol";
+import "@luxdao/contracts/lssvm/LSSVMPairFactory.sol";
 
 LSSVMPairFactory factory = LSSVMPairFactory(FACTORY_ADDRESS);
 
@@ -68,7 +68,7 @@ LSSVMPair pair = factory.createPairETH(
 ### Buying NFTs
 
 ```solidity
-import "@luxfi/contracts/lssvm/LSSVMRouter.sol";
+import "@luxdao/contracts/lssvm/LSSVMRouter.sol";
 
 LSSVMRouter router = LSSVMRouter(ROUTER_ADDRESS);
 
@@ -104,7 +104,7 @@ uint256 totalReceived = router.swapNFTsForToken(
 Implement the `ICurve` interface to create custom pricing logic:
 
 ```solidity
-import "@luxfi/contracts/lssvm/ICurve.sol";
+import "@luxdao/contracts/lssvm/ICurve.sol";
 
 contract SigmoidCurve is ICurve {
     function getBuyInfo(

@@ -40,17 +40,17 @@ An ATS uses all four core modules:
 mkdir atsd && cd atsd
 go mod init github.com/yourorg/atsd
 go get github.com/hanzoai/base
-go get github.com/luxfi/broker
-go get github.com/luxfi/cex
-go get github.com/luxfi/compliance
+go get lux.network/broker
+go get lux.network/cex
+go get lux.network/compliance
 ```
 
 ### 2. Register providers from environment
 
 ```go
 import (
-    "github.com/luxfi/broker/pkg/provider"
-    "github.com/luxfi/broker/pkg/provider/envconfig"
+    "lux.network/broker/pkg/provider"
+    "lux.network/broker/pkg/provider/envconfig"
 )
 
 registry := provider.NewRegistry()
@@ -63,7 +63,7 @@ slog.Info("providers ready", "count", n)
 ### 3. Create the broker server
 
 ```go
-import "github.com/luxfi/broker/pkg/api"
+import "lux.network/broker/pkg/api"
 
 brokerSrv := api.NewServer(api.Config{
     Registry:   registry,
@@ -74,7 +74,7 @@ brokerSrv := api.NewServer(api.Config{
 ### 4. Create the CEX matching engine
 
 ```go
-import "github.com/luxfi/cex/pkg/engine"
+import "lux.network/cex/pkg/engine"
 
 eng := engine.New(engine.Config{
     EnableSurveillance: true,
@@ -85,7 +85,7 @@ eng := engine.New(engine.Config{
 ### 5. Register markets
 
 ```go
-import "github.com/luxfi/cex/pkg/markets"
+import "lux.network/cex/pkg/markets"
 
 // Auto-discover tradable assets from all connected providers
 markets.RegisterFromProviders(ctx, registry, eng)
@@ -104,14 +104,14 @@ markets.RegisterDefaults(eng, []markets.DefaultMarket{
 ### 6. Install compliance rules
 
 ```go
-import "github.com/luxfi/compliance/pkg/aml"
+import "lux.network/compliance/pkg/aml"
 
 // Install FinCEN-mandated baseline rules (in-process)
 monitoringSvc := aml.NewMonitoringService()
 aml.InstallDefaultRules(monitoringSvc)
 
 // Optional: delegate real-time scored monitoring to the Lux AML engine
-// (luxfi/aml, amld). Point AML_ENGINE_URL at the engine and screen each
+// (lux.network/aml, amld). Point AML_ENGINE_URL at the engine and screen each
 // transaction via POST /v1/aml/transactions. See /compliance/aml.
 amlEngineURL := os.Getenv("AML_ENGINE_URL") // e.g. http://amld.svc.cluster.local:8090
 ```
@@ -147,14 +147,14 @@ import (
     "time"
 
     "github.com/hanzoai/base"
-    "github.com/luxfi/broker/pkg/api"
-    "github.com/luxfi/broker/pkg/provider"
-    "github.com/luxfi/broker/pkg/provider/envconfig"
-    "github.com/luxfi/cex/pkg/engine"
-    "github.com/luxfi/cex/pkg/gateway"
-    "github.com/luxfi/cex/pkg/markets"
-    "github.com/luxfi/compliance/pkg/aml"
-    compapi "github.com/luxfi/compliance/pkg/api"
+    "lux.network/broker/pkg/api"
+    "lux.network/broker/pkg/provider"
+    "lux.network/broker/pkg/provider/envconfig"
+    "lux.network/cex/pkg/engine"
+    "lux.network/cex/pkg/gateway"
+    "lux.network/cex/pkg/markets"
+    "lux.network/compliance/pkg/aml"
+    compapi "lux.network/compliance/pkg/api"
 )
 
 func main() {
@@ -174,7 +174,7 @@ func main() {
     aml.InstallDefaultRules(monSvc)
 
     // Optional: delegate real-time scored monitoring to the Lux AML engine
-    // (luxfi/aml, amld). Screen transactions via POST /v1/aml/transactions.
+    // (lux.network/aml, amld). Screen transactions via POST /v1/aml/transactions.
     amlEngineURL := os.Getenv("AML_ENGINE_URL") // e.g. http://amld.svc.cluster.local:8090
     _ = amlEngineURL // see /compliance/aml
 

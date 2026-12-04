@@ -7,7 +7,7 @@ description: "Governance and Standardization Framework"
 
 Lux Proposals (LPs) are the governance and standardization framework for the Lux Network blockchain ecosystem. They define technical specifications, protocol changes, token standards, and governance processes through community-driven proposals. LPs serve the same role as Ethereum's EIPs or Bitcoin's BIPs, adapted for Lux Network's 8-chain architecture.
 
-**Repository**: `github.com/luxfi/lps`
+**Repository**: `lux.network/lps`
 **Local Path**: `~/work/lux/lps/`
 **Documentation Site**: `lps.lux.network`
 **Forum**: `forum.lux.network`
@@ -16,7 +16,7 @@ Lux Proposals (LPs) are the governance and standardization framework for the Lux
 
 | Item | Value |
 |------|-------|
-| Repository | `github.com/luxfi/lps` |
+| Repository | `lux.network/lps` |
 | Total LPs | 348 numbered proposals |
 | LP File Format | `LPs/lp-NNNN-title-slug.md` |
 | Template | `LPs/TEMPLATE.md` |
@@ -362,7 +362,7 @@ LPs are organized by number range corresponding to Lux Network's 8 chains plus c
 
 ### Step-by-Step Process
 
-1. **Discuss your idea** on the Lux Forum (`forum.lux.network`) or GitHub Discussions (`github.com/luxfi/lps/discussions`).
+1. **Discuss your idea** on the Lux Forum (`forum.lux.network`) or GitHub Discussions (`lux.network/lps/discussions`).
 2. **Create a draft** using the interactive wizard:
    ```bash
    cd ~/work/lux/lps
@@ -510,8 +510,8 @@ Subjects describe knowledge. Chains describe deployment. An LP about FROST thres
 
 ## Important Conventions
 
-- All LP files use `github.com/luxfi/*` import paths -- never go-ethereum or ava-labs.
+- All LP files use `lux.network/*` import paths -- never go-ethereum or ava-labs.
 - All Lux implementations use **LP naming** (LP-181, not external aliases).
 - Go package names follow `lpNNN` convention (e.g., `lp176`, `lp226`).
-- Implementation imports: `github.com/luxfi/node/vms/evm/lp176`.
+- Implementation imports: `lux.network/node/vms/evm/lp176`.
 - LP content is licensed under CC0 (public domain). Specifications are BSD 3-Clause. Specialized chain implementations use the Lux Ecosystem License.

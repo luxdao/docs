@@ -4,24 +4,24 @@ description: Production Solidity contracts for the Lux Network - DeFi, governanc
 icon: Library
 ---
 
-The Lux Standard Library (`@luxfi/contracts`) is the canonical Solidity contracts package for the Lux Network ecosystem. It provides production-ready contracts for DeFi protocols, governance, identity, cross-chain bridges, post-quantum cryptography, and FHE confidential computing.
+The Lux Standard Library (`@luxdao/contracts`) is the canonical Solidity contracts package for the Lux Network ecosystem. It provides production-ready contracts for DeFi protocols, governance, identity, cross-chain bridges, post-quantum cryptography, and FHE confidential computing.
 
 ## Installation
 
 ```bash
-npm install @luxfi/contracts
+npm install @luxdao/contracts
 ```
 
 For Foundry projects:
 
 ```bash
-forge install luxfi/standard
+forge install lux.network/standard
 ```
 
 Add to `remappings.txt`:
 
 ```
-@luxfi/contracts/=lib/standard/contracts/
+@luxdao/contracts/=lib/standard/contracts/
 ```
 
 ## Contract Categories
@@ -50,7 +50,7 @@ Add to `remappings.txt`:
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-import "@luxfi/contracts/tokens/LRC20.sol";
+import "@luxdao/contracts/tokens/LRC20.sol";
 
 contract MyToken is LRC20 {
     constructor() LRC20("My Token", "MTK") {
@@ -61,7 +61,7 @@ contract MyToken is LRC20 {
 
 ## Architecture
 
-The library is organized by protocol domain. Each module is self-contained with its own interfaces, and cross-module imports use the `@luxfi/contracts/` prefix. All contracts compile with Solidity 0.8.31, EVM target Cancun, and 200 optimizer runs.
+The library is organized by protocol domain. Each module is self-contained with its own interfaces, and cross-module imports use the `@luxdao/contracts/` prefix. All contracts compile with Solidity 0.8.31, EVM target Cancun, and 200 optimizer runs.
 
 ```
 contracts/
@@ -102,4 +102,4 @@ forge coverage
 
 ## Links
 
-- [npm](https://www.npmjs.com/package/@luxfi/contracts) -- [GitHub](https://github.com/luxfi/standard) -- [Lux Network](https://lux.network)
+- [npm](https://www.npmjs.com/package/@luxdao/contracts) -- [GitHub](https://github.com/luxdao/standard) -- [Lux Network](https://lux.network)

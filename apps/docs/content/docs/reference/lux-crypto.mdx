@@ -11,7 +11,7 @@ Lux Crypto provides the **complete cryptographic foundation** for the Lux Networ
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/crypto` |
+| Module | `lux.network/crypto` |
 | Go | 1.26.1 |
 
 ## Key Dependencies
@@ -26,7 +26,7 @@ Lux Crypto provides the **complete cryptographic foundation** for the Lux Networ
 | `filippo.io/age` | v1.3.1 | File encryption (age format) |
 | `github.com/ProjectZKM/Ziren` | latest | ZK runtime (Keccak) |
 | `github.com/zeebo/blake3` | v0.2.4 | BLAKE3 hashing |
-| `github.com/luxfi/ids` | v1.2.9 | ID types |
+| `lux.network/ids` | v1.2.9 | ID types |
 | `github.com/jedisct1/go-minisign` | latest | Minisign verification |
 | `github.com/leanovate/gopter` | v0.2.11 | Property-based testing |
 
@@ -36,7 +36,7 @@ Lux Crypto provides the **complete cryptographic foundation** for the Lux Networ
 
 | Package | Import | Purpose |
 |---------|--------|---------|
-| `bls/` | `github.com/luxfi/crypto/bls` | BLS12-381 signatures. Dual backend: CGO (blst, `bls_c.go`) and pure-Go (circl, `bls.go`). Types: `SecretKey`, `PublicKey`, `Signature`, `AggregatePublicKey`, `AggregateSignature`. Functions: `NewSecretKey()`, `SecretKeyFromSeed()`, `SecretKeyFromBytes()`, `SecretKeyToBytes()`, `Sign()`, `Verify()`. Domain separation: `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_` (signing), `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_` (proof of possession). |
+| `bls/` | `lux.network/crypto/bls` | BLS12-381 signatures. Dual backend: CGO (blst, `bls_c.go`) and pure-Go (circl, `bls.go`). Types: `SecretKey`, `PublicKey`, `Signature`, `AggregatePublicKey`, `AggregateSignature`. Functions: `NewSecretKey()`, `SecretKeyFromSeed()`, `SecretKeyFromBytes()`, `SecretKeyToBytes()`, `Sign()`, `Verify()`. Domain separation: `BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_NUL_` (signing), `BLS_POP_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_` (proof of possession). |
 | `bls/signer/` | `.../bls/signer` | BLS signer interface |
 | `bls/blstest/` | `.../bls/blstest` | BLS test helpers |
 | `bls12381/` | `.../bls12381` | BLS12-381 pairing engine -- dual backend: blst (CGO) and gnark-crypto (pure Go) |
@@ -208,7 +208,7 @@ valid := bls.Verify(pk, msg, sig)
 
 ```go
     "crypto/rand"
-    "github.com/luxfi/crypto/mldsa"
+    "lux.network/crypto/mldsa"
 )
 
 // NIST Level 5 (256-bit security)

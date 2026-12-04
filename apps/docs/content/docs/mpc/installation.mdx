@@ -7,14 +7,14 @@ icon: Download
 ## Go Install
 
 ```bash
-go install github.com/luxfi/mpc/cmd/mpcd@latest
+go install lux.network/mpc/cmd/mpcd@latest
 ```
 
 ## Docker
 
 ```bash
-docker pull ghcr.io/luxfi/mpc:latest
-docker run -d --name mpcd ghcr.io/luxfi/mpc:latest
+docker pull oci.hanzo.ai/luxdao/mpc:latest
+docker run -d --name mpcd oci.hanzo.ai/luxdao/mpc:latest
 ```
 
 ## Kubernetes
@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
         - name: mpcd
-          image: ghcr.io/luxfi/mpc:latest
+          image: oci.hanzo.ai/luxdao/mpc:latest
           ports:
             - containerPort: 8080
             - containerPort: 8081
@@ -44,7 +44,7 @@ spec:
 ## Build from Source
 
 ```bash
-git clone https://github.com/luxfi/mpc
+git clone https://github.com/luxdao/mpc
 cd mpc
 go build -o mpcd ./cmd/mpcd
 ```

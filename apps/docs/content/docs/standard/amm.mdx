@@ -12,12 +12,12 @@ Classic `x * y = k` AMM based on Uniswap V2. Best for long-tail token pairs.
 
 | Contract | Import |
 |----------|--------|
-| **AMMV2Factory** | `@luxfi/contracts/amm/AMMV2Factory.sol` |
-| **AMMV2Pair** | `@luxfi/contracts/amm/AMMV2Pair.sol` |
-| **AMMV2Router** | `@luxfi/contracts/amm/AMMV2Router.sol` |
+| **AMMV2Factory** | `@luxdao/contracts/amm/AMMV2Factory.sol` |
+| **AMMV2Pair** | `@luxdao/contracts/amm/AMMV2Pair.sol` |
+| **AMMV2Router** | `@luxdao/contracts/amm/AMMV2Router.sol` |
 
 ```solidity
-import "@luxfi/contracts/amm/AMMV2Router.sol";
+import "@luxdao/contracts/amm/AMMV2Router.sol";
 
 AMMV2Router router = AMMV2Router(ROUTER_ADDRESS);
 
@@ -42,13 +42,13 @@ Uniswap V3-style concentrated liquidity. LPs provide liquidity within specific p
 
 | Contract | Import |
 |----------|--------|
-| **AMMV3Factory** | `@luxfi/contracts/amm/AMMV3Factory.sol` |
-| **AMMV3Pool** | `@luxfi/contracts/amm/AMMV3Pool.sol` |
+| **AMMV3Factory** | `@luxdao/contracts/amm/AMMV3Factory.sol` |
+| **AMMV3Pool** | `@luxdao/contracts/amm/AMMV3Pool.sol` |
 
 Fee tiers: 0.01% (1 tick), 0.05% (10 ticks), 0.3% (60 ticks), 1% (200 ticks).
 
 ```solidity
-import "@luxfi/contracts/amm/AMMV3Factory.sol";
+import "@luxdao/contracts/amm/AMMV3Factory.sol";
 
 AMMV3Factory factory = AMMV3Factory(FACTORY_ADDRESS);
 
@@ -62,13 +62,13 @@ Optimized for pegged assets (stablecoins, wrapped tokens) using the StableSwap i
 
 | Contract | Import |
 |----------|--------|
-| **StableSwap** | `@luxfi/contracts/amm/StableSwap.sol` |
-| **StableSwapFactory** | `@luxfi/contracts/amm/StableSwapFactory.sol` |
+| **StableSwap** | `@luxdao/contracts/amm/StableSwap.sol` |
+| **StableSwapFactory** | `@luxdao/contracts/amm/StableSwapFactory.sol` |
 
 The amplification coefficient `A` controls pool behavior -- higher values produce tighter peg, lower values behave more like constant-product.
 
 ```solidity
-import "@luxfi/contracts/amm/StableSwap.sol";
+import "@luxdao/contracts/amm/StableSwap.sol";
 
 StableSwap pool = StableSwap(POOL_ADDRESS);
 

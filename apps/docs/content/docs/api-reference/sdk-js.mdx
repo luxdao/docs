@@ -1,16 +1,16 @@
 ---
 title: JavaScript SDK
-description: Complete reference for the @luxfi/sdk JavaScript/TypeScript SDK
+description: Complete reference for the @luxdao/sdk JavaScript/TypeScript SDK
 ---
 
 # JavaScript SDK Reference
 
-The `@luxfi/sdk` package provides a complete TypeScript/JavaScript client for interacting with Lux Network. It supports all three chains (P-Chain, X-Chain, C-Chain), wallet management, and transaction building.
+The `@luxdao/sdk` package provides a complete TypeScript/JavaScript client for interacting with Lux Network. It supports all three chains (P-Chain, X-Chain, C-Chain), wallet management, and transaction building.
 
 ## Installation
 
 ```bash
-npm install @luxfi/sdk
+npm install @luxdao/sdk
 ```
 
 For C-Chain (EVM) interactions, you will also want ethers.js:
@@ -22,7 +22,7 @@ npm install ethers
 ## Initialization
 
 ```typescript
-import { Lux } from "@luxfi/sdk";
+import { Lux } from "@luxdao/sdk";
 
 // Mainnet
 const lux = new Lux("api.lux.network", 443, "https");
@@ -90,7 +90,7 @@ const wei = new BN("1000000000000000000");  // 1 LUX in Wei (C-Chain)
 ### Create a Wallet
 
 ```typescript
-import { Lux, BinTools } from "@luxfi/sdk";
+import { Lux, BinTools } from "@luxdao/sdk";
 
 const lux = new Lux("api.lux.network", 443, "https");
 const xchain = lux.XChain();
@@ -107,7 +107,7 @@ console.log("X-Chain Address:", address);
 ### Import from Mnemonic
 
 ```typescript
-import { Mnemonic } from "@luxfi/sdk";
+import { Mnemonic } from "@luxdao/sdk";
 
 const mnemonic = Mnemonic.getInstance();
 const phrase = mnemonic.generateMnemonic();
@@ -326,7 +326,7 @@ import type {
   BaseTx,
   TransferableOutput,
   TransferableInput,
-} from "@luxfi/sdk";
+} from "@luxdao/sdk";
 ```
 
 ## Further Reading

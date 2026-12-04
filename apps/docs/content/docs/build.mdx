@@ -22,7 +22,7 @@ minimums discovered by bisection. Older ones may work; nobody has checked.
 ## Go — `luxd`
 
 ```bash
-git clone https://github.com/luxfi/node
+git clone https://github.com/luxdao/node
 cd node
 ./scripts/build.sh
 ./build/luxd --version
@@ -53,12 +53,12 @@ with one flag has not exercised the other. The race detector also needs cgo, so
 ### Consensus and the EVM on their own
 
 ```bash
-git clone https://github.com/luxfi/consensus && cd consensus
+git clone https://github.com/luxdao/consensus && cd consensus
 go build ./... && go test ./protocol/...
 ```
 
 ```bash
-git clone https://github.com/luxfi/evmgpu && cd evmgpu
+git clone https://github.com/luxdao/evmgpu && cd evmgpu
 CGO_ENABLED=0 go build ./...          # pure Go
 go build ./...                        # needs luxgpu on PKG_CONFIG_PATH
 ```
@@ -108,13 +108,13 @@ The consensus crate builds and tests standalone, and is the crate the harness
 puts questions to:
 
 ```bash
-cd consensus/pkg/rust     # the lux-consensus crate lives inside luxfi/consensus
+cd consensus/pkg/rust     # the lux-consensus crate lives inside lux.network/consensus
 cargo test
 ```
 
 <Callout type="warn">
 `hanzod`'s consensus crate currently depends on `lux-consensus` by a **relative
-path** into a sibling checkout of `luxfi/consensus`, not by a published version.
+path** into a sibling checkout of `lux.network/consensus`, not by a published version.
 A clean checkout of `hanzo/node` on its own will not resolve it. Until that is a
 version dependency, clone both repositories side by side.
 </Callout>
@@ -131,7 +131,7 @@ dependencies through `LUXCPP_ROOT`.
 ### `consensus2` — the finality gate
 
 ```bash
-git clone https://github.com/luxfi/consensus2 && cd consensus2
+git clone https://github.com/luxdao/consensus2 && cd consensus2
 cmake -S . -B build \
       -DLUXCPP_ROOT=/path/to/luxcpp \
       -DZAP_DIR=/path/to/luxcpp/zap-cpp-core/include \
@@ -154,7 +154,7 @@ setarch -R ctest --test-dir build
 ### `node2` — the daemon
 
 ```bash
-git clone https://github.com/luxfi/node2 && cd node2
+git clone https://github.com/luxdao/node2 && cd node2
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j"$(nproc)"
 ctest --test-dir build --output-on-failure
@@ -184,7 +184,7 @@ ctest --test-dir build/release --output-on-failure
 
 `luxcpp/gpu` picks its backend at compile time or at runtime, in the order
 CUDA → Metal → WebGPU → CPU. `LUX_GPU_BACKEND` overrides the choice. The Go
-bindings in `luxfi/gpu` link it through pkg-config; see [GPU](/gpu).
+bindings in `lux.network/gpu` link it through pkg-config; see [GPU](/gpu).
 
 ## Cross-checking what you built
 

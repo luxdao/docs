@@ -8,7 +8,7 @@ description: Building and running Docker images
 ```bash
 make docker
 # or
-docker build -t ghcr.io/luxfi/indexer:v0.2.2 .
+docker build -t oci.hanzo.ai/luxdao/indexer:v0.2.2 .
 ```
 
 ## Run Single Chain
@@ -18,7 +18,7 @@ docker run -it \
   -e RPC_ENDPOINT=http://host.docker.internal:9630/v1/chain/c \
   -e DATABASE_URL=postgresql://indexer:indexer@postgres:5432/indexer \
   -p 4000:4000 \
-  ghcr.io/luxfi/indexer:v0.2.2 indexer -chain cchain
+  oci.hanzo.ai/luxdao/indexer:v0.2.2 indexer -chain cchain
 ```
 
 ## Docker Compose

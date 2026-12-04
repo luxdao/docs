@@ -15,7 +15,7 @@ icon: Rocket
 Apply the custom resource definitions before deploying the operator:
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/luxfi/operator/main/k8s/crds/
+kubectl apply -f https://raw.githubusercontent.com/luxdao/operator/main/k8s/crds/
 ```
 
 ## Deploy the Operator
@@ -39,7 +39,7 @@ spec:
       serviceAccountName: lux-operator
       containers:
         - name: operator
-          image: ghcr.io/luxfi/operator:v0.3.9
+          image: oci.hanzo.ai/luxdao/operator:v0.3.9
           args:
             - --leader-election
           resources:

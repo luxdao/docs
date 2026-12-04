@@ -29,25 +29,25 @@ All three products compose from the same building blocks:
             ┌──────────────────────┼──────────────────────┐
             │                      │                      │
    ┌────────┴────────┐   ┌────────┴────────┐   ┌────────┴────────┐
-   │  luxfi/broker   │   │   luxfi/cex     │   │ luxfi/compliance│
+   │  lux.network/broker   │   │   lux.network/cex     │   │ lux.network/compliance│
    │  16 providers   │   │  matching engine │   │  KYC/AML/regs  │
    │  SOR, risk,     │   │  order book,    │   │  IDV, sanctions │
    │  settlement     │   │  markets        │   │  monitoring     │
    └────────┬────────┘   └────────┬────────┘   └────────┬────────┘
             │                      │                      │
    ┌────────┴────────┐   ┌────────┴────────┐   ┌────────┴────────┐
-   │   luxfi/mpc     │   │  hanzoai/base   │   │   luxfi/kms     │
+   │   lux.network/mpc     │   │  hanzoai/base   │   │   lux.network/kms     │
    │  MPC custody    │   │  HTTP framework │   │  secret mgmt    │
    └─────────────────┘   └─────────────────┘   └─────────────────┘
 ```
 
-**luxfi/broker** -- Multi-venue trading router with 16 providers (Alpaca, IBKR, Coinbase, Binance, Kraken, etc.), smart order routing, pre-trade risk, settlement engine, and audit trail.
+**lux.network/broker** -- Multi-venue trading router with 16 providers (Alpaca, IBKR, Coinbase, Binance, Kraken, etc.), smart order routing, pre-trade risk, settlement engine, and audit trail.
 
-**luxfi/cex** -- Central limit order book (CLOB) matching engine with market registration, fee schedules, and surveillance hooks. Used by ATS products that match orders internally.
+**lux.network/cex** -- Central limit order book (CLOB) matching engine with market registration, fee schedules, and surveillance hooks. Used by ATS products that match orders internally.
 
-**luxfi/compliance** -- KYC identity verification (Jumio, Onfido, Plaid), AML sanctions screening (OFAC, EU, UK, PEP), transaction monitoring (CTR, structuring, velocity), and multi-jurisdiction regulatory frameworks (USA, UK, IOM).
+**lux.network/compliance** -- KYC identity verification (Jumio, Onfido, Plaid), AML sanctions screening (OFAC, EU, UK, PEP), transaction monitoring (CTR, structuring, velocity), and multi-jurisdiction regulatory frameworks (USA, UK, IOM).
 
-**luxfi/mpc** -- Multi-party computation custody for institutional key management. Threshold signatures without single points of failure.
+**lux.network/mpc** -- Multi-party computation custody for institutional key management. Threshold signatures without single points of failure.
 
 **hanzoai/base** -- HTTP server framework with middleware, health checks, structured logging, and graceful shutdown. All regulated products mount their handlers on a Base server.
 
@@ -59,7 +59,7 @@ Every regulated product follows the same initialization pattern:
 2. Create a `provider.Registry` and call `envconfig.RegisterFromEnv()` to wire up trading venues
 3. Optionally create a `cex/engine.Engine` and call `markets.RegisterFromProviders()` for internal matching
 4. Call `aml.InstallDefaultRules()` to install baseline FinCEN monitoring rules
-5. Optionally delegate real-time scored monitoring to the [Lux AML engine](/compliance/aml) (`luxfi/aml`)
+5. Optionally delegate real-time scored monitoring to the [Lux AML engine](/compliance/aml) (`lux.network/aml`)
 6. Mount HTTP handlers and start the server
 
 The difference between products is which steps you include and which regulatory obligations you satisfy.
@@ -75,18 +75,18 @@ The difference between products is which steps you include and which regulatory 
 
 | Component | ATS | BD | TA |
 |-----------|-----|----|----|
-| `luxfi/broker` provider registry | Yes | Yes | -- |
-| `luxfi/broker` smart order router | Yes | Yes | -- |
-| `luxfi/broker` risk engine | Yes | Yes | -- |
-| `luxfi/broker` settlement engine | Yes | Optional | -- |
-| `luxfi/cex` matching engine | Yes | -- | -- |
-| `luxfi/cex` market registration | Yes | -- | -- |
-| `luxfi/compliance` KYC/IDV | Yes | Yes | Yes |
-| `luxfi/compliance` AML screening | Yes | Yes | Yes |
-| `luxfi/compliance` transaction monitoring | Yes | Yes | Yes |
-| `luxfi/compliance` regulatory frameworks | Yes | Yes | Yes |
-| `luxfi/compliance` payment compliance | Yes | Yes | Yes |
-| `luxfi/mpc` custody | Yes | Optional | -- |
+| `lux.network/broker` provider registry | Yes | Yes | -- |
+| `lux.network/broker` smart order router | Yes | Yes | -- |
+| `lux.network/broker` risk engine | Yes | Yes | -- |
+| `lux.network/broker` settlement engine | Yes | Optional | -- |
+| `lux.network/cex` matching engine | Yes | -- | -- |
+| `lux.network/cex` market registration | Yes | -- | -- |
+| `lux.network/compliance` KYC/IDV | Yes | Yes | Yes |
+| `lux.network/compliance` AML screening | Yes | Yes | Yes |
+| `lux.network/compliance` transaction monitoring | Yes | Yes | Yes |
+| `lux.network/compliance` regulatory frameworks | Yes | Yes | Yes |
+| `lux.network/compliance` payment compliance | Yes | Yes | Yes |
+| `lux.network/mpc` custody | Yes | Optional | -- |
 | Settlement webhooks | -- | -- | Yes |
 | Cap table management | -- | -- | Yes |
 

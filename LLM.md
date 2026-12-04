@@ -8,7 +8,7 @@ Official documentation for Lux Network - Post-quantum secure blockchain infrastr
 
 - **Type**: node
 - **Module**: lux-docs
-- **Repository**: github.com/luxfi/docs
+- **Repository**: lux.network/docs
 
 ## Directory Structure
 
@@ -58,7 +58,7 @@ pnpm test
 ## Integration with Lux Ecosystem
 
 This package is part of the Lux blockchain ecosystem. See the main documentation at:
-- GitHub: https://github.com/luxfi
+- GitHub: https://github.com/luxdao
 - Docs: https://docs.lux.network
 
 ---

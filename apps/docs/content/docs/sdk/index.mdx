@@ -11,8 +11,8 @@ Client libraries for interacting with all Lux chain types. Each SDK provides wal
 
 | Language | Package | Install | Chains |
 |----------|---------|---------|--------|
-| Go | `github.com/luxfi/sdk` | `go get github.com/luxfi/sdk@latest` | P, X, C, Chains |
-| TypeScript | `@luxfi/sdk` | `npm install @luxfi/sdk` | P, X, C, Chains |
+| Go | `lux.network/sdk` | `go get lux.network/sdk@latest` | P, X, C, Chains |
+| TypeScript | `@luxdao/sdk` | `npm install @luxdao/sdk` | P, X, C, Chains |
 | Python | `luxfi-sdk` | `pip install luxfi-sdk` | C-Chain, Chains |
 
 ## Capabilities by Language
@@ -32,7 +32,7 @@ Client libraries for interacting with all Lux chain types. Each SDK provides wal
 ### Go
 
 ```go
-import "github.com/luxfi/sdk"
+import "lux.network/sdk"
 
 client, _ := sdk.New(config.Default())
 net, _ := client.LaunchNetwork(ctx, "local", 5)

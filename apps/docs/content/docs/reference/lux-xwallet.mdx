@@ -5,19 +5,19 @@ description: "Documentation for Lux xWallet - Browser Extension Wallet for DeFi"
 
 ## Overview
 
-Lux xWallet is an **open-source browser extension wallet** (`@luxwallet/x`) for the DeFi ecosystem. Fork of Rabby Wallet, customized with Lux branding and `@luxfi/*` keyring/API packages. Supports Chrome, Firefox, and Safari. Provides multi-chain EVM access with transaction pre-signing security analysis, hardware wallet support, and Gnosis Safe integration.
+Lux xWallet is an **open-source browser extension wallet** (`@luxwallet/x`) for the DeFi ecosystem. Fork of Rabby Wallet, customized with Lux branding and `@luxdao/*` keyring/API packages. Supports Chrome, Firefox, and Safari. Provides multi-chain EVM access with transaction pre-signing security analysis, hardware wallet support, and Gnosis Safe integration.
 
 ## When to use
 
 - Building or extending the Lux browser extension wallet
 - Integrating dapps with the Lux wallet `window.ethereum` provider
-- Working with `@luxfi/*` keyring packages for key management
+- Working with `@luxdao/*` keyring packages for key management
 
 ## Quick reference
 
 | Item | Value |
 |------|-------|
-| Repo | `github.com/luxfi/xwallet` |
+| Repo | `lux.network/xwallet` |
 | Package | `@luxwallet/x` v0.92.79 |
 | Language | TypeScript |
 | Package manager | pnpm (also has yarn.lock) |
@@ -66,22 +66,22 @@ Chrome Storage (encrypted keyrings, preferences)
 ## Key Lux packages
 
 ```
-@luxfi/common              -- Chain data and utilities
-@luxfi/lux-api             -- Lux backend API client
-@luxfi/lux-security-engine -- Transaction security analysis
-@luxfi/lux-swap            -- Swap aggregation
-@luxfi/page-provider       -- window.ethereum injection
-@luxfi/widgets             -- Shared UI widgets
-@luxfi/eth-hd-keyring      -- HD keyring (BIP44)
-@luxfi/eth-simple-keyring  -- Simple private key keyring
-@luxfi/eth-trezor-keyring  -- Trezor hardware wallet
-@luxfi/eth-lattice-keyring -- GridPlus Lattice1 hardware wallet
-@luxfi/eth-coinbase-keyring-- Coinbase Wallet SDK
-@luxfi/eth-walletconnect-keyring -- WalletConnect v2
-@luxfi/eth-watch-keyring   -- Watch-only addresses
-@luxfi/eth-gnosis-keyring  -- Gnosis Safe multisig
-@luxfi/gnosis-sdk          -- Gnosis Safe protocol
-@luxfi/festats             -- Analytics/stats
+@luxdao/common              -- Chain data and utilities
+@luxdao/lux-api             -- Lux backend API client
+@luxdao/lux-security-engine -- Transaction security analysis
+@luxdao/lux-swap            -- Swap aggregation
+@luxdao/page-provider       -- window.ethereum injection
+@luxdao/widgets             -- Shared UI widgets
+@luxdao/eth-hd-keyring      -- HD keyring (BIP44)
+@luxdao/eth-simple-keyring  -- Simple private key keyring
+@luxdao/eth-trezor-keyring  -- Trezor hardware wallet
+@luxdao/eth-lattice-keyring -- GridPlus Lattice1 hardware wallet
+@luxdao/eth-coinbase-keyring-- Coinbase Wallet SDK
+@luxdao/eth-walletconnect-keyring -- WalletConnect v2
+@luxdao/eth-watch-keyring   -- Watch-only addresses
+@luxdao/eth-gnosis-keyring  -- Gnosis Safe multisig
+@luxdao/gnosis-sdk          -- Gnosis Safe protocol
+@luxdao/festats             -- Analytics/stats
 ```
 
 ## Hardware wallet support
@@ -98,7 +98,7 @@ Chrome Storage (encrypted keyrings, preferences)
 ## One-file quickstart
 
 ```bash
-git clone https://github.com/luxfi/xwallet.git
+git clone https://github.com/luxdao/xwallet.git
 cd xwallet
 pnpm install    # runs patch-package + sync-chain postinstall
 

@@ -117,7 +117,7 @@ docker compose --profile bank up -d           # Add Lux Bank (lux.financial)
 ## Validator Nodes (Docker)
 
 5 validator nodes run as Docker containers with:
-- Image: `ghcr.io/luxfi/node:latest`
+- Image: `oci.hanzo.ai/luxdao/node:latest`
 - Network: `lux-network` (172.30.0.0/16)
 - Static IPs: 172.30.0.10-14
 - Bootstrap: Node 1 (172.30.0.10) is the bootstrap node
@@ -129,10 +129,10 @@ docker compose --profile bank up -d           # Add Lux Bank (lux.financial)
 
 | Explorer | Chain | Chain ID | Port | Image |
 |----------|-------|----------|------|-------|
-| LUX Explorer | C-Chain | 96369 | 4010 | `ghcr.io/luxfi/explorer` |
-| Zoo Explorer | Zoo Network | 200200 | 4011 | `ghcr.io/luxfi/explorer` |
-| Hanzo Explorer | AI Chain | 36963 | 4012 | `ghcr.io/luxfi/explorer` |
-| Explorer Frontend | C-Chain | 96369 | 3100 | `ghcr.io/luxfi/explore` |
+| LUX Explorer | C-Chain | 96369 | 4010 | `oci.hanzo.ai/luxdao/explorer` |
+| Zoo Explorer | Zoo Network | 200200 | 4011 | `oci.hanzo.ai/luxdao/explorer` |
+| Hanzo Explorer | AI Chain | 36963 | 4012 | `oci.hanzo.ai/luxdao/explorer` |
+| Explorer Frontend | C-Chain | 96369 | 3100 | `oci.hanzo.ai/luxdao/explore` |
 
 All explorers use shared PostgreSQL with separate databases (`explorer_lux`, `explorer_zoo`, `explorer_hanzo`).
 
@@ -286,12 +286,12 @@ universe/
   iam/                     # IAM init data
   scripts/                 # Operational scripts
   docs/                    # Documentation
-  node -> (submodule)      # luxfi/node
-  geth -> (submodule)      # luxfi/geth
-  evm -> (submodule)       # luxfi/evm
-  cli -> (submodule)       # luxfi/cli
-  netrunner -> (submodule) # luxfi/netrunner
-  consensus -> (submodule) # luxfi/consensus
+  node -> (submodule)      # lux.network/node
+  geth -> (submodule)      # lux.network/geth
+  evm -> (submodule)       # lux.network/evm
+  cli -> (submodule)       # lux.network/cli
+  netrunner -> (submodule) # lux.network/netrunner
+  consensus -> (submodule) # lux.network/consensus
   explore -> (symlink)     # Explorer frontend
   explorer -> (symlink)    # Explorer backend
 ```

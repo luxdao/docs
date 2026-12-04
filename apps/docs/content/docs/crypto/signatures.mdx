@@ -13,7 +13,7 @@ Classical and post-quantum signature algorithms for the Lux blockchain.
 Ethereum-compatible signatures for transaction signing on all EVM chains.
 
 ```go
-import "github.com/luxfi/crypto/secp256k1"
+import "lux.network/crypto/secp256k1"
 
 privKey, err := secp256k1.GenerateKey()
 sig, err := secp256k1.Sign(hash[:], privKey)
@@ -25,7 +25,7 @@ pubKey, err := secp256k1.RecoverPubkey(hash[:], sig)
 Aggregatable signatures for Lux consensus. Multiple signatures combine into one.
 
 ```go
-import "github.com/luxfi/crypto/bls"
+import "lux.network/crypto/bls"
 
 sk, err := bls.NewSecretKey()
 pk := bls.PublicFromSecretKey(sk)
@@ -43,7 +43,7 @@ ok := bls.AggregateVerify(aggSig, pks, msgs)
 Lattice-based signatures with 192-bit security (NIST Level 3).
 
 ```go
-import "github.com/luxfi/crypto/mldsa"
+import "lux.network/crypto/mldsa"
 
 pub, priv, err := mldsa.GenerateKey()
 sig, err := mldsa.Sign(priv, msg)
@@ -67,7 +67,7 @@ Anonymous group signatures where the verifier cannot identify the signer.
 | LatticeLSAG | Post-quantum | ML-DSA-65 |
 
 ```go
-import "github.com/luxfi/crypto/ring"
+import "lux.network/crypto/ring"
 
 signer, _ := ring.NewSigner(ring.LSAG)
 sig, _ := signer.Sign(message, ringMembers, signerIndex)

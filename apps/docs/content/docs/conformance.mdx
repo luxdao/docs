@@ -7,7 +7,7 @@ Three implementations of one protocol will agree on the easy cases by accident
 and disagree on the hard ones silently. Conformance is the machinery that makes
 the disagreement loud and early instead of quiet and on-chain.
 
-The corpus lives in [`luxfi/conformance`](https://github.com/luxfi/conformance).
+The corpus lives in [`lux.network/conformance`](https://github.com/luxdao/conformance).
 It holds canonical outputs captured from a live Go node. Every other
 implementation must reproduce them before it is allowed near a network.
 
@@ -61,7 +61,7 @@ the pin, re-run the capture, review the diff.
 > not a new truth.
 
 The current pin is `luxd/1.36.133` at commit `f81aad95`. A node built from
-`luxfi/node` HEAD today reports a higher version, so re-capturing without
+`lux.network/node` HEAD today reports a higher version, so re-capturing without
 bumping would silently move the ground everything else is measured against.
 
 ## Reproducing the corpus
@@ -74,8 +74,8 @@ One command, because the corpus is asked for in two ways and both halves must
 come from the same build:
 
 - Over `/v1/`, it asks a **running node** what state it is in.
-- Through `oracle/`, a Go program linked against `luxfi/consensus`,
-  `luxfi/geth` and `luxfi/zap`, it asks the **packages** what their functions do.
+- Through `oracle/`, a Go program linked against `lux.network/consensus`,
+  `lux.network/geth` and `lux.network/zap`, it asks the **packages** what their functions do.
 
 Vectors are never hand-edited. The corpus is always something Go actually said.
 
@@ -93,7 +93,7 @@ consensus, `hanzo-zap` for the wire, `alloy` for the EVM.
 
 ```bash
 cd lux-rs/conformance
-LUX_VECTORS=/path/to/luxfi/conformance/vectors cargo test
+LUX_VECTORS=/path/to/lux.network/conformance/vectors cargo test
 ```
 
 `LUX_VECTORS` defaults to a sibling checkout. **A missing corpus fails; it never

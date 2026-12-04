@@ -5,18 +5,18 @@ description: "Node-to-Node Communication Layer"
 
 ## Overview
 
-The Lux P2P layer handles all node-to-node communication across the Lux consensus network. It is split across two complementary Go modules: `github.com/luxfi/node/network` (the node-integrated networking stack with TLS peer management, throttling, and health checks) and `github.com/luxfi/p2p` (application-level protocol abstraction for gossip, request-response, bloom filter set reconciliation, and validator-aware routing). Together they provide peer discovery, message routing, gossip propagation, bandwidth-aware peer selection, and multi-layer throttling.
+The Lux P2P layer handles all node-to-node communication across the Lux consensus network. It is split across two complementary Go modules: `lux.network/node/network` (the node-integrated networking stack with TLS peer management, throttling, and health checks) and `lux.network/p2p` (application-level protocol abstraction for gossip, request-response, bloom filter set reconciliation, and validator-aware routing). Together they provide peer discovery, message routing, gossip propagation, bandwidth-aware peer selection, and multi-layer throttling.
 
 ## Modules
 
 | Module | Go Version | Key Dependencies |
 |--------|-----------|-----------------|
-| `github.com/luxfi/node/network` | 1.26.1 | `luxfi/consensus`, `luxfi/crypto/bls`, `luxfi/ids`, `luxfi/warp`, `luxfi/node/message`, `luxfi/validators`, `luxfi/compress` |
-| `github.com/luxfi/p2p` | 1.26.1 | `luxfi/codec@v1.1.2`, `luxfi/consensus@v1.22.51`, `luxfi/crypto@v1.17.37`, `luxfi/ids@v1.2.8`, `luxfi/metric@v1.4.9`, `luxfi/node@v1.22.81`, `luxfi/warp@v1.18.2`, `luxfi/tls@v1.0.0`, `google.golang.org/protobuf@v1.36.11` |
+| `lux.network/node/network` | 1.26.1 | `lux.network/consensus`, `lux.network/crypto/bls`, `lux.network/ids`, `lux.network/warp`, `lux.network/node/message`, `lux.network/validators`, `lux.network/compress` |
+| `lux.network/p2p` | 1.26.1 | `lux.network/codec@v1.1.2`, `lux.network/consensus@v1.22.51`, `lux.network/crypto@v1.17.37`, `lux.network/ids@v1.2.8`, `lux.network/metric@v1.4.9`, `lux.network/node@v1.22.81`, `lux.network/warp@v1.18.2`, `lux.network/tls@v1.0.0`, `google.golang.org/protobuf@v1.36.11` |
 
 ## ZAP Consensus Transport
 
-**ZAP** (`github.com/luxfi/zap`) is the primary transport for consensus messages between validators. ZAP provides zero-copy binary serialization (17x faster than JSON-RPC, 2.9 ns parse time, 0 allocations) over TCP with optional TLS.
+**ZAP** (`lux.network/zap`) is the primary transport for consensus messages between validators. ZAP provides zero-copy binary serialization (17x faster than JSON-RPC, 2.9 ns parse time, 0 allocations) over TCP with optional TLS.
 
 ### PQ-TLS 1.3
 
@@ -27,7 +27,7 @@ All node-to-node connections use PQ-TLS 1.3 for transport security. Go 1.26 defa
 - **Zero-copy preserved**: TLS does not break ZAP zero-copy semantics -- the TLS layer operates on the same buffer without additional heap allocations
 - **Mutual auth**: Validators authenticate via TLS client certificates (node staking cert)
 
-## Node Network Layer (luxfi/node/network)
+## Node Network Layer (lux.network/node/network)
 
 ### Network Config
 
@@ -119,12 +119,12 @@ type PeerListGossipConfig struct {
 
 `no_ingress_conn_alert.go` monitors validator nodes that have no inbound connections (indicates firewall/NAT issues). Reports unhealthy after the configured grace period.
 
-## Application Protocol Layer (luxfi/p2p)
+## Application Protocol Layer (lux.network/p2p)
 
 ### Package Layout
 
 ```
-github.com/luxfi/p2p/
+lux.network/p2p/
   network.go       Network (top-level coordinator), Peers, PeerSampler, ClientOption
   handler.go       Handler interface (Gossip/Request), NoOpHandler, ValidatorHandler, responder
   router.go        router (message dispatch by handlerID), ParseMessage, metrics
@@ -316,7 +316,7 @@ type Set[T Gossipable] interface {
 
 ## Peer Management (peer/)
 
-The `peer/` package in `luxfi/node/network/peer` handles individual peer connections:
+The `peer/` package in `lux.network/node/network/peer` handles individual peer connections:
 
 - **TLS-based identity**: Certificate = node ID (32 bytes from TLS cert hash)
 - **Priority message queuing**: Bounded buffers with priority levels

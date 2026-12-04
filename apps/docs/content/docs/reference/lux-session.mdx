@@ -18,7 +18,7 @@ The `core/` package defines the canonical session model shared by both: epoch-sc
 | Item | Value |
 |------|-------|
 | Language | Go 1.26.1 |
-| Module | `github.com/luxfi/session` |
+| Module | `lux.network/session` |
 | License | BSD-3-Clause |
 | Tests | 81 passing across 8 packages |
 
@@ -26,9 +26,9 @@ The `core/` package defines the canonical session model shared by both: epoch-sc
 
 | Package | Version | Purpose |
 |---------|---------|---------|
-| `github.com/luxfi/crypto` | v1.17.38 | ML-KEM-768, ML-DSA-65, Blake2b (via cloudflare/circl v1.6.3) |
-| `github.com/luxfi/ids` | v1.2.9 | ID types |
-| `github.com/luxfi/log` | v1.4.1 | Structured logging |
+| `lux.network/crypto` | v1.17.38 | ML-KEM-768, ML-DSA-65, Blake2b (via cloudflare/circl v1.6.3) |
+| `lux.network/ids` | v1.2.9 | ID types |
+| `lux.network/log` | v1.4.1 | Structured logging |
 | `github.com/gorilla/rpc` | v1.2.1 | JSON-RPC 2.0 server |
 | `golang.org/x/crypto` | v0.47.0 | XChaCha20-Poly1305 |
 
@@ -42,7 +42,7 @@ The `core/` package defines the canonical session model shared by both: epoch-sc
 ## Hard requirements
 
 - Go 1.26+
-- `github.com/luxfi/crypto` for all PQ primitives (never import circl directly)
+- `lux.network/crypto` for all PQ primitives (never import circl directly)
 - Session IDs use prefix `07` (post-quantum) or `05` (legacy X25519/Ed25519)
 - All oracle requests use domain-separated hashing: `"LUX:OracleRequest:v1" || service_id || session_id || step || retry || tx_id`
 - Attestations use domain separation: `"LUX:QuantumAttest:<domain>:v1"`
@@ -52,7 +52,7 @@ The `core/` package defines the canonical session model shared by both: epoch-sc
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/session` |
+| Module | `lux.network/session` |
 | VMID | `sessionvm` (Base58: `2ZbQaVuXHtT7vfJt8FmWEQKAT4NgtPqWEZHg5m3tUvEiSMnQNt`) |
 | Plugin port | `:9652` (env `SESSIONVM_ADDR`) |
 | Daemon port | `:9651` (flag `-listen`) |
@@ -72,7 +72,7 @@ package main
     "fmt"
     "log"
 
-    "github.com/luxfi/session/crypto"
+    "lux.network/session/crypto"
 )
 
 func main() {
@@ -122,8 +122,8 @@ package main
     "fmt"
     "log"
 
-    "github.com/luxfi/session/core"
-    "github.com/luxfi/session/daemon"
+    "lux.network/session/core"
+    "lux.network/session/daemon"
 )
 
 func main() {
@@ -156,7 +156,7 @@ func main() {
 ### Architecture
 
 ```
-github.com/luxfi/session
+lux.network/session
 ├── core/                    # Canonical types shared by VM and daemon
 │   ├── id.go               # 32-byte ID type, domain-separated hashing
 │   ├── session.go           # Session struct (committee, steps, state machine)
@@ -330,7 +330,7 @@ KV interface with namespaced prefixes: `session:`, `step:`, `oracle:`, `receipt:
 | `maximum sessions reached` | Daemon at capacity -- increase `-max-sessions` or wait for sessions to finalize |
 | `not enough eligible nodes` | Committee needs at least `MinCommitteeSize` (3) active nodes in registry |
 | `step kind does not require attestation` | Only `write_external` and `read_external` steps need attestations |
-| Tests fail on `crypto/` | Requires `github.com/luxfi/crypto` v1.17.38 with ML-KEM/ML-DSA support |
+| Tests fail on `crypto/` | Requires `lux.network/crypto` v1.17.38 with ML-KEM/ML-DSA support |
 | Plugin won't start | Check `SESSIONVM_ADDR` env var, ensure port `:9652` is free |
 
 ## Related Skills

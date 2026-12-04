@@ -11,7 +11,7 @@ Lux MPC (`mpcd`) is a **distributed threshold signing service** for securely gen
 
 | Item | Value |
 |------|-------|
-| Module | `github.com/luxfi/mpc` |
+| Module | `lux.network/mpc` |
 | Go | 1.26.1 |
 | Binaries | `mpcd` (daemon), `lux-mpc-cli` (tooling) |
 | API Port | 8081 (dashboard API), 9651 (consensus transport) |
@@ -20,7 +20,7 @@ Lux MPC (`mpcd`) is a **distributed threshold signing service** for securely gen
 
 ## Hard requirements
 
-1. ALWAYS use `github.com/luxfi/*` packages -- NEVER `go-ethereum` or `luxfi`
+1. ALWAYS use `lux.network/*` packages -- NEVER `go-ethereum` or `luxfi`
 2. NEVER store passwords in plaintext -- ZapDB uses ChaCha20-Poly1305 encryption
 3. ALWAYS use CBOR serialization for FROST/LSS configs -- JSON corrupts crypto types
 
@@ -98,7 +98,7 @@ mpcd start --mode legacy -n node0
 ### Build from source
 
 ```bash
-git clone https://github.com/luxfi/mpc.git
+git clone https://github.com/luxdao/mpc.git
 cd mpc
 make build
 # Or install directly:
@@ -128,7 +128,7 @@ backup_dir: backups
 ### Go client
 
 ```go
-    "github.com/luxfi/mpc/pkg/client"
+    "lux.network/mpc/pkg/client"
     "github.com/nats-io/nats.go"
 )
 
@@ -146,13 +146,13 @@ mpcClient.CreateWallet(walletID)
 ## Key Dependencies
 
 ```
-github.com/luxfi/threshold@v1.5.5   -- CGGMP21, FROST, LSS protocols
-github.com/luxfi/hsm@v1.1.0         -- HSM/KMS integration
-github.com/luxfi/crypto@v1.17.40    -- BLS, secp256k1, certificates
-github.com/luxfi/database@v1.17.43  -- ZapDB encrypted storage
-github.com/luxfi/fhe@v1.7.6         -- FHE primitives
-github.com/luxfi/lattice/v7@v7.0.0  -- Post-quantum lattice crypto
-github.com/luxfi/log@v1.4.1         -- Structured logging
+lux.network/threshold@v1.5.5   -- CGGMP21, FROST, LSS protocols
+lux.network/hsm@v1.1.0         -- HSM/KMS integration
+lux.network/crypto@v1.17.40    -- BLS, secp256k1, certificates
+lux.network/database@v1.17.43  -- ZapDB encrypted storage
+lux.network/fhe@v1.7.6         -- FHE primitives
+lux.network/lattice/v7@v7.0.0  -- Post-quantum lattice crypto
+lux.network/log@v1.4.1         -- Structured logging
 github.com/hanzoai/orm@v0.3.2       -- ORM for dashboard API
 github.com/hanzoai/kv-go/v9         -- Valkey/Redis client
 ```

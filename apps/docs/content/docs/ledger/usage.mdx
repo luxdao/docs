@@ -7,7 +7,7 @@ icon: Pen
 ## Connect to Ledger
 
 ```go
-import "github.com/luxfi/ledger"
+import "lux.network/ledger"
 
 app, err := ledger.NewLedger()
 if err != nil {
@@ -80,4 +80,4 @@ The signature must be 64 bytes in `[R || S]` format. The public key can be compr
 
 ## Wallet SDK Integration
 
-The `LedgerLux` type implements the `keychain.Ledger` interface from `github.com/luxfi/wallet`, making it compatible with the Lux wallet SDK for building and signing multi-chain transactions.
+The `LedgerLux` type implements the `keychain.Ledger` interface from `lux.network/wallet`, making it compatible with the Lux wallet SDK for building and signing multi-chain transactions.
