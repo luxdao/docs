@@ -22,7 +22,7 @@ minimums discovered by bisection. Older ones may work; nobody has checked.
 ## Go — `luxd`
 
 ```bash
-git clone https://github.com/luxdao/node
+git clone https://git.hanzo.ai/luxfi/node
 cd node
 ./scripts/build.sh
 ./build/luxd --version
@@ -53,12 +53,12 @@ with one flag has not exercised the other. The race detector also needs cgo, so
 ### Consensus and the EVM on their own
 
 ```bash
-git clone https://github.com/luxdao/consensus && cd consensus
+git clone https://git.hanzo.ai/luxfi/consensus && cd consensus
 go build ./... && go test ./protocol/...
 ```
 
 ```bash
-git clone https://github.com/luxdao/evmgpu && cd evmgpu
+git clone https://git.hanzo.ai/luxfi/evmgpu && cd evmgpu
 CGO_ENABLED=0 go build ./...          # pure Go
 go build ./...                        # needs luxgpu on PKG_CONFIG_PATH
 ```
@@ -131,7 +131,7 @@ dependencies through `LUXCPP_ROOT`.
 ### `consensus2` — the finality gate
 
 ```bash
-git clone https://github.com/luxdao/consensus2 && cd consensus2
+git clone https://git.hanzo.ai/luxfi/consensus2 && cd consensus2
 cmake -S . -B build \
       -DLUXCPP_ROOT=/path/to/luxcpp \
       -DZAP_DIR=/path/to/luxcpp/zap-cpp-core/include \
@@ -154,7 +154,7 @@ setarch -R ctest --test-dir build
 ### `node2` — the daemon
 
 ```bash
-git clone https://github.com/luxdao/node2 && cd node2
+git clone https://git.hanzo.ai/luxfi/node2 && cd node2
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j"$(nproc)"
 ctest --test-dir build --output-on-failure
