@@ -46,11 +46,11 @@ plugins-core/
 | Alias | `blobvm` |
 | VM ID | `kM6h4LYe3AcEU1MB2UNg6ubzAiDAALZzpVrbX8zn3hXF6Avd8` |
 | Version | 0.0.6 |
-| Homepage | `https://github.com/luxdefi/blobvm` |
+| Homepage | `https://git.hanzo.ai/luxfi/blobvm` |
 | Description | Content-Addressable Key-Value Store with EIP-712 compatibility and fee-based metering |
 | Install Script | `scripts/build.sh` |
 | Binary Path | `build/kM6h4LYe3AcEU1MB2UNg6ubzAiDAALZzpVrbX8zn3hXF6Avd8` |
-| Release URL | `https://github.com/luxdefi/blobvm/archive/refs/tags/v0.0.6.tar.gz` |
+| Release URL | `https://git.hanzo.ai/luxfi/blobvm/archive/v0.0.6.tar.gz` |
 | SHA256 | `72d1b8fa3ee89412b406e7b0e9a968ca06746ea1bb5dd02c2b87f1ad1eaa4ca6` |
 
 BlobVM provides a content-addressable key-value store chain. Keys are derived from content hashes, data is stored on-chain with EIP-712 signature verification, and fees are calculated based on data size (metered storage).
@@ -66,7 +66,7 @@ BlobVM provides a content-addressable key-value store chain. Keys are derived fr
 | Description | Virtual machine that processes the Spaces chain |
 | Install Script | `scripts/build.sh` |
 | Binary Path | `build/sqja3uK17MJxfC7AN8nGadBw9JK5BcrsNwNynsqP5Gih8M5Bm` |
-| Release URL | `https://github.com/luxdefi/spacesvm/archive/refs/tags/v0.0.3.tar.gz` |
+| Release URL | `https://git.hanzo.ai/luxfi/spacesvm/archive/v0.0.3.tar.gz` |
 | SHA256 | `1ac250f6c40472f22eaf0616fc8c886078a4eaa9b2b85fbb4fb7783a1db6af3f` |
 
 SpacesVM provides authenticated, hierarchical key-value storage using any EIP-712 compatible wallet. It powers the Spaces chain where users can claim hierarchical namespaces (like DNS) and store arbitrary key/value data under them.
@@ -78,11 +78,11 @@ SpacesVM provides authenticated, hierarchical key-value storage using any EIP-71
 | Alias | `evm` (legacy upstream alias; canonical: Lux EVM) |
 | VM ID | `mgj786NP7uDwBCcq6YwThhaN8FLyybkCa4zBWTQbNgmK6k9A6` |
 | Version | 0.2.7 |
-| Homepage | `https://github.com/luxdao/evm` |
+| Homepage | `https://git.hanzo.ai/luxfi/evm` |
 | Description | Sovereign L1 EVM -- simplified Lux EVM for sovereign L1 chains with full Ethereum Virtual Machine and Solidity smart contract support |
 | Install Script | `scripts/build.sh build/mgj786NP7uDwBCcq6YwThhaN8FLyybkCa4zBWTQbNgmK6k9A6` |
 | Binary Path | `build/mgj786NP7uDwBCcq6YwThhaN8FLyybkCa4zBWTQbNgmK6k9A6` |
-| Release URL | `https://github.com/luxdao/evm/archive/refs/tags/v0.2.7.tar.gz` |
+| Release URL | `https://git.hanzo.ai/luxfi/evm/archive/v0.2.7.tar.gz` |
 | SHA256 | `c0d63b56031820007cce5fa8ea635628b8b9a5897111290a78b60538838509f8` |
 
 Sovereign L1 EVM is the primary VM for creating new EVM-compatible blockchains on Lux. It is a simplified version of the Lux C-Chain EVM, parameterizable for different throughput and gas configurations.
@@ -120,7 +120,7 @@ validatorOnly: false             -- Open to non-validators
 |-------|-------|
 | Alias | `wagmi` |
 | Chain ID | `28nrH5T2BMvNrWecFcV3mfccjs6axM1TVyqe79MCv2Mhs8kxiY` |
-| Homepage | `https://github.com/luxdao/evm` |
+| Homepage | `https://git.hanzo.ai/luxfi/evm` |
 | VM | `evm` (Lux EVM / Sovereign L1 EVM) |
 | Description | High-throughput testbed for EVM optimizations, parameterized to run at higher capacity than mainnet C-Chain |
 | Maintainer | `z@zoolabs.io` |
@@ -140,7 +140,7 @@ vm:
   alias: "blobvm"
 
   # Required: Project homepage URL
-  homepage: "https://github.com/luxdefi/blobvm"
+  homepage: "https://git.hanzo.ai/luxfi/blobvm"
 
   # Required: Human-readable description
   description: "Content-Addressable Key-Value Store w/EIP-712 Compatibility"
@@ -158,7 +158,7 @@ vm:
   binaryPath: "build/kM6h4LYe3AcEU1MB2UNg6ubzAiDAALZzpVrbX8zn3hXF6Avd8"
 
   # Required: URL to release tarball (for pre-built download)
-  url: "https://github.com/luxdefi/blobvm/archive/refs/tags/v0.0.6.tar.gz"
+  url: "https://git.hanzo.ai/luxfi/blobvm/archive/v0.0.6.tar.gz"
 
   # Required: SHA256 checksum of the release tarball
   sha256: "72d1b8fa3ee89412b406e7b0e9a968ca06746ea1bb5dd02c2b87f1ad1eaa4ca6"
@@ -256,7 +256,7 @@ VM binaries must be named with their base58-encoded VM ID. The Lux node discover
 
 ```bash
 # Add this repository (ships as default with LPM)
-lpm add-repository --alias luxdao --url https://github.com/luxdao/plugins-core.git
+lpm add-repository --alias luxdao --url https://git.hanzo.ai/luxfi/plugins-core.git
 
 # List all available VMs
 lpm list-vms

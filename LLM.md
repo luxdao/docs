@@ -58,7 +58,7 @@ pnpm test
 ## Integration with Lux Ecosystem
 
 This package is part of the Lux blockchain ecosystem. See the main documentation at:
-- GitHub: https://github.com/luxdao
+- Git: https://git.hanzo.ai/luxfi
 - Docs: https://docs.lux.network
 
 ---

@@ -12,7 +12,7 @@ Targeting NIST MPTC Class **N1** (single-party-compatible threshold
 signing) + Class **N4** (multi-party key generation with public-key
 preservation across resharing).
 
-- **Repo**: [lux.network/pulsar](https://github.com/luxdao/pulsar)
+- **Repo**: [lux.network/pulsar](https://git.hanzo.ai/luxfi/pulsar)
 - **Module path**: `lux.network/pulsar`
 - **Latest tag**: `v1.0.9`
 - **Cryptographer sign-off**: APPROVED WITH GATES (`CRYPTOGRAPHER-SIGN-OFF.md`)
@@ -66,19 +66,19 @@ GF(257)) and large-committee (n > 256, GF(q)) paths as of v1.0.7;
 
 ## Consumed by
 
-- [`lux.network/consensus`](https://github.com/luxdao/consensus) — Quasar
+- [`lux.network/consensus`](https://git.hanzo.ai/luxfi/consensus) — Quasar
   consensus engine binds Pulsar via `protocol/quasar/wave_signer.go`
-- [`lux.network/quasar`](https://github.com/luxdao/quasar) — Quasar, the Lux
+- [`lux.network/quasar`](https://git.hanzo.ai/luxfi/quasar) — Quasar, the Lux
   PQ-finality singularity; registers Pulsar as the M-LWE threshold
   primitive feeding the Pulsar / Aurora / Polaris cert profiles
-- [`lux.network/node`](https://github.com/luxdao/node) — luxd runtime; pulls
+- [`lux.network/node`](https://git.hanzo.ai/luxfi/node) — luxd runtime; pulls
   Pulsar transitively via consensus
 
 ## Cross-references
 
-- [LP-073](https://github.com/luxdao/LPs/blob/main/LP-073-pulsar.md) — production library LP
-- [LP-171](https://github.com/luxdao/LPs/blob/main/LP-171-pulsar-dkg.md) — DKG protocol LP
-- [LP-180](https://github.com/luxdao/LPs/blob/main/LP-180-nist-mptc-submission.md) — NIST MPTC submission LP
-- [`lps/CRYPTO-CANONICAL.md`](https://github.com/luxdao/LPs/blob/main/CRYPTO-CANONICAL.md) — canonical crypto wiring
-- [`lps/HANZO-CRYPTO-SUITE.md`](https://github.com/luxdao/LPs/blob/main/HANZO-CRYPTO-SUITE.md) — broader crypto inventory
-- [`lps/ROADMAP-CRYPTO-STACK.md`](https://github.com/luxdao/LPs/blob/main/ROADMAP-CRYPTO-STACK.md) — multi-year roadmap
+- [LP-073](https://git.hanzo.ai/luxfi/lps-docs/src/branch/main/LP-073-pulsar.md) — production library LP
+- [LP-171](https://git.hanzo.ai/luxfi/lps-docs/src/branch/main/LP-171-pulsar-dkg.md) — DKG protocol LP
+- [LP-180](https://git.hanzo.ai/luxfi/lps-docs/src/branch/main/LP-180-nist-mptc-submission.md) — NIST MPTC submission LP
+- [`lps/CRYPTO-CANONICAL.md`](https://git.hanzo.ai/luxfi/lps-docs/src/branch/main/CRYPTO-CANONICAL.md) — canonical crypto wiring
+- [`lps/HANZO-CRYPTO-SUITE.md`](https://git.hanzo.ai/luxfi/lps-docs/src/branch/main/HANZO-CRYPTO-SUITE.md) — broader crypto inventory
+- [`lps/ROADMAP-CRYPTO-STACK.md`](https://git.hanzo.ai/luxfi/lps-docs/src/branch/main/ROADMAP-CRYPTO-STACK.md) — multi-year roadmap

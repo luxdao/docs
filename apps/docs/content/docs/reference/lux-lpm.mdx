@@ -107,7 +107,7 @@ github.com/spf13/afero    v1.15.0   -- Filesystem abstraction (testable)
 
 ```bash
 # Repository management
-lpm add-repository --alias lux.network/core --url https://github.com/luxdao/plugins-core.git --branch master
+lpm add-repository --alias lux.network/core --url https://git.hanzo.ai/luxfi/plugins-core.git --branch master
 lpm remove-repository --alias lux.network/core
 lpm list-repositories
 lpm update                          # Fetch latest definitions from all repos
@@ -182,7 +182,7 @@ make ci                 # deps, verify, check (fmt, lint, test)
 ### Install from release binary
 
 ```bash
-curl -sSfL https://raw.githubusercontent.com/luxdao/pm/master/scripts/install.sh | sh -s
+curl -sSfL https://git.hanzo.ai/luxfi/pm/raw/branch/master/scripts/install.sh | sh -s
 cd bin && export PATH=$PWD:$PATH
 ```
 
@@ -192,7 +192,7 @@ cd bin && export PATH=$PWD:$PATH
 |----------|-------|
 | AppName | `lpm` |
 | CoreAlias | `lux.network/plugins-core` |
-| CoreURL | `https://github.com/luxdao/plugins-core.git` |
+| CoreURL | `https://git.hanzo.ai/luxfi/plugins-core.git` |
 | CoreBranch | `master` |
 | QualifiedNameDelimiter | `:` |
 | AliasDelimiter | `/` |

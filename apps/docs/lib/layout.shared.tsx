@@ -39,5 +39,5 @@ export const baseOptions = (): BaseLayoutProps => ({
       icon: <Wallet />,
     },
   ],
-  githubUrl: 'https://github.com/luxdao',
+  githubUrl: 'https://git.hanzo.ai/luxfi',
 });

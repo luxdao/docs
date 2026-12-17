@@ -11,7 +11,7 @@ parties against sanctions and PEP lists, opens cases for human review, and emits
 signed webhooks to downstream systems.
 
 It is pure Go, ships as a single binary with an embedded admin UI, and persists
-rules, alerts, and cases through a [Hanzo Base](https://github.com/hanzoai/base)–backed
+rules, alerts, and cases through a [Hanzo Base](https://git.hanzo.ai/hanzoai/base)–backed
 SQLite store (per-org). No external services, no message broker, no ML runtime
 required to run.
 
@@ -192,7 +192,7 @@ amld serve --http=0.0.0.0:8090        # single binary
 
 - Image: `oci.hanzo.ai/luxdao/aml:{env}`
 - K8s: `Deployment`, `replicas=1` (SQLite single-writer), PVC for `/data`
-- Replication: [`hanzoai/replicate`](https://github.com/hanzoai/replicate) sidecar
+- Replication: [`hanzoai/replicate`](https://git.hanzo.ai/hanzoai/replicate) sidecar
   streams the age-encrypted WAL to S3
 
 The engine is consumed in-process by [`lux.network/compliance`](/compliance) and over HTTP
